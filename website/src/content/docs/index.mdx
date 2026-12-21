@@ -1,0 +1,40 @@
+---
+title: Udav
+description: Python українською. Код на Udav компілюється в звичайний Python.
+template: splash
+hero:
+  tagline: Python, перекладений українською. Пишіть звичний Python з українськими ключовими словами й користуйтеся всіма його модулями.
+  image:
+    file: ../../assets/logo.svg
+  actions:
+    - text: Почати
+      link: start/install/
+      icon: right-arrow
+    - text: Як це працює
+      link: guide/how-it-works/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```udav
+функція привітання(прізвисько):
+    друк(f"Привіт, {прізвисько}!")
+
+привітання("Юзер")
+```
+
+<CardGrid>
+  <Card title="Синтаксис Python" icon="pencil">
+    Відступи, двокрапки, класи, винятки: усе як у Python, лише ключові слова українською.
+  </Card>
+  <Card title="Усі модулі Python" icon="puzzle">
+    Код компілюється в Python, тож стандартна бібліотека й пакети з PyPI працюють без змін.
+  </Card>
+  <Card title="Компілятор на C++17" icon="rocket">
+    Невеликий компілятор збирається через CMake для Windows, Linux і macOS.
+  </Card>
+  <Card title="Жарт, що став мовою" icon="star">
+    Назва виникла з жарту: Python колись називали «удав».
+  </Card>
+</CardGrid>

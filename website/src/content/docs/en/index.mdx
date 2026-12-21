@@ -1,0 +1,40 @@
+---
+title: Udav
+description: Python in Ukrainian. Udav code compiles into plain Python.
+template: splash
+hero:
+  tagline: Python translated into Ukrainian. Write familiar Python with Ukrainian keywords and use all of its modules.
+  image:
+    file: ../../../assets/logo.svg
+  actions:
+    - text: Get started
+      link: start/install/
+      icon: right-arrow
+    - text: How it works
+      link: guide/how-it-works/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```udav
+функція привітання(прізвисько):
+    друк(f"Привіт, {прізвисько}!")
+
+привітання("Юзер")
+```
+
+<CardGrid>
+  <Card title="Python syntax" icon="pencil">
+    Indentation, colons, classes, exceptions: all as in Python, only the keywords are Ukrainian.
+  </Card>
+  <Card title="All Python modules" icon="puzzle">
+    The code compiles to Python, so the standard library and PyPI packages work unchanged.
+  </Card>
+  <Card title="C++17 compiler" icon="rocket">
+    A small compiler built with CMake for Windows, Linux and macOS.
+  </Card>
+  <Card title="A joke that became a language" icon="star">
+    The name came from a joke: Python used to be called "udav" (boa constrictor).
+  </Card>
+</CardGrid>
