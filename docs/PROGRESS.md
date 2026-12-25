@@ -16,3 +16,6 @@ Facts for later sessions that the code does not show.
 - Builtin aliases are real module attributes, so `із пакет підключи список` gets the builtin `list`,
   not a `список.udav` submodule that nothing has imported yet.
 - setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.
+- Files are checked out with CRLF here (`core.autocrlf`), and `udav format` writes LF by default, so
+  `udav format --check test/run` lists every file until the checkout or `.editorconfig` agrees on the
+  line endings.
