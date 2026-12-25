@@ -3,13 +3,13 @@ title: Переклад між Udav і Python
 description: Як перетворити файл .udav на звичайний Python і навпаки.
 ---
 
-`python tools/udav.py вхід -o вихід` перекладає один файл. Напрямок визначають розширення: `.udav` у `.py` або `.py` в `.udav`. Замінюються лише слова та назви, а коментарі, рядки (крім коду в `{}` f-рядків) і форматування зберігаються.
+`udav вхід -o вихід` перекладає один файл. Напрямок визначають розширення: `.udav` у `.py` або `.py` в `.udav`. Замінюються лише слова та назви, а коментарі, рядки (крім коду в `{}` f-рядків) і форматування зберігаються.
 
 ## З Udav у Python
 
 `кошик.udav`:
 
-```udav
+```udav title="кошик.udav"
 клас Кошик:
     функція __init__(своє):
         своє.список = []
@@ -23,13 +23,13 @@ description: Як перетворити файл .udav на звичайний 
 друкуй(довжина(кошик.список), кошик.список)
 ```
 
-```bash
-python tools/udav.py кошик.udav -o кошик.py
+```bash run
+udav кошик.udav -o кошик.py
 ```
 
 `кошик.py`:
 
-```python
+```python title="кошик.py" result
 class Кошик:
     def __init__(self):
         self.список = []
@@ -49,7 +49,7 @@ print(len(кошик.список), кошик.список)
 
 `оцінки.py`:
 
-```python
+```python title="оцінки.py"
 def average(grades):
     # An empty list has no average
     if not grades:
@@ -60,13 +60,13 @@ def average(grades):
 print("Average:", average([10, 11, 12]))
 ```
 
-```bash
-python tools/udav.py оцінки.py -o оцінки.udav
+```bash run
+udav оцінки.py -o оцінки.udav
 ```
 
 `оцінки.udav`:
 
-```udav
+```udav title="оцінки.udav" result
 функція average(grades):
     # An empty list has no average
     якщо не grades:
@@ -90,9 +90,13 @@ Udav не записує файл, якщо переклад змінив би �
 
 Переклад в Udav відмовляє, якщо у файлі Python є назва, що збігається з будь-яким словом Udav: ключовим словом, вбудованою назвою (наприклад, `список`) чи `своє`. Це стосується й атрибутів та іменованих аргументів, але не рядків і коментарів. Для файлу `mean.py`:
 
-```python
+```python title="mean.py"
 серед = 2.5
 print(серед)
+```
+
+```bash run error
+udav mean.py -o mean.udav
 ```
 
 ```text
@@ -102,9 +106,13 @@ udav: mean.py: у файлі є назви, що є словами Udav:
 
 У зворотному напрямку відмова стається, коли вбудовану функцію нема як назвати по-англійськи, бо це ім'я зайняте. Для файлу `a.udav`:
 
-```udav
+```udav title="a.udav"
 list = [1, 2]
 друкуй(список(list))
+```
+
+```bash run error
+udav a.udav -o a.py
 ```
 
 ```text
