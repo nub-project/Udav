@@ -27,21 +27,7 @@ python -m udav --check program.udav
 
 ## Tests
 
-Tests go in `*.test.udav` files:
-
-```udav
-тест "додає числа":
-    переконайся 2 + 2 == 4
-```
-
-`python -m udav test` runs all such files in the current folder and below. You can name files or folders, and `--filter text` keeps the tests whose name contains the text.
-
-```text
-PASS додає числа
-1 пройдено, 0 провалено
-```
-
-For `переконайся a == b` the `FAIL` line shows both values. Every test runs in a process of its own, so the code outside the tests runs again for each of them. `тест` blocks go only at the top level of the file, each with its own name. Test files cannot be imported or run as programs.
+`python -m udav test` runs the `тест` blocks of `*.test.udav` files in the current folder and below. See [Tests](../../tools/testing/) for how to write them.
 
 ## All commands
 

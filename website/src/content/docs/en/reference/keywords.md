@@ -76,7 +76,7 @@ They are keywords only at the start of a line that ends with `:`. Elsewhere they
 | `обери` | `match` |
 | `випадок` | `case` |
 
-`тест "назва":` declares a test and is a keyword only in `*.test.udav` files (see [tests](../../start/usage/#tests)).
+`тест "назва":` declares a test and is a keyword only in `*.test.udav` files (see [tests](../../tools/testing/)).
 
 ## Built-in names
 
