@@ -32,7 +32,7 @@
   - Do: `SyntaxError`, `IndentationError`, `tokenize.TokenError` з оригінальним рядком і позицією; те саме для `--check`.
   - Done when: тести покривають пропущену `:`, незакриті дужку й лапку, неправильний відступ.
   - Check: `python -m unittest tests.test_syntax_errors`
-- [ ] docs: document error messages
+- [x] docs: document error messages
   - Do: сторінка про помилки (uk та en) із прикладами реального виводу.
   - Done when: приклади на сторінці збігаються з тим, що друкує програма; сайт збирається.
   - Check: `npm --prefix website run build`

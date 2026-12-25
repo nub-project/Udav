@@ -38,7 +38,7 @@ ZeroDivisionError: ділення на нуль
 
 ## Syntax errors
 
-Udav finds these before running, so no line of the program is executed. `python -m udav --check програма.udav` prints the same message.
+Udav finds these before running, so no line of that file is executed. `python -m udav --check програма.udav` prints the same message.
 
 ### Missing colon
 
