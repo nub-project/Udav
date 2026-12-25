@@ -41,6 +41,9 @@ SOFT_KEYWORDS = {
     "випадок": "case",
 }
 
+# A soft keyword of *.test.udav files only.
+TEST = "тест"
+
 BUILTINS = {
     "друкуй": "print",
     "запитай": "input",

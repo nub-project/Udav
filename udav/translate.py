@@ -3,14 +3,15 @@ import io
 import tokenize
 import warnings
 
-from udav.words import KEYWORDS, SOFT_KEYWORDS
+from udav.testing import TEST_SUFFIX, build_tests
+from udav.words import KEYWORDS, SOFT_KEYWORDS, TEST
 
 _LAYOUT = {tokenize.COMMENT, tokenize.NL, tokenize.INDENT, tokenize.DEDENT}
 
 
 def translate(source: str) -> str:
     """Translate Udav source to Python, keeping every line on its number."""
-    python, _, failure = _translate(source)
+    python, _, _, failure = _translate(source)
     if failure:
         raise failure
     return python
@@ -19,7 +20,8 @@ def translate(source: str) -> str:
 def parse(source: str, filename: str) -> ast.Module:
     """Parse Udav source to a Python AST whose columns point into the Udav lines."""
     # A tokenizer failure is left to compile(), which knows where an unclosed bracket is.
-    python, edits, _ = _translate(source)
+    tests = filename.endswith(TEST_SUFFIX)
+    python, edits, test_rows, _ = _translate(source, tests)
     try:
         tree = _parse_python(python, filename)
     except SyntaxError:
@@ -35,6 +37,9 @@ def parse(source: str, filename: str) -> ast.Module:
             try:
                 _parse_python(python, "<udav>")
             except SyntaxError as error:
+                for row in test_rows:
+                    block = f"after 'with' statement on line {row}"
+                    error.msg = error.msg.replace(block, block.replace("with", TEST))
                 raise _relocate(error, source, filename, column) from None
         raise
     for node in ast.walk(tree):
@@ -43,6 +48,8 @@ def parse(source: str, filename: str) -> ast.Module:
             node.end_col_offset = _original_column(
                 edits.get(node.end_lineno, ()), node.end_col_offset
             )
+    if tests:
+        build_tests(tree, test_rows, source, filename)
     return tree
 
 
@@ -50,7 +57,9 @@ def compile_source(source: str, filename: str):
     """Compile Udav source; tracebacks and syntax errors point into the Udav lines."""
     tree = parse(source, filename)
     try:
-        return compile(tree, filename, "exec", dont_inherit=True)
+        # PYTHONOPTIMIZE would strip the assertions, and every test would pass.
+        optimize = 0 if filename.endswith(TEST_SUFFIX) else -1
+        return compile(tree, filename, "exec", dont_inherit=True, optimize=optimize)
     except SyntaxError as error:
         # Raised from the AST, so the columns are original ones already, counted in bytes.
         raise _relocate(error, source, filename, lambda row, offset: offset - 1) from None
@@ -83,11 +92,12 @@ def _relocate(error, source, filename, byte_column):
     return type(error)(error.msg, location)
 
 
-def _translate(source):
+def _translate(source, tests=False):
     # Not splitlines(): tokenize counts only "\n", not form feeds or U+2028.
     lines = source.split("\n")
     edits = {}
-    replacements, failure = _replacements(source)
+    replacements, failure = _replacements(source, tests)
+    test_rows = {token.start[0] for token, _ in replacements if token.string == TEST}
     # Right to left, so that earlier columns stay valid.
     for token, word in reversed(replacements):
         row, start = token.start
@@ -96,7 +106,7 @@ def _translate(source):
         # AST columns count UTF-8 bytes, unlike token columns.
         edit = len(line[:start].encode()), len(token.string.encode()), len(word)
         edits.setdefault(row, []).insert(0, edit)
-    return "\n".join(lines), edits, failure
+    return "\n".join(lines), edits, test_rows, failure
 
 
 def _original_column(edits, column):
@@ -108,23 +118,23 @@ def _original_column(edits, column):
     return column - shift
 
 
-def _replacements(source):
+def _replacements(source, tests):
     """Return the tokens to replace and the error that stopped the tokenizer, if any."""
     replacements, logical_line = [], []
     try:
         for token in tokenize.generate_tokens(io.StringIO(source).readline):
             if token.type == tokenize.NEWLINE:
-                replacements += _translate_logical_line(logical_line)
+                replacements += _translate_logical_line(logical_line, tests)
                 logical_line = []
             elif token.type not in _LAYOUT:
                 logical_line.append(token)
     except (SyntaxError, tokenize.TokenError) as failure:
-        replacements += _translate_logical_line(logical_line)
+        replacements += _translate_logical_line(logical_line, tests)
         return replacements, failure
     return replacements, None
 
 
-def _translate_logical_line(tokens):
+def _translate_logical_line(tokens, tests):
     for index, token in enumerate(tokens):
         if token.type != tokenize.NAME:
             continue
@@ -136,3 +146,12 @@ def _translate_logical_line(tokens):
             and tokens[-1].exact_type == tokenize.COLON
         ):
             yield token, SOFT_KEYWORDS[token.string]
+        elif (
+            tests
+            and index == 0
+            and token.string == TEST
+            and len(tokens) > 1
+            and tokens[1].type == tokenize.STRING
+        ):
+            # build_tests turns the `with` into a function.
+            yield token, "with"
