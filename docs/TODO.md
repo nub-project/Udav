@@ -64,7 +64,7 @@
 
 ## feat: formatter
 
-- [ ] feat: format source files with udav format
+- [x] feat: format source files with udav format
   - Do: SPEC, "Форматер", разом з `.editorconfig`. Взірець: `../Nickel/src/format.cpp`, `../Nickel/src/editorconfig.cpp`.
   - Done when: тести перевіряють стиль, коментарі, багаторядкові рядки та дужки, f-рядки, кожен ключ `.editorconfig`, ідемпотентність і незмінність AST на всіх прикладах.
   - Check: `python -m unittest test.test_format`

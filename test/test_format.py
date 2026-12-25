@@ -84,6 +84,34 @@ class StyleTest(FormatterTest):
             """,
         )
 
+    def test_type_parameters(self):
+        self.check(
+            """\
+            функція f[ T : ціле ](x) : поверни x[1 : 2]
+            клас A[ T : ціле=ціле ] : пропусти
+            type X[ T : ціле ]=список[ T ]
+            """,
+            """\
+            функція f[T: ціле](x): поверни x[1:2]
+            клас A[T: ціле = ціле]: пропусти
+            type X[T: ціле] = список[T]
+            """,
+        )
+
+    def test_names_and_numbers(self):
+        self.check(
+            """\
+            match(a, {"k" :1})
+            match[1 : 2]=x
+            y = 1.5 .hex( )+1 .real
+            """,
+            """\
+            match(a, {"k": 1})
+            match[1:2] = x
+            y = 1.5.hex() + 1 .real
+            """,
+        )
+
     def test_imports_and_keywords(self):
         self.check(
             """\

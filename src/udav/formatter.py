@@ -52,6 +52,7 @@ def format_source(source: str, options: Options) -> str:
     previous = code = None  # the last atom, and the last one that is not a comment
     indent = 0
     relative = False  # between `from` and `import`
+    declares = False  # the last atom is a name whose type parameters may follow
     for atom in atoms:
         bracket = brackets[-1]
         comment = atom.type == tokenize.COMMENT
@@ -91,10 +92,14 @@ def format_source(source: str, options: Options) -> str:
         if atom.word == "import":
             relative = False
         if atom.text in ("(", "[", "{"):
-            subscript = atom.text == "[" and not atom.first and _ends_value(code)
+            subscript = atom.text == "[" and not (atom.first or declares) and _ends_value(code)
             brackets.append(_Bracket(subscript, atom.text == "(", indent=indent))
         elif atom.text in (")", "]", "}"):
             brackets.pop()
+        declares = not atom.first and (
+            code.word in ("def", "class")
+            or (code.first and code.text == "type" and atom.type == tokenize.NAME)
+        )
         previous = code = atom
     if out and options.insert_final_newline:
         out.append("\n")
@@ -169,8 +174,11 @@ def _read_atoms(source, lines):
 def _mark_soft_keywords(line):
     # The Ukrainian ones are keywords already; these are the English spellings.
     if len(line) > 2 and line[0].text in ("match", "case") and line[1].text not in (".", "=", ":"):
-        if any(atom.text == ":" for atom in line[2:]):
-            line[0].word = line[0].text
+        depth = 0
+        for atom in line[1:]:
+            depth += (atom.text in ("(", "[", "{")) - (atom.text in (")", "]", "}"))
+            if atom.text == ":" and not depth:
+                line[0].word = line[0].text
 
 
 def _ends_value(atom):
@@ -209,7 +217,7 @@ def _space(previous, atom, relative):
     if text == ".":
         # `1.real` would be a float.
         if previous.type == tokenize.NUMBER:
-            return True
+            return "." not in previous.text
         return bool(previous.word) and previous.word not in _VALUE_WORDS
     if before == "." or (relative and before == "..."):
         return atom.word == "import"
