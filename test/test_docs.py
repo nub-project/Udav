@@ -42,7 +42,12 @@ sys.exit(main(sys.argv[1:]))
 class PageExamples(unittest.TestCase):
     def test_examples_print_what_the_pages_show(self):
         folders = "getting-started", "language", "tools", "reference"
-        pages = [page for folder in folders for page in sorted(DOCS.glob(f"{folder}/*.md"))]
+        pages = [
+            page
+            for locale in (DOCS, DOCS / "en")
+            for folder in folders
+            for page in sorted(locale.glob(f"{folder}/*.md"))
+        ]
         self.assertTrue(pages)
         for page in pages:
             with self.subTest(page=page.relative_to(DOCS).as_posix()):
