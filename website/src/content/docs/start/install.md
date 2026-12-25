@@ -19,4 +19,11 @@ python tools/udav.py test/run/greeting_function.udav
 
 Команда `python tools/udav.py` працює з кореня репозиторію.
 
+Щоб мати команду `udav` будь-де, встановіть клон через pip (бажано у venv):
+
+```bash
+pip install .
+udav --version
+```
+
 Далі: [як користуватися Udav](../usage/).

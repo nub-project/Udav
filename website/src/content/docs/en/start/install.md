@@ -19,4 +19,11 @@ python tools/udav.py test/run/greeting_function.udav
 
 The `python tools/udav.py` command works from the repository root.
 
+To get the `udav` command everywhere, install the clone with pip (preferably in a venv):
+
+```bash
+pip install .
+udav --version
+```
+
 Next: [how to use Udav](../usage/).

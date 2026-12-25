@@ -1,11 +1,17 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "udav"
 dynamic = ["version"]
+description = "Python з українськими словами"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
+
+[project.scripts]
+udav = "udav.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
