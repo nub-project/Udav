@@ -1,9 +1,9 @@
 import os
 import sys
-import tokenize
 import types
 
 from udav import __version__
+from udav.errors import report
 from udav.importer import add_builtin_aliases, compile_file
 
 HELP = """\
@@ -47,10 +47,8 @@ def _compile_file(path):
     except UnicodeDecodeError:
         error = f"{path}: файл не в кодуванні UTF-8"
     except SyntaxError as exception:
-        error = f"{path}:{exception.lineno}: синтаксична помилка: {exception.msg}"
-    except tokenize.TokenError as exception:
-        message, (line, _) = exception.args
-        error = f"{path}:{line}: синтаксична помилка: {message}"
+        report(type(exception), exception, None)
+        return None
     print(f"udav: {error}", file=sys.stderr)
     return None
 
@@ -62,4 +60,5 @@ def _run(code, path, args):
     sys.modules["__main__"] = module
     sys.argv = [path, *args]
     sys.path[0] = os.path.dirname(code.co_filename)
+    sys.excepthook = report
     exec(code, module.__dict__)
