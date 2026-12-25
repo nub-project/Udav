@@ -6,7 +6,7 @@ docs/PROGRESS.md, terms in docs/GLOSSARY.md.
 
 ## Commands
 
-- Run: `python tools/udav.py examples/example_0.udav`
+- Run: `python tools/udav.py test/run/greeting_function.udav`
 - Test: `python -m unittest discover -t . -s test`
 - Site: `npm --prefix website run build`
 
@@ -15,7 +15,8 @@ docs/PROGRESS.md, terms in docs/GLOSSARY.md.
 - `src/udav/` — the language: translator and tools
 - `test/` — unittest
 - `tools/` — helper scripts; `tools/udav.py` runs Udav from the repository
-- `examples/` — `.udav` programs, also used by tests
+- `test/run/` — `.udav` programs run by tests, each with `<name>.expected` and, if it reads input,
+  `<name>.stdin`; programs using `random` have no `.expected`
 - `website/` — Starlight site, Ukrainian at the root, English in `en/`
 
 ## Conventions
