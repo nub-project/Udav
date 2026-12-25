@@ -54,6 +54,7 @@ export default defineConfig({
             { slug: 'tools/format' },
             { slug: 'tools/convert' },
             { slug: 'tools/errors' },
+            { slug: 'tools/editors' },
           ],
         },
         {

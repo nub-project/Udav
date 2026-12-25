@@ -10,6 +10,7 @@ udav вхід.udav -o вихід.py          перекласти в Python
 udav вхід.py -o вихід.udav          перекласти в Udav
 udav format [шляхи]                 відформатувати файли .udav
 udav test [шляхи] [--filter текст]  запустити тести з файлів *.test.udav
+udav lsp                            мовний сервер для редактора
 udav --version                      показати версію
 udav --help                         показати довідку
 ```
@@ -54,6 +55,7 @@ udav --check програма.udav
 
 - `udav test` виконує блоки `тест` з файлів `*.test.udav` у поточній теці та вкладених: [Тести](/Udav/tools/testing/).
 - `udav format` переписує файли `.udav` в одному стилі; з `--check` лише перелічує, що змінилося б: [Форматер](/Udav/tools/format/).
+- `udav lsp` запускає мовний сервер для редактора: [Редактори](/Udav/tools/editors/).
 - `udav вхід -o вихід` перекладає між `.udav` та `.py`: [Переклад між Udav і Python](/Udav/tools/convert/).
 
 ## Код виходу

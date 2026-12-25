@@ -53,6 +53,7 @@ python tools/udav.py test/run/greeting_function.udav
 | `udav --check program.udav` | Check the syntax without running |
 | `udav test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
 | `udav format [paths] [--check\|--stdout]` | Format `.udav` files |
+| `udav lsp` | Language server for editors |
 | `udav input.udav -o output.py` | Translate Udav to Python |
 | `udav input.py -o output.udav` | Translate Python to Udav |
 | `udav --version` | Show the version |

@@ -10,6 +10,7 @@ udav вхід.udav -o вихід.py          convert into Python
 udav вхід.py -o вихід.udav          convert into Udav
 udav format [paths]                 format .udav files
 udav test [paths] [--filter text]   run the tests from *.test.udav files
+udav lsp                            language server for editors
 udav --version                      show the version
 udav --help                         show the help
 ```
@@ -56,6 +57,7 @@ udav --check програма.udav
 
 - `udav test` runs the `тест` blocks from `*.test.udav` files in the current folder and below: [Tests](/Udav/en/tools/testing/).
 - `udav format` rewrites `.udav` files in one style; with `--check` it only lists what would change: [Formatter](/Udav/en/tools/format/).
+- `udav lsp` starts the language server for editors: [Editors](/Udav/en/tools/editors/).
 - `udav вхід -o вихід` converts between `.udav` and `.py`: [Converting between Udav and Python](/Udav/en/tools/convert/).
 
 ## Exit code
