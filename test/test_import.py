@@ -31,7 +31,7 @@ class ImportTest(unittest.TestCase):
             capture_output=True,
             encoding="utf-8",
             cwd=self.directory,
-            env={**env, "PYTHONPATH": str(ROOT), "PYTHONIOENCODING": "utf-8"},
+            env={**env, "PYTHONPATH": str(ROOT / "src"), "PYTHONIOENCODING": "utf-8"},
             timeout=30,
         )
 

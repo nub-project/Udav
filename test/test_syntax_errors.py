@@ -1,7 +1,7 @@
 import unittest
 
-from tests.test_cli import udav
-from tests.test_errors import ProgramTest
+from test.test_cli import udav
+from test.test_errors import ProgramTest
 
 # The keywords and the Cyrillic text before an error move its columns.
 PREFIX = "якщо не неправда та 'ї': "

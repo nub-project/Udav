@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tests.test_cli import ROOT, udav
+from test.test_cli import ROOT, udav
 
 HEADER = "Трасування (найновіший виклик останній):\n"
 
@@ -24,7 +24,7 @@ class ErrorTest(ProgramTest):
     def run_program(self, source):
         result = udav(self.write("програма.udav", source))
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertNotIn(str(ROOT / "udav"), result.stderr)
+        self.assertNotIn(str(ROOT / "src"), result.stderr)
         self.assertNotIn("<frozen", result.stderr)
         return result.stderr
 

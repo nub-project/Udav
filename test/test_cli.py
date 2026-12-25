@@ -25,7 +25,7 @@ def udav(*args, stdin="", cwd=ROOT, **env):
         capture_output=True,
         encoding="utf-8",
         cwd=cwd,
-        env={**inherited, "PYTHONPATH": str(ROOT), **env},
+        env={**inherited, "PYTHONPATH": str(ROOT / "src"), **env},
         timeout=30,
     )
 
