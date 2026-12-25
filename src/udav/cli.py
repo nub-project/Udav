@@ -9,6 +9,7 @@ from udav.editorconfig import options_for
 from udav.errors import report
 from udav.formatter import format_source
 from udav.importer import compile_file, main_module
+from udav.lsp import serve
 from udav.processes import install, use_utf8
 from udav.runner import find_test_files, run_test, run_tests
 from udav.testing import TEST_SUFFIX
@@ -25,6 +26,7 @@ HELP = """\
       --stdout                        надрукувати результат для одного файлу
       -                               зі стандартного вводу в стандартний вивід
   udav test [шляхи] [--filter текст]  запустити тести з файлів *.test.udav
+  udav lsp                            мовний сервер для редактора (LSP)
   udav --version                      показати версію
   udav --help                         показати цю довідку
 """
@@ -46,6 +48,8 @@ def main(args=None):
             return _convert(source, target)
         case [source, "-o", _] if source.endswith(".py"):
             return _usage_error(f"{source} можна перекласти лише у файл .udav")
+        case ["lsp"]:
+            return serve()
         case ["format", *rest]:
             return _format(rest)
         case ["test", *rest]:

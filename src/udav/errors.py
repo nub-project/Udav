@@ -44,6 +44,11 @@ def report(kind, exception, trace):
         sys.stderr.write(chunk)
 
 
+def explanation(error):
+    """Return the message of a syntax error without its location."""
+    return _explain(error) or error.msg
+
+
 def describe(exception):
     """Return an exception as one message and the frame of the program that raised it."""
     summary = traceback.TracebackException.from_exception(exception)
