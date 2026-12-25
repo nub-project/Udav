@@ -31,7 +31,7 @@ export default defineConfig({
         {
           label: 'Інструменти',
           translations: { en: 'Tools' },
-          items: [{ slug: 'tools/errors' }, { slug: 'tools/testing' }],
+          items: [{ slug: 'tools/errors' }, { slug: 'tools/testing' }, { slug: 'tools/format' }],
         },
         {
           label: 'Довідник',

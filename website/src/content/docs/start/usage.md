@@ -31,25 +31,7 @@ python tools/udav.py --check програма.udav
 
 ## Форматування
 
-`python tools/udav.py format` переписує файли `.udav` у поточній теці та вкладених: вирівнює відступи й пробіли та залишає не більше двох порожніх рядків поспіль. Переноси рядків і коментарі лишаються, програма робить те саме, що й до форматування. Файл із синтаксичною помилкою не змінюється.
-
-```bash
-python tools/udav.py format               # усі файли .udav
-python tools/udav.py format --check тека  # перелічити, що зміниться, нічого не чіпаючи
-python tools/udav.py format --stdout програма.udav  # надрукувати результат
-python tools/udav.py format -             # зі стандартного вводу
-```
-
-Стиль задає `.editorconfig`: він читається від теки файлу вгору до `root = true`, ближчі файли перемагають. Діють секції `[*]`, `[**]`, `[*.udav]`, `[*.{udav,py}]`.
-
-| Ключ | Типово | Інші значення |
-| --- | --- | --- |
-| `indent_style` | `space` | `tab` |
-| `indent_size` | `4` | число або `tab`, щоб узяти `tab_width` |
-| `tab_width` | не задано | число |
-| `end_of_line` | `lf` | `crlf` |
-| `insert_final_newline` | `true` | `false` |
-| `trim_trailing_whitespace` | `true` | `false` (лишає пробіли в кінці коментарів) |
+`python tools/udav.py format` переписує файли `.udav` у поточній теці та вкладених в одному стилі. Ключі та налаштування описано на сторінці [Форматер](../../tools/format/).
 
 ## Усі команди
 
