@@ -1,12 +1,10 @@
-import builtins
 import os
 import sys
 import tokenize
 import types
 
 from udav import __version__
-from udav.translate import translate
-from udav.words import BUILTINS
+from udav.importer import add_builtin_aliases, compile_file
 
 HELP = """\
 Використання:
@@ -43,9 +41,7 @@ def main(args):
 def _compile_file(path):
     """Return the code object of a .udav file, or None after reporting why not."""
     try:
-        with open(path, encoding="utf-8-sig") as file:
-            source = file.read()
-        return compile(translate(source), os.path.abspath(path), "exec", dont_inherit=True)
+        return compile_file(os.path.abspath(path))
     except OSError:
         error = f"не вдалося відкрити файл: {path}"
     except UnicodeDecodeError:
@@ -62,8 +58,7 @@ def _compile_file(path):
 def _run(code, path, args):
     module = types.ModuleType("__main__")
     module.__file__ = code.co_filename
-    for name, original in BUILTINS.items():
-        setattr(module, name, getattr(builtins, original))
+    add_builtin_aliases(module.__dict__)
     sys.modules["__main__"] = module
     sys.argv = [path, *args]
     sys.path[0] = os.path.dirname(code.co_filename)
