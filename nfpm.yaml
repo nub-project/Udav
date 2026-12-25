@@ -1,0 +1,19 @@
+name: udav
+arch: all
+version: ${VERSION}
+maintainer: Udav maintainers <noreply@github.com>
+description: Python with Ukrainian words
+homepage: https://github.com/nub-project/Udav
+license: MIT
+contents:
+  - src: dist/udav.pyz
+    dst: /usr/bin/udav
+    file_info:
+      mode: 0755
+overrides:
+  deb:
+    depends:
+      - python3 (>= 3.12)
+  rpm:
+    depends:
+      - python3 >= 3.12
