@@ -76,6 +76,8 @@ They are keywords only at the start of a line that ends with `:`. Elsewhere they
 | `обери` | `match` |
 | `випадок` | `case` |
 
+`тест "назва":` declares a test and is a keyword only in `*.test.udav` files (see [tests](../../start/usage/#tests)).
+
 ## Built-in names
 
 These are not keywords but second names for Python functions, available in every `.udav` module. Your own variable of the same name takes precedence.

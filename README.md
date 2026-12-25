@@ -35,6 +35,7 @@ Run these commands from the project root:
 | --- | --- |
 | `python -m udav program.udav [arguments...]` | Run a program |
 | `python -m udav --check program.udav` | Check the syntax without running |
+| `python -m udav test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
 | `python -m udav --version` | Show the version |
 | `python -m udav --help` | Show the help |
 

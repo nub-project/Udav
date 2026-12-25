@@ -37,6 +37,10 @@
    "match": "^\\s*(обери|випадок)(?![\\p{L}\\p{N}_])(?=.*:\\s*(#.*)?$)"
   },
   {
+   "name": "keyword.control.udav",
+   "match": "^тест(?=\\s*[\"'])"
+  },
+  {
    "name": "variable.language.udav",
    "match": "(?<![\\p{L}\\p{N}_])(своє)(?![\\p{L}\\p{N}_])"
   },
