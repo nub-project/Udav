@@ -1,9 +1,11 @@
 import ast
 import sysconfig
+import tempfile
 import textwrap
 import unittest
 from pathlib import Path
 
+from udav.editorconfig import options_for
 from udav.formatter import Options, format_source
 from udav.translate import compile_source, parse
 
@@ -265,6 +267,66 @@ class StringTest(FormatterTest):
             \"\"\".strip()
             """,
         )
+
+
+class EditorConfigTest(unittest.TestCase):
+    SOURCE = "якщо x:\n  y  # c  \n"
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.directory = Path(directory.name)
+
+    def config(self, text, folder="."):
+        path = self.directory / folder / ".editorconfig"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def formatted(self, path="a.udav"):
+        return format_source(self.SOURCE, options_for(self.directory / path))
+
+    def keys(self, *lines):
+        self.config("\n".join(["root = true", "[*]", *lines]))
+        return self.formatted()
+
+    def test_defaults(self):
+        self.assertEqual(self.keys(), "якщо x:\n    y  # c\n")
+
+    def test_every_key(self):
+        cases = [
+            (["indent_style = tab"], "якщо x:\n\ty  # c\n"),
+            (["indent_style = space", "indent_size = 2"], "якщо x:\n  y  # c\n"),
+            (["indent_size = tab", "tab_width = 3"], "якщо x:\n   y  # c\n"),
+            (["tab_width = 3"], "якщо x:\n    y  # c\n"),
+            (["end_of_line = crlf"], "якщо x:\r\n    y  # c\r\n"),
+            (["insert_final_newline = false"], "якщо x:\n    y  # c"),
+            (["trim_trailing_whitespace = false"], "якщо x:\n    y  # c  \n"),
+            (["Indent_Size = TAB", "TAB_WIDTH = 1"], "якщо x:\n y  # c\n"),
+        ]
+        for lines, expected in cases:
+            with self.subTest(lines):
+                self.assertEqual(self.keys(*lines), expected)
+
+    def test_sections(self):
+        for section, size in [
+            ("*", 2),
+            ("**", 2),
+            ("*.udav", 2),
+            ("*.{py, udav}", 2),
+            ("*.py", 4),
+            ("a.udav", 4),
+        ]:
+            with self.subTest(section):
+                self.config(f"root = true\n[{section}]\nindent_size = 2\n")
+                self.assertEqual(self.formatted(), f"якщо x:\n{' ' * size}y  # c\n")
+
+    def test_nearer_files_win_and_root_stops(self):
+        self.config("root = true\n[*]\nindent_size = 8\n")
+        self.config("[*]\nindent_size = 2\nend_of_line = crlf\n", "a")
+        self.config("; c\n[*]\nindent_size = 1\nend_of_line = cr\n", "a/b")
+        self.assertEqual(self.formatted("a/b/c.udav"), "якщо x:\r\n y  # c\r\n")
+        self.config("root = true\n", "a/b")
+        self.assertEqual(self.formatted("a/b/c.udav"), "якщо x:\n    y  # c\n")
 
 
 class PreservationTest(FormatterTest):
