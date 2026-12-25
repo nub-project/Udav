@@ -86,7 +86,7 @@
 
 ## chore: release packages
 
-- [ ] chore: build the zipapp and release archives
+- [x] chore: build the zipapp and release archives
   - Do: `tools/build.py` створює `dist/udav.pyz` та архіви за SPEC, "Релізи"; `udav.cmd`; `nfpm.yaml` для deb і rpm; `pyproject.toml` з командою `udav`, придатний для pip.
   - Done when: тест збирає пакет і запускає приклад через `dist/udav.pyz` поза репозиторієм.
   - Check: `python -m unittest test.test_build`

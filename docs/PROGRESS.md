@@ -18,3 +18,5 @@ Facts for later sessions that the code does not show.
 - `convert.py` resolves scopes on the AST, not with `symtable` as SPEC suggests: `symtable` merges
   comprehensions into the enclosing function and on 3.14 adds annotation scopes.
 - setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.
+- nfpm is not installed; `VERSION=4.0.0 go run github.com/goreleaser/nfpm/v2/cmd/nfpm@latest package -f nfpm.yaml -p deb -t dist/`
+  (or `-p rpm`) builds the packages locally after `tools/build.py`.
