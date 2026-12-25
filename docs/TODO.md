@@ -108,7 +108,7 @@
   - Do: tools (запуск, тести, форматер, переклад, помилки) та reference (усі слова, відмінності від Python, обмеження, сумісність: таблиця слів заморожена з 4.0.0).
   - Done when: усі команди й ключі з SPEC описані та перевірені; сайт збирається.
   - Check: `npm --prefix website run build`
-- [ ] docs: translate the documentation to English
+- [x] docs: translate the documentation to English
   - Do: `website/src/content/docs/en/` відповідає українській версії сторінка в сторінку.
   - Done when: набір сторінок однаковий, сайт збирається.
   - Check: `npm --prefix website run build`

@@ -184,7 +184,7 @@ attempts = ціле(запитай("How many attempts do you want: "))
 game(attempts, random_number)
 ```
 
-More programs are on the [example programs](website/src/content/docs/en/guide/examples.md) page.
+The [tutorial](website/src/content/docs/en/getting-started/tutorial.md) builds a larger program step by step.
 
 ## Useful Links
 
