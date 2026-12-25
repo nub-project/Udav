@@ -14,6 +14,9 @@
 - Supports all standard Python modules
 - `.udav` files can import each other and Python modules
 - Object-Oriented Programming (OOP) support
+- Error messages in Ukrainian that point at your own lines
+- Built-in test blocks and a formatter
+- Translation between Udav and Python files in both directions
 
 ## Technologies Used
 
@@ -190,7 +193,7 @@ The [tutorial](website/src/content/docs/en/getting-started/tutorial.md) builds a
 
 - **Udav IDE**: [NUB_IDE](https://github.com/NikitaBerezhnyj/NUB_IDE)
 - **VS Code Extension**: [Udav Language Support](https://github.com/NikitaBerezhnyj/Udav_Language_Support_for_VS_Code)
-- **Documentation**: [nub-project-docs](https://nub-project-docs.netlify.app)
+- **Documentation**: [Udav documentation](https://nub-project.github.io/Udav/en/)
 
 ## License & Contribution
 
