@@ -3,20 +3,20 @@ title: Example programs
 description: Ready-made Udav programs, from a greeting to classes.
 ---
 
-Save the code to a `.udav` file and run `udav file.udav`.
+Save the code to a `.udav` file and run `python -m udav file.udav` from the repository root.
 
 ## Square of a number
 
 ```udav
-а = ціле(ввід("Enter a number: "))
-друк(а * а)
+а = ціле(запитай("Enter a number: "))
+друкуй(а * а)
 ```
 
 ## A greeting with a function
 
 ```udav
 функція привітання(прізвисько):
-    друк("Hello, " + прізвисько + "!")
+    друкуй("Hello, " + прізвисько + "!")
 
 привітання("User")
 ```
@@ -24,15 +24,15 @@ Save the code to a `.udav` file and run `udav file.udav`.
 ## Condition and loop
 
 ```udav
-а = ціле(ввід("Enter a number: "))
+а = ціле(запитай("Enter a number: "))
 
 якщо а > 0:
     лічильник = 0
     поки лічильник <= а:
-        друк("Hello, World!")
+        друкуй("Hello, World!")
         лічильник += 1
 інакше:
-    друк("Enter a positive number")
+    друкуй("Enter a positive number")
 ```
 
 ## Guess the number
@@ -40,27 +40,25 @@ Save the code to a `.udav` file and run `udav file.udav`.
 The user chooses the number of attempts. The random number comes from the `random` module of the Python standard library.
 
 ```udav
-отримати random
+підключи random
 
 функція гра(кількість_спроб, випадкове_число):
-    для спроба до діапазон(кількість_спроб):
-        користувацьке_число = ціле(ввід("Enter a number from 1 to 10: "))
+    для спроба серед діапазон(кількість_спроб):
+        користувацьке_число = ціле(запитай("Enter a number from 1 to 10: "))
         якщо користувацьке_число < випадкове_число:
-            друк("The number is higher")
-        інакшеЯкщо користувацьке_число > випадкове_число:
-            друк("The number is lower")
+            друкуй("The number is higher")
+        а_якщо користувацьке_число > випадкове_число:
+            друкуй("The number is lower")
         інакше:
-            друк("You won!")
-            повернути 0
-    друк("You lost")
-    друк("The number was: " + рядок(випадкове_число))
+            друкуй("You won!")
+            поверни 0
+    друкуй("You lost")
+    друкуй(f"The number was: {випадкове_число}")
 
-випадкове_число = random.randrange(1, 10)
-кількість_спроб = ціле(ввід("How many attempts: "))
+випадкове_число = random.randint(1, 10)
+кількість_спроб = ціле(запитай("How many attempts: "))
 гра(кількість_спроб, випадкове_число)
 ```
-
-The text is joined with `+` and `рядок()` instead of an f-string: f-strings have a [quirk](../../reference/limitations/).
 
 ## Classes
 
@@ -71,22 +69,22 @@ The text is joined with `+` and `рядок()` instead of an f-string: f-strings
         своє.вік = вік
 
     функція голос(своє):
-        викинути NotImplementedError("Implement this in subclasses")
+        кинь NotImplementedError("Implement this in subclasses")
 
 
 клас Собака(Тварина):
     функція голос(своє):
-        повернути "Woof!"
+        поверни "Woof!"
 
 
 клас Кіт(Тварина):
     функція голос(своє):
-        повернути "Meow!"
+        поверни "Meow!"
 
 
 пес = Собака("Lord", 3)
 кішка = Кіт("Fluffy", 2)
 
-друк(пес.прізвисько + " says: " + пес.голос())
-друк(кішка.прізвисько + " says: " + кішка.голос())
+друкуй(пес.прізвисько + " says: " + пес.голос())
+друкуй(кішка.прізвисько + " says: " + кішка.голос())
 ```
