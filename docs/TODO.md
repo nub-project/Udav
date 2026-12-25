@@ -104,7 +104,7 @@
   - Do: структура за взірцем `../Nickel/website`: getting-started (встановлення, перша програма, підручник, командний рядок) та language (значення й типи, оператори, рядки, керування потоком, функції, колекції, класи, модулі, винятки). Писати для людини, яка не знає Python.
   - Done when: кожен приклад коду запущений і дає показаний вивід; сайт збирається.
   - Check: `npm --prefix website run build`
-- [ ] docs: rewrite the tools and reference sections in Ukrainian
+- [x] docs: rewrite the tools and reference sections in Ukrainian
   - Do: tools (запуск, тести, форматер, переклад, помилки) та reference (усі слова, відмінності від Python, обмеження, сумісність: таблиця слів заморожена з 4.0.0).
   - Done when: усі команди й ключі з SPEC описані та перевірені; сайт збирається.
   - Check: `npm --prefix website run build`
