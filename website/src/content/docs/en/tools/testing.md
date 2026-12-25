@@ -3,7 +3,7 @@ title: Tests
 description: How to write tests and run them with udav test.
 ---
 
-A test checks that a program does what you expect of it. Tests go in files whose names end in `.test.udav`, next to the code they test. `python -m udav test` runs them.
+A test checks that a program does what you expect of it. Tests go in files whose names end in `.test.udav`, next to the code they test. `python tools/udav.py test` runs them.
 
 ## A first test
 
@@ -35,7 +35,7 @@ Create a folder `крамниця` ("shop") with two files in the repository roo
 ```
 
 ```bash
-python -m udav test крамниця
+python tools/udav.py test крамниця
 ```
 
 ```text
@@ -50,10 +50,10 @@ The third test found a bug: `зі_знижкою` subtracts the percentage as if
 ## Running
 
 ```bash
-python -m udav test                          # everything in the current folder and below
-python -m udav test крамниця                 # this folder only
-python -m udav test крамниця/кошик.test.udav # this file only
-python -m udav test крамниця --filter кошик  # tests with "кошик" in the name
+python tools/udav.py test                          # everything in the current folder and below
+python tools/udav.py test крамниця                 # this folder only
+python tools/udav.py test крамниця/кошик.test.udav # this file only
+python tools/udav.py test крамниця --filter кошик  # tests with "кошик" in the name
 ```
 
 You can name several folders and files. `--filter` looks for a part of the test name and is case-sensitive.

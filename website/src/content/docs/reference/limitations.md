@@ -7,7 +7,7 @@ description: Особливості поточної версії Udav, про �
 
 ## Немає команди `udav`
 
-Udav запускається як `python -m udav` з кореня [репозиторію](../../start/install/).
+Udav запускається як `python tools/udav.py` з кореня [репозиторію](../../start/install/).
 
 ## Англійські назви Python
 

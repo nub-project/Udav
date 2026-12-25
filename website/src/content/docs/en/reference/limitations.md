@@ -7,7 +7,7 @@ This is current behaviour, not rules of the language. Some of it will be fixed.
 
 ## No `udav` command
 
-Udav runs as `python -m udav` from the root of the [repository](../../start/install/).
+Udav runs as `python tools/udav.py` from the root of the [repository](../../start/install/).
 
 ## English Python names
 

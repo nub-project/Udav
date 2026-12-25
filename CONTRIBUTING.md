@@ -37,8 +37,8 @@ You need Python 3.12 or newer. The language has no third-party runtime dependenc
 nothing to build or install: run it from the repository root.
 
 ```bash
-python -m udav examples/example_0.udav
-python -m unittest discover -t . -s tests
+python tools/udav.py examples/example_0.udav
+python -m unittest discover -t . -s test
 ```
 
 The documentation site lives in `website/` and needs Node.js:
