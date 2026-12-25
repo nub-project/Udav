@@ -59,7 +59,12 @@ export default defineConfig({
         {
           label: 'Довідник',
           translations: { en: 'Reference' },
-          items: [{ slug: 'reference/keywords' }, { slug: 'reference/limitations' }],
+          items: [
+            { slug: 'reference/keywords' },
+            { slug: 'reference/differences' },
+            { slug: 'reference/limitations' },
+            { slug: 'reference/compatibility' },
+          ],
         },
       ],
     }),

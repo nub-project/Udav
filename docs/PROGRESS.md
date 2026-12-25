@@ -21,6 +21,8 @@ Facts for later sessions that the code does not show.
 - setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.
 - nfpm is not installed; `VERSION=4.0.0 go run github.com/goreleaser/nfpm/v2/cmd/nfpm@latest package -f nfpm.yaml -p deb -t dist/`
   (or `-p rpm`) builds the packages locally after `tools/build.py`.
-- `test/test_docs.py` runs the `udav run` and `bash run` blocks of `website/` `getting-started/` and
-  `language/` and compares them with the `text` block that follows; its docstring lists the markers.
+- `test/test_docs.py` runs the `udav run` and `bash run` blocks of the Ukrainian `website/` pages and
+  compares them with the `text` block that follows; its docstring lists the markers.
+- Python 3.12 marks a call in a traceback with `^` only, 3.13+ with `~~~^^`, so a page example must not
+  show a traceback frame that is a call.
 - `en/guide/` still has the pages of the old structure; only its sidebar entries are gone.
