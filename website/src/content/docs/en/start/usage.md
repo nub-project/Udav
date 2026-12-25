@@ -1,39 +1,45 @@
 ---
 title: Usage
-description: How to run .udav files and turn them into Python files.
+description: How to run and check .udav files.
 ---
 
-Udav files have the `.udav` extension.
+Udav files have the `.udav` extension. Run the commands below from the repository root (see [installation](../install/)). On Linux and macOS write `python3` instead of `python`.
 
 ## Run
 
 ```bash
-udav example.udav
+python -m udav examples/example_0.udav
 ```
 
-The compiler translates the file to Python and runs the result right away.
-
-## Save as Python
-
-The `-b` (`--build`) flag does not run the code but saves the translation to a file. `-o` (`--output`) sets the file name, and `.py` is added for you. Without `-o` the file is called `program.py`.
+Everything after the file name goes to the program itself, in `sys.argv`:
 
 ```bash
-udav example.udav -o my_file -b
-python my_file.py
+python -m udav program.udav first second
 ```
 
-Flags go after the file name. `-o` only makes sense together with `-b`.
+## Check the syntax
 
-## All options
+`--check` translates and compiles the file without running it. It prints nothing when there are no errors.
 
-| Option | What it does |
+```bash
+python -m udav --check program.udav
+```
+
+## All commands
+
+| Command | What it does |
 | --- | --- |
-| `-h`, `--help` | Shows help |
-| `-b`, `--build` | Saves a Python file instead of running |
-| `-o`, `--output name` | Name of the Python file (without `.py`) |
-| `-i`, `--init` | Copies `udav` to the system folder |
-| `-u`, `--uninit` | Removes it from there |
+| `python -m udav program.udav [arguments...]` | Runs a program |
+| `python -m udav --check program.udav` | Checks the syntax without running |
+| `python -m udav --version` | Shows the version |
+| `python -m udav --help` | Shows help |
 
-:::caution
-On Windows, running without `-b` currently does not work for programs with several lines. Save the code with `-b` and run `python file.py`. Details on the [limitations](../../reference/limitations/) page.
-:::
+The help and Udav's own messages are in Ukrainian.
+
+## Exit code
+
+- When running a program: the program's own code.
+- `1`: an error, including a syntax error or an unreadable file.
+- `2`: a wrong invocation.
+
+Files are read as UTF-8 (a BOM is allowed), and input and output are UTF-8 too.
