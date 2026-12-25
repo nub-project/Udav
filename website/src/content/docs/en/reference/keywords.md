@@ -95,5 +95,5 @@ These are not keywords but second names for Python functions, available in every
 
 ## `своє`
 
-Written instead of `self` by convention. Like `self` in Python it is not a keyword, and Udav does not replace it.
+Written instead of `self` by convention. Like `self` in Python it is not a keyword, and Udav does not replace it when running a program. Only [conversion between Udav and Python](../../tools/convert/) does.
 

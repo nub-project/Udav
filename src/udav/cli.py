@@ -1,8 +1,10 @@
+import ast
 import codecs
 import os
 import sys
 
 from udav import __version__
+from udav.convert import ConversionError, python_to_udav, udav_to_python
 from udav.editorconfig import options_for
 from udav.errors import report
 from udav.formatter import format_source
@@ -15,6 +17,8 @@ HELP = """\
 Використання:
   udav програма.udav [аргументи...]   запустити
   udav --check програма.udav          перевірити синтаксис, не запускати
+  udav вхід.udav -o вихід.py          перекласти в Python
+  udav вхід.py -o вихід.udav          перекласти в Udav
   udav format [шляхи]                 відформатувати файли .udav
       --check                         лише перелічити ті, що зміняться
       --stdout                        надрукувати результат для одного файлу
@@ -37,6 +41,10 @@ def main(args):
             print(f"udav {__version__}")
         case ["--check", path]:
             return 0 if _compile_file(path) else 1
+        case [source, "-o", target] if _convertible(source, target):
+            return _convert(source, target)
+        case [source, "-o", _] if source.endswith(".py"):
+            return _usage_error(f"{source} можна перекласти лише у файл .udav")
         case ["format", *rest]:
             return _format(rest)
         case ["test", *rest]:
@@ -168,6 +176,49 @@ def _formatted(data, path):
     options = options_for("stdin.udav" if standard_input else path)
     bom = codecs.BOM_UTF8 if data.startswith(codecs.BOM_UTF8) else b""
     return bom + format_source(source, options).encode()
+
+
+def _convertible(source, target):
+    pairs = (".udav", ".py"), (".py", ".udav")
+    return any(source.endswith(left) and target.endswith(right) for left, right in pairs)
+
+
+def _convert(source, target):
+    if source.endswith(TEST_SUFFIX):
+        return _usage_error(f"{source} є тестовим файлом, у Python його не перекласти")
+    try:
+        with open(source, "rb") as file:
+            data = file.read()
+        text = data.decode("utf-8-sig")
+    except OSError:
+        print(f"udav: не вдалося відкрити файл: {source}", file=sys.stderr)
+        return 1
+    except UnicodeDecodeError:
+        print(f"udav: {source}: файл не в кодуванні UTF-8", file=sys.stderr)
+        return 1
+    newline = "\r\n" if "\r\n" in text else "\n"
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    try:
+        if source.endswith(".udav"):
+            compile_source(text, os.path.abspath(source))
+            result = udav_to_python(text)
+        else:
+            compile(text, os.path.abspath(source), "exec", ast.PyCF_ONLY_AST, dont_inherit=True)
+            result = python_to_udav(text)
+    except SyntaxError as error:
+        report(type(error), error, None)
+        return 1
+    except ConversionError as error:
+        print(f"udav: {source}: {error}", file=sys.stderr)
+        return 1
+    bom = codecs.BOM_UTF8 if data.startswith(codecs.BOM_UTF8) else b""
+    try:
+        with open(target, "wb") as file:
+            file.write(bom + result.replace("\n", newline).encode())
+    except OSError:
+        print(f"udav: не вдалося записати файл: {target}", file=sys.stderr)
+        return 1
+    return 0
 
 
 def _compile_file(path):

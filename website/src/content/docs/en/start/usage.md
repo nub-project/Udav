@@ -33,6 +33,10 @@ python tools/udav.py --check program.udav
 
 `python tools/udav.py format` rewrites the `.udav` files in the current folder and below into one style. See [Formatter](../../tools/format/) for its options and settings.
 
+## Convert between Udav and Python
+
+`python tools/udav.py input.udav -o output.py` translates a file to plain Python, and `python tools/udav.py input.py -o output.udav` translates it back. The rules and refusals are on the [Converting between Udav and Python](../../tools/convert/) page.
+
 ## All commands
 
 | Command | What it does |
@@ -41,6 +45,8 @@ python tools/udav.py --check program.udav
 | `python tools/udav.py --check program.udav` | Checks the syntax without running |
 | `python tools/udav.py test [paths] [--filter text]` | Runs the tests of `*.test.udav` files |
 | `python tools/udav.py format [paths] [--check\|--stdout]` | Formats `.udav` files |
+| `python tools/udav.py input.udav -o output.py` | Translates to Python |
+| `python tools/udav.py input.py -o output.udav` | Translates to Udav |
 | `python tools/udav.py --version` | Shows the version |
 | `python tools/udav.py --help` | Shows help |
 

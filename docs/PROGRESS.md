@@ -15,4 +15,6 @@ Facts for later sessions that the code does not show.
   with `runpy.run_path`, which reads it as Python. Not handled yet.
 - Builtin aliases are real module attributes, so `із пакет підключи список` gets the builtin `list`,
   not a `список.udav` submodule that nothing has imported yet.
+- `convert.py` resolves scopes on the AST, not with `symtable` as SPEC suggests: `symtable` merges
+  comprehensions into the enclosing function and on 3.14 adds annotation scopes.
 - setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.

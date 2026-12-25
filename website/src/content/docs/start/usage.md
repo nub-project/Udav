@@ -33,6 +33,10 @@ python tools/udav.py --check програма.udav
 
 `python tools/udav.py format` переписує файли `.udav` у поточній теці та вкладених в одному стилі. Ключі та налаштування описано на сторінці [Форматер](../../tools/format/).
 
+## Переклад між Udav і Python
+
+`python tools/udav.py вхід.udav -o вихід.py` перекладає файл у звичайний Python, а `python tools/udav.py вхід.py -o вихід.udav` — назад. Правила та відмови описано на сторінці [Переклад між Udav і Python](../../tools/convert/).
+
 ## Усі команди
 
 | Команда | Що робить |
@@ -41,6 +45,8 @@ python tools/udav.py --check програма.udav
 | `python tools/udav.py --check програма.udav` | Перевіряє синтаксис без запуску |
 | `python tools/udav.py test [шляхи] [--filter текст]` | Запускає тести з файлів `*.test.udav` |
 | `python tools/udav.py format [шляхи] [--check\|--stdout]` | Форматує файли `.udav` |
+| `python tools/udav.py вхід.udav -o вихід.py` | Перекладає в Python |
+| `python tools/udav.py вхід.py -o вихід.udav` | Перекладає в Udav |
 | `python tools/udav.py --version` | Показує версію |
 | `python tools/udav.py --help` | Показує довідку |
 

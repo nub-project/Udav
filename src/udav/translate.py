@@ -118,34 +118,35 @@ def _original_column(edits, column):
     return column - shift
 
 
-def find_replacements(source, tests):
+def find_replacements(source, tests, keywords=KEYWORDS, soft_keywords=SOFT_KEYWORDS):
     """Return the tokens to replace and the error that stopped the tokenizer, if any."""
     replacements, logical_line = [], []
+    rules = tests, keywords, soft_keywords
     try:
         for token in tokenize.generate_tokens(io.StringIO(source).readline):
             if token.type == tokenize.NEWLINE:
-                replacements += _translate_logical_line(logical_line, tests)
+                replacements += _translate_logical_line(logical_line, *rules)
                 logical_line = []
             elif token.type not in _LAYOUT:
                 logical_line.append(token)
     except (SyntaxError, tokenize.TokenError) as failure:
-        replacements += _translate_logical_line(logical_line, tests)
+        replacements += _translate_logical_line(logical_line, *rules)
         return replacements, failure
     return replacements, None
 
 
-def _translate_logical_line(tokens, tests):
+def _translate_logical_line(tokens, tests, keywords, soft_keywords):
     for index, token in enumerate(tokens):
         if token.type != tokenize.NAME:
             continue
-        if token.string in KEYWORDS:
-            yield token, KEYWORDS[token.string]
+        if token.string in keywords:
+            yield token, keywords[token.string]
         elif (
             index == 0
-            and token.string in SOFT_KEYWORDS
+            and token.string in soft_keywords
             and tokens[-1].exact_type == tokenize.COLON
         ):
-            yield token, SOFT_KEYWORDS[token.string]
+            yield token, soft_keywords[token.string]
         elif (
             tests
             and index == 0
