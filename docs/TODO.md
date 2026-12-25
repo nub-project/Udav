@@ -55,6 +55,13 @@
   - Done when: усі тести проходять з `test/`, `python tools/udav.py examples/example_0.udav` працює, старі шляхи ніде не згадані, крім docs/TODO.md.
   - Check: `python -m unittest discover -t . -s test`
 
+## refactor: test programs
+
+- [ ] refactor: move examples to test/run
+  - Do: як `test/run/` у `../Nickel`: програми з `examples/` перенести в `test/run/` через `git mv`, дати змістовні назви замість `example_N`, поруч з кожною покласти `<назва>.expected` з очікуваним виводом. Якщо програмі потрібен ввід, він лежить поруч у `<назва>.stdin`. Програми з `random` без `.expected`, для них перевіряється лише код виходу. `test/test_cli.py` бере все з `test/run/`. Оновити AGENTS.md, README та сайт (uk та en): приклади для людей живуть на сайті.
+  - Done when: теки `examples/` немає, кожна програма з `test/run/` перевіряється тестом, посилань на `examples/` поза docs/TODO.md не лишилося.
+  - Check: `python -m unittest test.test_cli`
+
 ## feat: formatter
 
 - [ ] feat: format source files with udav format
@@ -62,9 +69,9 @@
   - Done when: тести перевіряють стиль, коментарі, багаторядкові рядки та дужки, f-рядки, кожен ключ `.editorconfig`, ідемпотентність і незмінність AST на всіх прикладах.
   - Check: `python -m unittest test.test_format`
 - [ ] docs: document udav format
-  - Do: сторінка інструмента (uk та en); відформатувати `examples/`.
-  - Done when: `python tools/udav.py format --check examples` повертає 0, сайт збирається.
-  - Check: `python tools/udav.py format --check examples`
+  - Do: сторінка інструмента (uk та en); відформатувати `test/run/`.
+  - Done when: `python tools/udav.py format --check test/run` повертає 0, сайт збирається.
+  - Check: `python tools/udav.py format --check test/run`
 
 ## feat: python conversion
 
