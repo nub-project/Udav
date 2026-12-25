@@ -93,8 +93,10 @@ def _start_test(path, name):
 
 def run_test(path, name):
     """Run one test in this process and return its exit code."""
+    # The test may change both of these.
+    output, full_path = sys.stdout, os.path.abspath(path)
     try:
-        code = compile_file(os.path.abspath(path))
+        code = compile_file(full_path)
         namespace = main_module(path, []).__dict__
         exec(code, namespace)
         # Calling a generator runs nothing, so it must not count as passed.
@@ -104,8 +106,8 @@ def run_test(path, name):
     except KeyboardInterrupt:
         raise
     except BaseException as exception:
-        reason = _reason(exception, os.path.abspath(path))
-    print(f"FAIL {name}: {reason}")
+        reason = _reason(exception, full_path)
+    print(f"FAIL {name}: {reason}", file=output, flush=True)
     return _FAILED
 
 

@@ -39,7 +39,7 @@
 
 ## feat: test blocks
 
-- [ ] feat: run test blocks with udav test
+- [x] feat: run test blocks with udav test
   - Do: SPEC, "Тести". Взірець поведінки: `../Nickel/website/src/content/docs/tools/testing.md`.
   - Done when: тести покривають пошук файлів, `--filter`, вивід обох значень, ізоляцію тестів, коди виходу, відмову імпортувати тестовий файл.
   - Check: `python -m unittest tests.test_runner`

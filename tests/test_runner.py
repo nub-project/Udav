@@ -78,6 +78,13 @@ class RunnerTest(ProgramTest):
             "підключи os; os._exit(0)", "програма завершилася до кінця тесту (код 0)"
         )
 
+    def test_a_test_cannot_disturb_its_report(self):
+        for change in ("io, sys; sys.stdout = io.StringIO()", "os; os.chdir('..')"):
+            self.assert_fails(
+                f"підключи {change}; переконайся 1 == 2",
+                "рядок 2: значення не рівні: ліворуч 1, праворуч 2",
+            )
+
     def test_optimized_python_keeps_assertions(self):
         result = self.run_file('тест "т": переконайся неправда\n', PYTHONOPTIMIZE="1")
         self.assertEqual(result.returncode, 1, result.stdout)
@@ -86,7 +93,7 @@ class RunnerTest(ProgramTest):
         change = "    переконайся стан == []\n    стан.append(1)\n    os.environ['УДАВ'] = '1'\n"
         result = self.run_file(
             "підключи os\nстан = []\n"
-            f'тест "перший":\n{change}    переконайся "УДАВ" == os.environ["УДАВ"] або правда\n'
+            f'тест "перший":\n{change}'
             f'тест "другий":\n    переконайся "УДАВ" не серед os.environ\n{change}'
         )
         self.assert_report(result, "PASS перший", "PASS другий", "2 пройдено, 0 провалено")
