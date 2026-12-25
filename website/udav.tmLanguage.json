@@ -1,0 +1,56 @@
+{
+ "name": "udav",
+ "scopeName": "source.udav",
+ "patterns": [
+  {
+   "name": "comment.line.number-sign.udav",
+   "match": "#.*$"
+  },
+  {
+   "name": "string.quoted.double.udav",
+   "begin": "[fF]?\"",
+   "end": "\"",
+   "patterns": [
+    {
+     "name": "constant.character.escape.udav",
+     "match": "\\\\."
+    }
+   ]
+  },
+  {
+   "name": "string.quoted.single.udav",
+   "begin": "[fF]?'",
+   "end": "'",
+   "patterns": [
+    {
+     "name": "constant.character.escape.udav",
+     "match": "\\\\."
+    }
+   ]
+  },
+  {
+   "name": "constant.numeric.udav",
+   "match": "(?<![\\p{L}\\p{N}_])\\d+(\\.\\d+)?"
+  },
+  {
+   "name": "keyword.control.udav",
+   "match": "(?<![\\p{L}\\p{N}_])(застосовуючи|асинхронний|інакшеЯкщо|продовжити|пропустити|спробувати|неЛокально|генерувати|повернути|очікувати|глобально|ствердити|зупинити|отримати|викинути|вилучити|функція|нарешті|інакше|лямбда|окрім|існує|якщо|поки|клас|або|для|від|не|та|як|до)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "constant.language.udav",
+   "match": "(?<![\\p{L}\\p{N}_])(правда|брехня|ніщо)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "support.function.builtin.udav",
+   "match": "(?<![\\p{L}\\p{N}_])(діапазон|дійсне|рядок|друк|ввід|ціле|своє)(?![\\p{L}\\p{N}_])"
+  },
+  {
+   "name": "entity.name.function.udav",
+   "match": "(?<![\\p{L}\\p{N}_])[\\p{L}_][\\p{L}\\p{N}_]*(?=\\()"
+  },
+  {
+   "name": "keyword.operator.udav",
+   "match": "->|==|!=|<=|>=|\\+=|-=|\\*=|/=|[-+*/%<>=]"
+  }
+ ]
+}
