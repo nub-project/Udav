@@ -1,9 +1,10 @@
-"""Run the code of the guide pages and compare it with the output shown there.
+"""Run the code of the site pages and compare it with the output shown there.
 
 A `udav run` block is a program and `bash run` is a udav command; the `text` block
-that follows either is its output. `run error` expects a failure. A block with
-title="name" is saved under that name for the rest of the page. `<!-- stdin ... -->`
-is the input of the next run.
+that follows either is its output; a silent run needs none. `run error` expects a
+failure. A block with title="name" is saved under that name for the rest of the page,
+and one marked `result` is compared with that file instead. `<!-- stdin ... -->` is
+the input of the next run.
 """
 
 import os
@@ -38,9 +39,10 @@ sys.exit(main(sys.argv[1:]))
 """
 
 
-class GuideExamples(unittest.TestCase):
+class PageExamples(unittest.TestCase):
     def test_examples_print_what_the_pages_show(self):
-        pages = sorted(DOCS.glob("getting-started/*.md")) + sorted(DOCS.glob("language/*.md"))
+        folders = "getting-started", "language", "tools", "reference"
+        pages = [page for folder in folders for page in sorted(DOCS.glob(f"{folder}/*.md"))]
         self.assertTrue(pages)
         for page in pages:
             with self.subTest(page=page.relative_to(DOCS).as_posix()):
@@ -56,6 +58,8 @@ class GuideExamples(unittest.TestCase):
                     continue
                 language, *meta = part["info"].split() or [""]
                 title = re.search(r'title="(.+?)"', part["info"])
+                if pending == "" and language != "text":
+                    pending = None
                 if pending is not None:
                     # The command to type may stand between a program and its output.
                     if language == "bash" and "run" not in meta:
@@ -65,6 +69,10 @@ class GuideExamples(unittest.TestCase):
                     pending = None
                     continue
                 name = title[1] if title else "програма.udav"
+                if "result" in meta:
+                    written = Path(folder, name).read_text(encoding="utf-8")
+                    self.assertEqual(written, part["body"])
+                    continue
                 if title or language == "udav":
                     path = Path(folder, name)
                     path.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +81,7 @@ class GuideExamples(unittest.TestCase):
                     args = part["body"].split()[1:] if language == "bash" else [name]
                     pending = self._run(args, folder, stdin, failing="error" in meta)
                     stdin = ""
-        self.assertIsNone(pending, "a run block needs a text block after it")
+        self.assertIn(pending, (None, ""), "a run block needs a text block after it")
 
     def _run(self, args, folder, stdin, failing):
         result = subprocess.run(
