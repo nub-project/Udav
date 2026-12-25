@@ -8,7 +8,7 @@ from tests.test_cli import ROOT, udav
 HEADER = "Трасування (найновіший виклик останній):\n"
 
 
-class ErrorTest(unittest.TestCase):
+class ProgramTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -19,6 +19,8 @@ class ErrorTest(unittest.TestCase):
         path.write_text(source, encoding="utf-8")
         return path
 
+
+class ErrorTest(ProgramTest):
     def run_program(self, source):
         result = udav(self.write("програма.udav", source))
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -210,7 +212,7 @@ class ErrorTest(unittest.TestCase):
         self.write("модуль.udav", "якщо x\n    пропусти\n")
         stderr = self.run_program("підключи модуль\n")
         self.assertNotIn("ast.py", stderr)
-        self.assertEqual(stderr.splitlines()[-1], "SyntaxError: expected ':'")
+        self.assertEqual(stderr.splitlines()[-1], "SyntaxError: пропущено ':'")
 
     def test_library_frames_are_kept(self):
         stderr = self.run_program("підключи json\njson.loads('{')\n")

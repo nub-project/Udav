@@ -5,11 +5,13 @@ import re
 import sys
 import traceback
 
-from udav.words import BUILTINS
+from udav.words import BUILTINS, KEYWORDS, SOFT_KEYWORDS
 
 _PACKAGE = os.path.dirname(__file__) + os.sep
 
 _WORDS = {original: word for word, original in BUILTINS.items()} | {"NoneType": "нічого"}
+
+_KEYWORDS = {original: word for word, original in (KEYWORDS | SOFT_KEYWORDS).items()}
 
 _HEADERS = {
     "Exception Group Traceback (most recent call last):": (
@@ -33,13 +35,22 @@ def report(kind, exception, trace):
     for chunk in summary.format():
         # A header is a chunk of its own, possibly behind the margin of an exception group.
         header = chunk.strip(" |+\n")
-        sys.stderr.write(chunk.replace(header, _HEADERS[header]) if header in _HEADERS else chunk)
+        if header in _HEADERS:
+            chunk = chunk.replace(header, _HEADERS[header])
+        # The location of a syntax error, which is not a frame of the stack.
+        chunk = re.sub(
+            r'\A([ |]*)File "(.*)", line (\d+)\n\Z', r'\1Файл "\2", рядок \3\n', chunk
+        )
+        sys.stderr.write(chunk)
 
 
 def _prepare(summary, exception):
     summary.stack = _Stack(_program_frames(summary.stack))
     explanation = _explain(exception)
-    if explanation:
+    if explanation and isinstance(exception, SyntaxError):
+        # Its format also quotes the line, so only the message is replaced.
+        summary.msg = explanation
+    elif explanation:
         suggestion = re.search(r"Did you mean:? '([^']+)'", "".join(summary.format_exception_only()))
         if suggestion:
             explanation += f". Можливо, ви мали на увазі '{suggestion[1]}'?"
@@ -98,8 +109,10 @@ def _explain(exception):
         return "файл або теку не знайдено: " + " -> ".join(
             repr(os.fspath(name)) for name in names if name is not None
         )
+    # str() of a SyntaxError also names the file and the line.
+    message = exception.msg if isinstance(exception, SyntaxError) else str(exception)
     for kind, pattern, explanation in _MESSAGES:
-        if type(exception) is kind and (match := re.fullmatch(pattern, str(exception))):
+        if type(exception) is kind and (match := re.fullmatch(pattern, str(message))):
             return explanation(*match.groups()) if callable(explanation) else explanation
 
 
@@ -141,10 +154,47 @@ def _not_integer(base, value):
     return f"{_call('int')}: {value} не є цілим числом{suffix}"
 
 
+def _mismatched(closing, opening, line):
+    where = f" у рядку {line}" if line else ""
+    return f"дужка '{closing}' не відповідає відкритій дужці '{opening}'{where}"
+
+
+def _block(statement, definition, line):
+    if statement:
+        after = "'" + " ".join(_KEYWORDS.get(word, word) for word in statement.split()) + "'"
+    else:
+        after = {"function": "заголовка функції", "class": "заголовка класу"}[definition]
+    return f"після {after} (рядок {line}) очікується блок з відступом"
+
+
 _NUMBER = "(int|float|complex)"
 _SEQUENCES = {"list": "списку", "string": "рядка", "tuple": "кортежу", "range object": "діапазону"}
 
 _MESSAGES = (
+    (SyntaxError, r"expected ':'", "пропущено ':'"),
+    (SyntaxError, r"'(.)' was never closed", "дужку '{}' не закрито".format),
+    (SyntaxError, r"unmatched '(.)'", "зайва дужка '{}'".format),
+    (SyntaxError,
+     r"closing parenthesis '(.)' does not match opening parenthesis '(.)'(?: on line (\d+))?",
+     _mismatched),
+    (SyntaxError, r"unterminated (?:f-)?string literal .+", "рядок не закрито лапкою"),
+    (SyntaxError, r"unterminated triple-quoted (?:f-)?string literal .+",
+     "рядок у потрійних лапках не закрито"),
+    (SyntaxError, r"f-string: expecting '}'", "у f-рядку бракує '}'"),
+    (SyntaxError, r"unexpected EOF while parsing", "файл закінчився посеред інструкції"),
+    (SyntaxError, r"invalid syntax", "неправильний синтаксис"),
+    (SyntaxError, r"invalid syntax\. Perhaps you forgot a comma\?",
+     "неправильний синтаксис. Можливо, пропущено кому?"),
+    (SyntaxError, r"invalid syntax\. Maybe you meant '==' or ':=' instead of '='\?",
+     "неправильний синтаксис. Можливо, замість '=' потрібно '==' або ':='?"),
+    (IndentationError,
+     r"expected an indented block after (?:'(.+)' statement|(function|class) definition)"
+     r" on line (\d+)", _block),
+    (IndentationError, r"unexpected indent", "зайвий відступ"),
+    (IndentationError, r"unindent does not match any outer indentation level",
+     "відступ не збігається з жодним із зовнішніх рівнів"),
+    (TabError, r"inconsistent use of tabs and spaces in indentation",
+     "у відступах змішано табуляції та пробіли"),
     (NameError, r"name '(.+)' is not defined", "назву '{}' не визначено".format),
     (
         UnboundLocalError,

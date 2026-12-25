@@ -1,6 +1,5 @@
 import os
 import sys
-import tokenize
 import types
 
 from udav import __version__
@@ -48,10 +47,8 @@ def _compile_file(path):
     except UnicodeDecodeError:
         error = f"{path}: файл не в кодуванні UTF-8"
     except SyntaxError as exception:
-        error = f"{path}:{exception.lineno}: синтаксична помилка: {exception.msg}"
-    except tokenize.TokenError as exception:
-        message, (line, _) = exception.args
-        error = f"{path}:{line}: синтаксична помилка: {message}"
+        report(type(exception), exception, None)
+        return None
     print(f"udav: {error}", file=sys.stderr)
     return None
 

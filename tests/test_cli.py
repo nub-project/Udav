@@ -133,18 +133,18 @@ class CliTest(unittest.TestCase):
 
     def test_syntax_errors(self):
         cases = {
-            "пропущена двокрапка": ("x = 1\nякщо x\n    пропусти\n", 2),
-            "незакрита дужка": ("друкуй(1\n", None),
-            "незакрита лапка": ('x = """\n', None),
-            "неправильний відступ": ("якщо правда:\n        x = 1\n    y = 2\n", 3),
+            "пропущена двокрапка": ("x = 1\nякщо x\n    пропусти\n", 2, "пропущено ':'"),
+            "незакрита дужка": ("друкуй(1\n", 1, "дужку '(' не закрито"),
+            "незакрита лапка": ('x = """\n', 1, "рядок у потрійних лапках не закрито"),
+            "неправильний відступ": ("якщо правда:\n        x = 1\n    y = 2\n", 3, "відступ не збігається з жодним із зовнішніх рівнів"),
         }
-        for name, (source, line) in cases.items():
+        for name, (source, line, message) in cases.items():
             path = self.program(source)
             for args in ((path,), ("--check", path)):
                 with self.subTest(name, args=args):
-                    location = f"{path}:{line}:" if line else f"{path}:"
+                    location = f'Файл "{path}", рядок {line}\n'
                     result = udav(*args)
-                    self.assert_error(result, 1, location, "синтаксична помилка")
+                    self.assert_error(result, 1, location, f"Error: {message}\n")
                     self.assertNotIn("Traceback", result.stderr)
 
     def test_unreadable_file(self):
