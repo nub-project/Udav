@@ -1,0 +1,9 @@
+# Progress notes
+
+Facts for later sessions that the code does not show.
+
+- Only Python 3.14 is installed on the development machine; 3.12 and 3.13 are checked in CI.
+- pytest is not installed; use unittest.
+- A prototype showed that rewriting `col_offset` in the AST back to original columns, then
+  compiling with the `.udav` filename, gives correct carets in tracebacks.
+- A traceback reads source lines from the file named in `compile`, so the name must be the real path.

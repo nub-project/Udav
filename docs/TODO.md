@@ -1,0 +1,104 @@
+# TODO
+
+## refactor: python core
+
+- [ ] refactor: translate Udav source with the Python tokenizer
+  - Do: пакет `udav/` (`__init__.py` з `__version__ = "4.0.0.dev0"`, модуль таблиці слів, перекладач), `tests/`, мінімальний `pyproject.toml`. Ключові та м'які ключові слова за SPEC, розділ "Слова мови"; таблиця слів в одному місці. Вбудовані назви перекладач не чіпає.
+  - Done when: тести покривають кожне слово, f-рядки (зокрема код після них), коментарі, `до_кінця`, відносний імпорт, `обери`/`випадок` як м'які слова та незмінність номерів рядків.
+  - Check: `python -m unittest tests.test_translate`
+- [ ] refactor: run and check programs from the command line
+  - Do: `python -m udav файл [аргументи]`, `--check`, `--version`, `--help`; псевдоніми вбудованих назв; коди виходу й UTF-8 за SPEC. Перенести `examples/` на нову таблицю слів, виправити `example_5` і `example_6`. Тести запускають кожен приклад підпроцесом з декодуванням UTF-8: з очікуваним виводом, а приклади з `random` лише зі stdin та перевіркою коду виходу.
+  - Done when: багаторядкові програми працюють на Windows, усі приклади проходять тести.
+  - Check: `python -m unittest tests.test_cli`
+- [ ] refactor: import udav modules
+  - Do: імпорт за SPEC, розділ "Імпорт".
+  - Done when: тести покривають модуль, пакет, відносний імпорт, імпорт із Python після `import udav`, пріоритет `.py` та відсутність `.pyc`.
+  - Check: `python -m unittest tests.test_import`
+- [ ] refactor: remove the C++ translator
+  - Do: видалити `src/`, `CMakeLists.txt`, `.github/workflows/main.yml` (новий реліз-workflow буде окремою задачею); README, CONTRIBUTING під Python.
+  - Done when: у репозиторії не лишилося згадок про збірку CMake поза історією.
+- [ ] docs: describe the new core and word table
+  - Do: сторінки `website/` (uk та en) про встановлення з репозиторію, запуск, синтаксис, приклади, ключові слова, обмеження; `website/udav.tmLanguage.json` під нову таблицю.
+  - Done when: жодна сторінка не згадує старі слова чи прапорці, сайт збирається.
+  - Check: `npm --prefix website run build`
+
+## feat: ukrainian errors
+
+- [ ] feat: report runtime errors in Ukrainian on the original source
+  - Do: SPEC, "Помилки українською": traceback на `.udav` рядках з відновленими колонками (зокрема в імпортованих модулях), приховані кадри Udav, пояснення для перелічених винятків.
+  - Done when: тести перевіряють рядок, позицію `^` і текст для кожного виду винятку, і що невідомий виняток показаний як є.
+  - Check: `python -m unittest tests.test_errors`
+- [ ] feat: explain syntax errors in Ukrainian
+  - Do: `SyntaxError`, `IndentationError`, `tokenize.TokenError` з оригінальним рядком і позицією; те саме для `--check`.
+  - Done when: тести покривають пропущену `:`, незакриті дужку й лапку, неправильний відступ.
+  - Check: `python -m unittest tests.test_syntax_errors`
+- [ ] docs: document error messages
+  - Do: сторінка про помилки (uk та en) із прикладами реального виводу.
+  - Done when: приклади на сторінці збігаються з тим, що друкує програма; сайт збирається.
+  - Check: `npm --prefix website run build`
+
+## feat: test blocks
+
+- [ ] feat: run test blocks with udav test
+  - Do: SPEC, "Тести". Взірець поведінки: `../Nickel/website/src/content/docs/tools/testing.md`.
+  - Done when: тести покривають пошук файлів, `--filter`, вивід обох значень, ізоляцію тестів, коди виходу, відмову імпортувати тестовий файл.
+  - Check: `python -m unittest tests.test_runner`
+- [ ] docs: document udav test
+  - Do: сторінка інструмента (uk та en).
+  - Done when: приклади перевірені запуском, сайт збирається.
+  - Check: `npm --prefix website run build`
+
+## feat: formatter
+
+- [ ] feat: format source files with udav format
+  - Do: SPEC, "Форматер", разом з `.editorconfig`. Взірець: `../Nickel/src/format.cpp`, `../Nickel/src/editorconfig.cpp`.
+  - Done when: тести перевіряють стиль, коментарі, багаторядкові рядки та дужки, f-рядки, кожен ключ `.editorconfig`, ідемпотентність і незмінність AST на всіх прикладах.
+  - Check: `python -m unittest tests.test_format`
+- [ ] docs: document udav format
+  - Do: сторінка інструмента (uk та en); відформатувати `examples/`.
+  - Done when: `python -m udav format --check examples` повертає 0, сайт збирається.
+  - Check: `python -m udav format --check examples`
+
+## feat: python conversion
+
+- [ ] feat: convert between Udav and Python files
+  - Do: SPEC, "Переклад між Udav і Python"; `udav вхід -o вихід`, напрямок за розширенням.
+  - Done when: тести перевіряють обидва напрямки, затінення вбудованих назв, `self`/`своє`, конфлікт імен і рівність AST після `.py → .udav → .py` на кількох нетривіальних модулях стандартної бібліотеки, де немає конфлікту.
+  - Check: `python -m unittest tests.test_convert`
+- [ ] docs: document conversion
+  - Do: сторінка інструмента (uk та en).
+  - Done when: приклади перевірені запуском, сайт збирається.
+  - Check: `npm --prefix website run build`
+
+## chore: release packages
+
+- [ ] chore: build the zipapp and release archives
+  - Do: `tools/build.py` створює `dist/udav.pyz` та архіви за SPEC, "Релізи"; `udav.cmd`; `nfpm.yaml` для deb і rpm; `pyproject.toml` з командою `udav`, придатний для pip.
+  - Done when: тест збирає пакет і запускає приклад через `dist/udav.pyz` поза репозиторієм.
+  - Check: `python -m unittest tests.test_build`
+- [ ] chore: publish releases from main
+  - Do: `.github/workflows/release.yml` за схемою `../Nickel/.github/workflows/release.yml` (скіл `ci`): тести на Python 3.12, 3.13, 3.14 та Linux, Windows, macOS; версія з `udav/__init__.py`; суфікс `.dev` не випускається. Нічого не пушити.
+  - Done when: кроки збірки з workflow відтворюються локально там, де це можливо; YAML коректний.
+- [ ] docs: document installation from releases
+  - Do: сторінка встановлення (uk та en) і README.
+  - Done when: кожна платформа з SPEC описана, сайт збирається.
+  - Check: `npm --prefix website run build`
+
+## docs: full documentation
+
+- [ ] docs: rewrite the getting started and language guide in Ukrainian
+  - Do: структура за взірцем `../Nickel/website`: getting-started (встановлення, перша програма, підручник, командний рядок) та language (значення й типи, оператори, рядки, керування потоком, функції, колекції, класи, модулі, винятки). Писати для людини, яка не знає Python.
+  - Done when: кожен приклад коду запущений і дає показаний вивід; сайт збирається.
+  - Check: `npm --prefix website run build`
+- [ ] docs: rewrite the tools and reference sections in Ukrainian
+  - Do: tools (запуск, тести, форматер, переклад, помилки) та reference (усі слова, відмінності від Python, обмеження, сумісність: таблиця слів заморожена з 4.0.0).
+  - Done when: усі команди й ключі з SPEC описані та перевірені; сайт збирається.
+  - Check: `npm --prefix website run build`
+- [ ] docs: translate the documentation to English
+  - Do: `website/src/content/docs/en/` відповідає українській версії сторінка в сторінку.
+  - Done when: набір сторінок однаковий, сайт збирається.
+  - Check: `npm --prefix website run build`
+- [ ] chore: set version 4.0.0
+  - Do: `__version__ = "4.0.0"`, перевірити README, CONTRIBUTING, SPEC ("Поточний стан").
+  - Done when: `udav --version` друкує 4.0.0, усі тести проходять.
+  - Check: `python -m unittest discover -t . -s tests`
