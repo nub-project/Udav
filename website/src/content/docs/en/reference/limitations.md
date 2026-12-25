@@ -5,10 +5,6 @@ description: Quirks of the current Udav version worth knowing about.
 
 This is current behaviour, not rules of the language. Some of it will be fixed.
 
-## No `udav` command
-
-Udav runs as `python tools/udav.py` from the root of the [repository](../../start/install/).
-
 ## English Python names
 
 Only the words in the [table](../keywords/) are translated. Methods, modules and the other built-in functions stay English: `sorted`, `open`, `append`, `random`.

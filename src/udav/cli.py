@@ -29,7 +29,9 @@ HELP = """\
 """
 
 
-def main(args):
+def main(args=None):
+    if args is None:
+        args = sys.argv[1:]
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")

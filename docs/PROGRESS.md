@@ -2,7 +2,8 @@
 
 Facts for later sessions that the code does not show.
 
-- Only Python 3.14 is installed on the development machine; 3.12 and 3.13 are checked in CI.
+- Only Python 3.14 is installed, but `uv run --no-project --python 3.12 python -m unittest discover -t . -s test`
+  runs the tests on other versions. WSL `Debian` has Python 3.13 for a run on Linux.
 - pytest is not installed; use unittest.
 - A prototype showed that rewriting `col_offset` in the AST back to original columns, then
   compiling with the `.udav` filename, gives correct carets in tracebacks.
@@ -18,3 +19,5 @@ Facts for later sessions that the code does not show.
 - `convert.py` resolves scopes on the AST, not with `symtable` as SPEC suggests: `symtable` merges
   comprehensions into the enclosing function and on 3.14 adds annotation scopes.
 - setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.
+- nfpm is not installed; `VERSION=4.0.0 go run github.com/goreleaser/nfpm/v2/cmd/nfpm@latest package -f nfpm.yaml -p deb -t dist/`
+  (or `-p rpm`) builds the packages locally after `tools/build.py`.

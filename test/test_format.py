@@ -88,15 +88,23 @@ class StyleTest(FormatterTest):
         self.check(
             """\
             функція f[ T : ціле ](x) : поверни x[1 : 2]
-            клас A[ T : ціле=ціле ] : пропусти
+            клас A[ T : ціле ] : пропусти
             type X[ T : ціле ]=список[ T ]
             """,
             """\
             функція f[T: ціле](x): поверни x[1:2]
-            клас A[T: ціле = ціле]: пропусти
+            клас A[T: ціле]: пропусти
             type X[T: ціле] = список[T]
             """,
         )
+
+    def test_type_parameter_defaults(self):
+        source = "клас A[ T : ціле=ціле ] : пропусти\n"
+        if sys.version_info >= (3, 13):
+            self.check(source, "клас A[T: ціле = ціле]: пропусти\n")
+        else:
+            with self.assertRaises(SyntaxError):
+                compile_source(source, "x.udav")
 
     def test_names_and_numbers(self):
         self.check(
