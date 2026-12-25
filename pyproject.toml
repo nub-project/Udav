@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udav"
+dynamic = ["version"]
+requires-python = ">=3.12"
+
+[tool.setuptools]
+packages = ["udav"]
+
+[tool.setuptools.dynamic]
+version = { attr = "udav.__version__" }
