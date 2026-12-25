@@ -119,7 +119,7 @@
 
 ## fix: multiprocessing on windows
 
-- [ ] fix: run multiprocessing in udav programs on Windows
+- [x] fix: run multiprocessing in udav programs on Windows
   - Do: дочірній процес виконує `__main__.__file__` через `runpy.run_path` і читає `.udav` як Python, тому програма зависає (docs/PROGRESS.md). Виправити так, щоб працювали `Process` і `Pool` при запуску через `tools/udav.py`, встановлену команду та `udav.pyz`. Прибрати це з обмежень на сайті (uk та en) і з docs/PROGRESS.md.
   - Done when: тест запускає `.udav` програму з `Pool` і `Process` з обмеженням часу та перевіряє вивід; сайт збирається.
   - Check: `python -m unittest test.test_multiprocessing`

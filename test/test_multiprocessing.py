@@ -25,6 +25,8 @@ PROGRAM = """\
     вкладений.join()
 
 якщо __name__ == "__main__":
+    # The default of Windows. fork would skip the fix, and forkserver does not run Udav yet.
+    mp.set_start_method("spawn")
     процес = mp.Process(target=привітай, args=("їжак",))
     процес.start()
     процес.join()
