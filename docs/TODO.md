@@ -100,7 +100,7 @@
 
 ## docs: full documentation
 
-- [ ] docs: rewrite the getting started and language guide in Ukrainian
+- [x] docs: rewrite the getting started and language guide in Ukrainian
   - Do: структура за взірцем `../Nickel/website`: getting-started (встановлення, перша програма, підручник, командний рядок) та language (значення й типи, оператори, рядки, керування потоком, функції, колекції, класи, модулі, винятки). Писати для людини, яка не знає Python.
   - Done when: кожен приклад коду запущений і дає показаний вивід; сайт збирається.
   - Check: `npm --prefix website run build`
