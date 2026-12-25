@@ -3,7 +3,7 @@ title: "Tutorial: tracking expenses"
 description: A small program with a file, a dictionary, error handling, a module of its own and tests.
 ---
 
-We will write a program that reads expenses from a file and shows how much money went on each category. We will do it in five steps. Before you begin, go through [the first program](../first-program/).
+We will write a program that reads expenses from a file and shows how much money went on each category. We will do it in five steps. Before you begin, go through [the first program](/Udav/en/getting-started/first-program/).
 
 Each step is a complete program: replace the contents of the file `витрати.udav` ("expenses") with it and run it with `udav витрати.udav`.
 
@@ -223,6 +223,6 @@ The last line reads "3 passed, 0 failed". `переконайся` (`assert`) is
 
 ## What next
 
-- The [Language](../../language/) section covers everything used here in detail, and classes too.
-- [Tests](../../tools/testing/) explains how to read failed checks.
+- The [Language](/Udav/en/language/) section covers everything used here in detail, and classes too.
+- [Tests](/Udav/en/tools/testing/) explains how to read failed checks.
 - Try on your own: count the total of all expenses or find the most expensive category.

@@ -42,7 +42,7 @@ ZeroDivisionError: ділення на нуль
 
 ## Syntax errors
 
-Udav finds such errors before running, so no line of that file is executed. [`udav --check`](../running/#checking-without-running) prints the same message.
+Udav finds such errors before running, so no line of that file is executed. [`udav --check`](/Udav/en/tools/running/#checking-without-running) prints the same message.
 
 ### Missing colon
 

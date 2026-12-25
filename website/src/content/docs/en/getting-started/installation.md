@@ -101,4 +101,4 @@ To get the `udav` command, install the clone with pip (preferably in a venv):
 pip install .
 ```
 
-Next: [the first program](../first-program/). If you did not install the `udav` command and only cloned the repository, write `python tools/udav.py` wherever the documentation says `udav`.
+Next: [the first program](/Udav/en/getting-started/first-program/). If you did not install the `udav` command and only cloned the repository, write `python tools/udav.py` wherever the documentation says `udav`.

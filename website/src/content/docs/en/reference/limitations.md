@@ -7,7 +7,7 @@ This is the current behaviour. Some of it is rules of the language, some will be
 
 ## English Python names
 
-Only the words from the [table](../keywords/) are translated. Methods, modules and the other built-in functions stay English: `sorted`, `open`, `append`, `random`.
+Only the words from the [table](/Udav/en/reference/keywords/) are translated. Methods, modules and the other built-in functions stay English: `sorted`, `open`, `append`, `random`.
 
 ## Reserved words
 
@@ -35,4 +35,4 @@ In `f"{не x=}"` Python repeats the already translated expression in the text: 
 
 ## Submodules named like built-ins
 
-Every `.udav` module has the attributes `список`, `рядок` and the other [built-in names](../keywords/). So `із пакет підключи список` gives the built-in `list`, not the file `пакет/список.udav`, if nothing has imported it yet. Better not name modules that way.
+Every `.udav` module has the attributes `список`, `рядок` and the other [built-in names](/Udav/en/reference/keywords/). So `із пакет підключи список` gives the built-in `list`, not the file `пакет/список.udav`, if nothing has imported it yet. Better not name modules that way.

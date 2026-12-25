@@ -20,7 +20,7 @@ An **exception** is a message that a command cannot be carried out. If it is not
 ZeroDivisionError: ділення на нуль
 ```
 
-The output starts with "Traceback (most recent call last)". The last line names the kind of exception and explains what happened: "division by zero". More on the [Errors](../../tools/errors/) page.
+The output starts with "Traceback (most recent call last)". The last line names the kind of exception and explains what happened: "division by zero". More on the [Errors](/Udav/en/tools/errors/) page.
 
 ## `спробуй` and `перехопи`
 

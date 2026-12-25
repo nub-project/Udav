@@ -107,7 +107,7 @@ A class can take everything from another class and change something. The **paren
 True
 ```
 
-`isinstance` checks whether an object is a value of a class or of its descendant. `кинь` (`raise`) is explained on the [Exceptions](../exceptions/) page.
+`isinstance` checks whether an object is a value of a class or of its descendant. `кинь` (`raise`) is explained on the [Exceptions](/Udav/en/language/exceptions/) page.
 
 ## Data classes
 

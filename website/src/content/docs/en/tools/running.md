@@ -3,7 +3,7 @@ title: Running
 description: Everything about running and checking programs — arguments, exit codes, encoding, modules and libraries.
 ---
 
-This page describes in detail how Udav runs a program. A short overview of all commands is on the [Command line](../../getting-started/command-line/) page.
+This page describes in detail how Udav runs a program. A short overview of all commands is on the [Command line](/Udav/en/getting-started/command-line/) page.
 
 ```text
 udav програма.udav [arguments...]   run
@@ -12,7 +12,7 @@ udav --version                      show the version
 udav --help                         show the help
 ```
 
-If you do not have the `udav` command but have a [clone of the repository](../../getting-started/installation/#from-the-repository), write `python tools/udav.py`.
+If you do not have the `udav` command but have a [clone of the repository](/Udav/en/getting-started/installation/#from-the-repository), write `python tools/udav.py`.
 
 ## Running a program
 
@@ -32,15 +32,15 @@ udav аргументи.udav один --help
 ['один', '--help']
 ```
 
-The exception: `-o output` right after a `.udav` file, where the output ends in `.py`, is a [conversion into Python](../convert/).
+The exception: `-o output` right after a `.udav` file, where the output ends in `.py`, is a [conversion into Python](/Udav/en/tools/convert/).
 
-When running, `__name__` equals `"__main__"`, `__file__` holds the full path of the program, and the modules next to it can be [imported](../../language/modules/) no matter which folder you run it from.
+When running, `__name__` equals `"__main__"`, `__file__` holds the full path of the program, and the modules next to it can be [imported](/Udav/en/language/modules/) no matter which folder you run it from.
 
-A [test file](../testing/) `*.test.udav` cannot be run this way: there is `udav test` for it.
+A [test file](/Udav/en/tools/testing/) `*.test.udav` cannot be run this way: there is `udav test` for it.
 
 ## Checking without running
 
-`--check` checks one file and executes nothing in it. If all is well, the command is silent and returns `0`, otherwise it [explains the error](../errors/) and returns `1`. The file below is a draft (`чернетка`) saying "Still writing":
+`--check` checks one file and executes nothing in it. If all is well, the command is silent and returns `0`, otherwise it [explains the error](/Udav/en/tools/errors/) and returns `1`. The file below is a draft (`чернетка`) saying "Still writing":
 
 ```udav title="чернетка.udav"
 друкуй("Ще пишу"
@@ -92,7 +92,7 @@ Udav runs a program with the Python found in `PATH` (`python` on Windows, `pytho
 - If `m.py` and `m.udav` lie side by side, `m.py` wins.
 - No `.pyc` cache is written for `.udav`.
 
-Python code can import `.udav` modules too, if it first does `import udav`. For that the Udav package has to be available to that Python, for example [installed from the repository](../../getting-started/installation/#from-the-repository) with `pip install .`.
+Python code can import `.udav` modules too, if it first does `import udav`. For that the Udav package has to be available to that Python, for example [installed from the repository](/Udav/en/getting-started/installation/#from-the-repository) with `pip install .`.
 
 ```python
 import udav

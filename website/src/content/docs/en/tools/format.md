@@ -63,7 +63,7 @@ udav format -                        # from standard input to standard output
 | `1` | `--check` found something to format, or a file could not be read, written or compiled |
 | `2` | A wrong invocation: unknown option, missing path, `--stdout` not for a single file |
 
-A file with a syntax error is not changed: Udav [explains the error](../errors/) and formats the other files.
+A file with a syntax error is not changed: Udav [explains the error](/Udav/en/tools/errors/) and formats the other files.
 
 ## Style
 

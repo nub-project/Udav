@@ -76,7 +76,7 @@ They are keywords only at the start of a line ending in `:`. Elsewhere they are 
 | `обери` | `match` |
 | `випадок` | `case` |
 
-`тест "назва":` declares a test and is a keyword only in `*.test.udav` files (see [tests](../../tools/testing/)).
+`тест "назва":` declares a test and is a keyword only in `*.test.udav` files (see [tests](/Udav/en/tools/testing/)).
 
 ## Built-in names
 
@@ -95,4 +95,4 @@ These are not keywords but second names of Python functions, available in every 
 
 ## `своє`
 
-Written instead of `self` by convention. Like `self` in Python, it is not a keyword, and Udav does not replace it when running. Only [conversion between Udav and Python](../../tools/convert/) replaces it.
+Written instead of `self` by convention. Like `self` in Python, it is not a keyword, and Udav does not replace it when running. Only [conversion between Udav and Python](/Udav/en/tools/convert/) replaces it.

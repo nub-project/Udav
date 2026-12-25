@@ -23,7 +23,7 @@ A **variable** is the name of a value. It appears the first time something is as
 
 `=` does not mean "equals" but "remember the value on the right under the name on the left".
 
-A name consists of letters, digits and `_`, and does not start with a digit. It has no spaces, so words are joined like this: `ціна_квитка` ("ticket price"). [Keywords](../../reference/keywords/) (`та`, `як`, `не`, `для`, `далі`, `із` and others) cannot be names.
+A name consists of letters, digits and `_`, and does not start with a digit. It has no spaces, so words are joined like this: `ціна_квитка` ("ticket price"). [Keywords](/Udav/en/reference/keywords/) (`та`, `як`, `не`, `для`, `далі`, `із` and others) cannot be names.
 
 ## Basic types
 
@@ -102,7 +102,7 @@ The text `"5"` and the number `5` are different values. `ціле` (`int`), `д�
 9
 ```
 
-`ціле` does not round a float, it drops the fractional part. If a text does not look like a number, as in `ціле("п'ять")` ("five" in words), an [exception](../exceptions/) occurs.
+`ціле` does not round a float, it drops the fractional part. If a text does not look like a number, as in `ціле("п'ять")` ("five" in words), an [exception](/Udav/en/language/exceptions/) occurs.
 
 ## Input
 

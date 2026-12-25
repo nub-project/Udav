@@ -62,7 +62,7 @@ If the condition never becomes false, the program does not stop. You can interru
 
 ## The `для` loop
 
-`для` (`for`) takes in turn each item of a [collection](../collections/) or each character of a string. `серед` here means "from". The list holds an apple and a pear; `ні` means "no".
+`для` (`for`) takes in turn each item of a [collection](/Udav/en/language/collections/) or each character of a string. `серед` here means "from". The list holds an apple and a pear; `ні` means "no".
 
 ```udav run
 для фрукт серед ["яблуко", "груша"]:

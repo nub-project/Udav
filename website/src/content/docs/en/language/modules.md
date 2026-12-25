@@ -119,4 +119,4 @@ Packages installed with `pip install` into the same Python are imported the same
 - Python code imports `.udav` modules after `import udav`;
 - if `m.py` and `m.udav` lie side by side, `m.py` wins.
 
-Do not name your modules like modules of the standard library (`random.udav`, `math.udav`) or like [built-in names](../../reference/keywords/) (`список.udav`).
+Do not name your modules like modules of the standard library (`random.udav`, `math.udav`) or like [built-in names](/Udav/en/reference/keywords/) (`список.udav`).

@@ -20,13 +20,13 @@ The program below goes through a shopping list (bread, milk, apples) and prints 
 Купити: яблука
 ```
 
-You do not need to know Python or any other language: this guide explains everything from the very beginning. And once you can write Udav, you know Python too: replacing the words is enough to get it, and Udav [can do that itself](../tools/convert/).
+You do not need to know Python or any other language: this guide explains everything from the very beginning. And once you can write Udav, you know Python too: replacing the words is enough to get it, and Udav [can do that itself](/Udav/en/tools/convert/).
 
 Where to begin:
 
-1. [Install Udav](installation/).
-2. Write your [first program](first-program/).
-3. Work through the [tutorial](tutorial/): it builds a small useful program from scratch.
-4. Then read the [Language](../language/) section, page by page or as needed.
+1. [Install Udav](/Udav/en/getting-started/installation/).
+2. Write your [first program](/Udav/en/getting-started/first-program/).
+3. Work through the [tutorial](/Udav/en/getting-started/tutorial/): it builds a small useful program from scratch.
+4. Then read the [Language](/Udav/en/language/) section, page by page or as needed.
 
-If you already know Python, the [word table](../reference/keywords/) and the [How Udav works](../language/) page are enough.
+If you already know Python, the [word table](/Udav/en/reference/keywords/) and the [How Udav works](/Udav/en/language/) page are enough.

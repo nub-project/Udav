@@ -16,7 +16,7 @@ udav --help                         show the help
 
 In these examples `програма` means "program", `вхід` "input" and `вихід` "output".
 
-If you did not install the `udav` command but [cloned the repository](../installation/#from-the-repository), write `python tools/udav.py` instead of it, from the repository root (`python3` on Linux and macOS).
+If you did not install the `udav` command but [cloned the repository](/Udav/en/getting-started/installation/#from-the-repository), write `python tools/udav.py` instead of it, from the repository root (`python3` on Linux and macOS).
 
 ## Running
 
@@ -42,7 +42,7 @@ udav вітання.udav Оля Ігор
 Привіт, Ігор
 ```
 
-More about arguments, encoding, libraries and exit codes: [Running](../../tools/running/).
+More about arguments, encoding, libraries and exit codes: [Running](/Udav/en/tools/running/).
 
 ## Checking the syntax
 
@@ -54,9 +54,9 @@ udav --check програма.udav
 
 ## Tests, formatting, conversion
 
-- `udav test` runs the `тест` blocks from `*.test.udav` files in the current folder and below: [Tests](../../tools/testing/).
-- `udav format` rewrites `.udav` files in one style; with `--check` it only lists what would change: [Formatter](../../tools/format/).
-- `udav вхід -o вихід` converts between `.udav` and `.py`: [Converting between Udav and Python](../../tools/convert/).
+- `udav test` runs the `тест` blocks from `*.test.udav` files in the current folder and below: [Tests](/Udav/en/tools/testing/).
+- `udav format` rewrites `.udav` files in one style; with `--check` it only lists what would change: [Formatter](/Udav/en/tools/format/).
+- `udav вхід -o вихід` converts between `.udav` and `.py`: [Converting between Udav and Python](/Udav/en/tools/convert/).
 
 ## Exit code
 

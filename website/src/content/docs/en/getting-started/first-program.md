@@ -3,7 +3,7 @@ title: The first program
 description: Write and run your first Udav program and read your first error.
 ---
 
-First [install Udav](../installation/). You need two more things:
+First [install Udav](/Udav/en/getting-started/installation/). You need two more things:
 
 - A **code editor** or a plain text editor such as Notepad. Save the file in UTF-8 encoding. Word processors like Word will not do.
 - A **terminal** (PowerShell on Windows): a window where you type commands as text and run them with the Enter key.
@@ -80,6 +80,6 @@ Errors are a normal part of programming. Replace the contents of `привіт.u
 SyntaxError: рядок не закрито лапкою
 ```
 
-Udav names the file (`Файл`) and the line number (`рядок`), shows the line itself, points at the place with `^`, and explains in the last line what is wrong: "the string is not closed with a quote". Instead of `/проєкт` you will see the path to your folder. Such an error is called a syntax error: the text does not follow the rules of the language, so the program did not even start. Other kinds of errors are described on the [Errors](../../tools/errors/) page.
+Udav names the file (`Файл`) and the line number (`рядок`), shows the line itself, points at the place with `^`, and explains in the last line what is wrong: "the string is not closed with a quote". Instead of `/проєкт` you will see the path to your folder. Such an error is called a syntax error: the text does not follow the rules of the language, so the program did not even start. Other kinds of errors are described on the [Errors](/Udav/en/tools/errors/) page.
 
-Next: [the tutorial](../tutorial/).
+Next: [the tutorial](/Udav/en/getting-started/tutorial/).

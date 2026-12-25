@@ -96,7 +96,7 @@ False
 
 ## `серед` and `це`
 
-`серед` (`in`) checks whether something is inside a string, a list or another [collection](../collections/). `не серед` means the opposite.
+`серед` (`in`) checks whether something is inside a string, a list or another [collection](/Udav/en/language/collections/). `не серед` means the opposite.
 
 ```udav run
 друкуй("а" серед "мак")

@@ -5,15 +5,15 @@ description: An overview of the language, the basic rules of writing and the tra
 
 Udav is Python with Ukrainian keywords. **Keywords** are the words the language itself is made of: `якщо` (`if`), `для` (`for`), `функція` (`def`). This section describes the language starting from the simplest:
 
-1. [Values and types](values-and-types/)
-2. [Operators](operators/)
-3. [Strings](strings/)
-4. [Control flow](control-flow/)
-5. [Functions](functions/)
-6. [Collections](collections/)
-7. [Classes](classes/)
-8. [Modules](modules/)
-9. [Exceptions](exceptions/)
+1. [Values and types](/Udav/en/language/values-and-types/)
+2. [Operators](/Udav/en/language/operators/)
+3. [Strings](/Udav/en/language/strings/)
+4. [Control flow](/Udav/en/language/control-flow/)
+5. [Functions](/Udav/en/language/functions/)
+6. [Collections](/Udav/en/language/collections/)
+7. [Classes](/Udav/en/language/classes/)
+8. [Modules](/Udav/en/language/modules/)
+9. [Exceptions](/Udav/en/language/exceptions/)
 
 ## Three rules of writing
 
@@ -41,7 +41,7 @@ The program below prints "Not an adult yet" and "Years left:" for an age under 1
 
 ## What is in Ukrainian and what is not
 
-The [keywords](../reference/keywords/) and eight built-in functions and types are written in Ukrainian: `друкуй`, `запитай`, `ціле`, `дійсне`, `рядок`, `список`, `діапазон`, `довжина`.
+The [keywords](/Udav/en/reference/keywords/) and eight built-in functions and types are written in Ukrainian: `друкуй`, `запитай`, `ціле`, `дійсне`, `рядок`, `список`, `діапазон`, `довжина`.
 
 Everything else stays as in Python and has English names: other functions (`sum`, `sorted`, `open`), actions of values (`append`, `split`), modules (`math`, `random`) and the names of errors (`ValueError`). Write your own names in any language you like. The English keywords work too.
 
@@ -69,5 +69,5 @@ else:
 
 - Only whole words are replaced: `до_кінця` ("to the end") stays one name.
 - Strings and comments are not changed. The exception: code inside `{}` of f-strings is translated.
-- Line numbers match, so [error messages](../tools/errors/) show your code.
+- Line numbers match, so [error messages](/Udav/en/tools/errors/) show your code.
 - All modules of the standard library and Python packages are available.

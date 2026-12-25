@@ -101,4 +101,4 @@ python tools/udav.py test/run/greeting_function.udav
 pip install .
 ```
 
-Далі: [перша програма](../first-program/). Якщо ви не встановлювали команду `udav`, а лише клонували репозиторій, пишіть `python tools/udav.py` там, де в документації стоїть `udav`.
+Далі: [перша програма](/Udav/getting-started/first-program/). Якщо ви не встановлювали команду `udav`, а лише клонували репозиторій, пишіть `python tools/udav.py` там, де в документації стоїть `udav`.

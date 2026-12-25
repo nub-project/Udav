@@ -80,7 +80,7 @@ udav оцінки.py -o оцінки.udav
 ## What gets renamed
 
 - Keywords. `match` and `case` (`обери`, `випадок`) only when the logical line ends in `:`, so `case 2: pass` on one line stays as it is.
-- [Built-in names](../../reference/keywords/) only where they really mean the built-in function. Your own variables, attributes and keyword arguments stay: above, `своє.список` did not become `self.list`.
+- [Built-in names](/Udav/en/reference/keywords/) only where they really mean the built-in function. Your own variables, attributes and keyword arguments stay: above, `своє.список` did not become `self.list`.
 - `своє` and `self` are replaced with each other. If the file already has the new name (for example both `своє` and `self`), there is no replacement.
 - If a Python file has `from module import *`, built-in names stay English: such an import might have replaced them.
 
@@ -126,7 +126,7 @@ The message says "in Python these names would not mean the built-in functions he
 
 ## Running
 
-An existing output file is overwritten without asking. Each module is converted by a separate command. [Test files](../testing/) `*.test.udav` are not converted.
+An existing output file is overwritten without asking. Each module is converted by a separate command. [Test files](/Udav/en/tools/testing/) `*.test.udav` are not converted.
 
 | Exit code | When |
 | --- | --- |
