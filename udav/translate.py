@@ -15,7 +15,8 @@ def translate(source: str) -> str:
 def parse(source: str, filename: str) -> ast.Module:
     """Parse Udav source to a Python AST whose columns point into the Udav lines."""
     python, edits = _translate(source)
-    tree = ast.parse(python, filename)
+    # Not ast.parse(): its frame would show in the traceback of a syntax error.
+    tree = compile(python, filename, "exec", ast.PyCF_ONLY_AST, dont_inherit=True)
     for node in ast.walk(tree):
         if getattr(node, "col_offset", None) is not None:
             node.col_offset = _original_column(edits.get(node.lineno, ()), node.col_offset)

@@ -29,11 +29,11 @@ def report(kind, exception, trace):
     """A sys.excepthook for Udav programs."""
     summary = traceback.TracebackException(kind, exception, trace)
     _prepare(summary, exception)
-    text = "".join(summary.format())
-    for english, ukrainian in _HEADERS.items():
-        text = text.replace(english, ukrainian)
     sys.stdout.flush()
-    sys.stderr.write(text)
+    for chunk in summary.format():
+        # A header is a chunk of its own, possibly behind the margin of an exception group.
+        header = chunk.strip(" |+\n")
+        sys.stderr.write(chunk.replace(header, _HEADERS[header]) if header in _HEADERS else chunk)
 
 
 def _prepare(summary, exception):
@@ -90,7 +90,8 @@ class _Stack(traceback.StackSummary):
 
 def _explain(exception):
     """Return the Ukrainian message of a known exception, or None to keep Python's."""
-    if isinstance(exception, FileNotFoundError):
+    # Exact types only: a subclass may give the same message another meaning.
+    if type(exception) is FileNotFoundError:
         if exception.filename is None:
             return None
         names = [exception.filename, exception.filename2]
@@ -98,7 +99,7 @@ def _explain(exception):
             repr(os.fspath(name)) for name in names if name is not None
         )
     for kind, pattern, explanation in _MESSAGES:
-        if isinstance(exception, kind) and (match := re.fullmatch(pattern, str(exception))):
+        if type(exception) is kind and (match := re.fullmatch(pattern, str(exception))):
             return explanation(*match.groups()) if callable(explanation) else explanation
 
 
@@ -107,7 +108,8 @@ def _word(name):
 
 
 def _call(name):
-    return f"{_word(name)}()"
+    owner, dot, method = name.partition(".")
+    return f"{_word(owner)}{dot}{method}()"
 
 
 def _addition(left, right):
@@ -145,7 +147,7 @@ _SEQUENCES = {"list": "списку", "string": "рядка", "tuple": "корт
 _MESSAGES = (
     (NameError, r"name '(.+)' is not defined", "назву '{}' не визначено".format),
     (
-        NameError,
+        UnboundLocalError,
         r"cannot access local variable '(.+)' where it is not associated with a value",
         "локальна змінна '{}' ще не має значення".format,
     ),
@@ -160,13 +162,16 @@ _MESSAGES = (
     (TypeError, rf"unsupported operand type\(s\) for \+=?: '{_NUMBER}' and '(str)'", _addition),
     (TypeError, rf"unsupported operand type\(s\) for \+=?: '(str)' and '{_NUMBER}'", _addition),
     (TypeError, r"(.+)\(\) missing \d+ required .*arguments?: (.+)", _missing),
-    (TypeError, r"(.+)\(\) takes (?:from (\d+) to )?(\d+) positional arguments? but (\d+) (?:was|were) given",
+    (TypeError, r"(.+)\(\) takes (?:from (\d+) to )?(\d+) positional arguments? but (\d+)"
+     r"(?: positional arguments? \(and \d+ keyword-only arguments?\))? (?:was|were) given",
      _positional),
     (TypeError, r"(.+)\(\) takes exactly one argument \((\d+) given\)",
      lambda function, given: _count(function, 1, given)),
-    (TypeError, r"(.+?)(?:\(\))? (?:takes|expected) (at least |at most )?(\d+) arguments?, got (\d+)",
-     lambda function, bound, expected, given: _builtin_count(
-         function, bound and bound.strip(), expected, given)),
+    (TypeError, r"(.+)\(\) takes (at least|at most) (\d+) (?:positional )?arguments? \((\d+) given\)",
+     _builtin_count),
+    (TypeError, r"(.+)\(\) missing required argument ('.+?')(?: \(pos \d+\))?", _missing),
+    (TypeError, r"(.+?)(?:\(\))? (?:takes|expected) (?:(at least|at most) )?(\d+) arguments?, got (\d+)",
+     _builtin_count),
     (TypeError, r"(.+)\(\) takes no arguments(?: \(\d+ given\))?",
      lambda function: f"{_call(function)} не приймає аргументів"),
     (TypeError, r"(.+)\(\) got an unexpected keyword argument '(.+?)'(?:\. Did you mean.*)?",

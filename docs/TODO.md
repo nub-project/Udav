@@ -24,7 +24,7 @@
 
 ## feat: ukrainian errors
 
-- [ ] feat: report runtime errors in Ukrainian on the original source
+- [x] feat: report runtime errors in Ukrainian on the original source
   - Do: SPEC, "Помилки українською": traceback на `.udav` рядках з відновленими колонками (зокрема в імпортованих модулях), приховані кадри Udav, пояснення для перелічених винятків.
   - Done when: тести перевіряють рядок, позицію `^` і текст для кожного виду винятку, і що невідомий виняток показаний як є.
   - Check: `python -m unittest tests.test_errors`

@@ -83,6 +83,14 @@ class ErrorTest(unittest.TestCase):
              "ціле() приймає аргументів: щонайбільше 2, а передано: 3", ""),
             ("друкуй(діапазон())", "діапазон()",
              "діапазон() приймає аргументів: щонайменше 1, а передано: 0", ""),
+            ("друкуй(round(1, 2, 3))", "round(1, 2, 3)",
+             "round() приймає аргументів: щонайбільше 2, а передано: 3", ""),
+            ("друкуй(sum())", "sum()", "sum() приймає аргументів: щонайменше 1, а передано: 0", ""),
+            ("друкуй(open())", "open()", "open(): бракує обов'язкових аргументів: 'file'", ""),
+            ("f(1, 2, b=3)", "f(1, 2, b=3)", "f() приймає позиційних аргументів: 1, а передано: 2",
+             "функція f(a, *, b): пропусти\n"),
+            ("x.append()", "x.append()", "список.append() приймає аргументів: 1, а передано: 0",
+             "x = []\n"),
             ("Т(1)", "Т(1)", "Т() не приймає аргументів", "клас Т: пропусти\n"),
             ("друкуй(x())", "x()", "значення типу ціле не можна викликати як функцію", "x = 1\n"),
         ]
@@ -176,6 +184,9 @@ class ErrorTest(unittest.TestCase):
             "кинь FileNotFoundError('моє')": "FileNotFoundError: моє",
             "друкуй(1 < 'а')": "TypeError: '<' not supported between instances of 'int' and 'str'",
             "клас Моя(Exception): пропусти\nкинь Моя('а')": "Моя: а",
+            "клас Моя(KeyError): пропусти\nкинь Моя('текст')": "Моя: 'текст'",
+            "кинь Exception('Traceback (most recent call last):')":
+                "Exception: Traceback (most recent call last):",
         }
         for source, message in cases.items():
             with self.subTest(source):
@@ -194,6 +205,12 @@ class ErrorTest(unittest.TestCase):
         self.write("модуль.udav", "якщо не неправда: 1 / 0\n")
         stderr = self.run_program("підключи модуль\n")
         self.assert_frame(stderr, 1, "якщо не неправда: 1 / 0", "1 / 0", name="модуль.udav")
+
+    def test_syntax_error_while_importing_shows_no_internal_frames(self):
+        self.write("модуль.udav", "якщо x\n    пропусти\n")
+        stderr = self.run_program("підключи модуль\n")
+        self.assertNotIn("ast.py", stderr)
+        self.assertEqual(stderr.splitlines()[-1], "SyntaxError: expected ':'")
 
     def test_library_frames_are_kept(self):
         stderr = self.run_program("підключи json\njson.loads('{')\n")
