@@ -12,8 +12,8 @@ Facts for later sessions that the code does not show.
 - A traceback reads source lines from the file named in `compile`, so the name must be the real path.
 - In a self-documenting f-string (`f"{не x=}"`) the echoed text is the translated one (`not x=True`).
   The translator does not handle this.
-- `multiprocessing` hangs in a `.udav` program on Windows: the spawned child runs `__main__.__file__`
-  with `runpy.run_path`, which reads it as Python. Not handled yet.
+- `multiprocessing` with the `forkserver` start method (the default on Linux from Python 3.14) still
+  fails in a `.udav` program: its children are forked from a server that `processes.py` does not patch.
 - Builtin aliases are real module attributes, so `із пакет підключи список` gets the builtin `list`,
   not a `список.udav` submodule that nothing has imported yet.
 - `convert.py` resolves scopes on the AST, not with `symtable` as SPEC suggests: `symtable` merges

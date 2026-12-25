@@ -36,7 +36,3 @@ In `f"{не x=}"` Python repeats the already translated expression in the text: 
 ## Submodules named like built-ins
 
 Every `.udav` module has the attributes `список`, `рядок` and the other [built-in names](../keywords/). So `із пакет підключи список` gives the built-in `list`, not the file `пакет/список.udav`, if nothing has imported it yet. Better not name modules that way.
-
-## `multiprocessing` on Windows
-
-A `.udav` program that uses `multiprocessing` hangs on Windows.
