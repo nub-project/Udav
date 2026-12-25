@@ -9,7 +9,7 @@ from udav import __version__
 from udav.words import BUILTINS
 
 ROOT = Path(__file__).resolve().parent.parent
-EXAMPLES = ROOT / "examples"
+RUN = ROOT / "test" / "run"
 
 
 def udav(*args, stdin="", cwd=ROOT, **env):
@@ -30,38 +30,23 @@ def udav(*args, stdin="", cwd=ROOT, **env):
     )
 
 
-class ExamplesTest(unittest.TestCase):
-    OUTPUT = {
-        "example_0": ("", "# 1 текст\n"),
-        "example_1": ("7\n", "Введіть число: 49\n"),
-        "example_2": ("", "Привіт\nСвіт\n"),
-        "example_3": ("2\n", "Введіть число: " + "Привіт, Світ!\n" * 3),
-        "example_4": ("", "Привіт, Юзер!\n"),
-        "example_6": ("", "Лорд каже: Гав!\nПлюша каже: Няв!\n"),
-    }
-    RANDOM = {
-        "example_5": "3\n1\n5\n9\n",
-        "example_7": "",
-    }
-
-    def test_every_example_is_listed(self):
-        self.assertEqual(
-            {path.stem for path in EXAMPLES.glob("*.udav")},
-            self.OUTPUT.keys() | self.RANDOM.keys(),
-        )
-
-    def test_output(self):
-        for name, (stdin, stdout) in self.OUTPUT.items():
-            with self.subTest(name):
-                result = udav(EXAMPLES / f"{name}.udav", stdin=stdin)
+class RunTest(unittest.TestCase):
+    def test_programs(self):
+        programs = sorted(RUN.glob("*.udav"))
+        self.assertTrue(programs)
+        for program in programs:
+            with self.subTest(program.stem):
+                stdin = program.with_suffix(".stdin")
+                expected = program.with_suffix(".expected")
+                result = udav(
+                    program,
+                    stdin=stdin.read_text(encoding="utf-8") if stdin.exists() else "",
+                )
                 self.assertEqual((result.returncode, result.stderr), (0, ""))
-                self.assertEqual(result.stdout, stdout)
-
-    def test_random(self):
-        for name, stdin in self.RANDOM.items():
-            with self.subTest(name):
-                result = udav(EXAMPLES / f"{name}.udav", stdin=stdin)
-                self.assertEqual((result.returncode, result.stderr), (0, ""))
+                if expected.exists():
+                    self.assertEqual(result.stdout, expected.read_text(encoding="utf-8"))
+                else:
+                    self.assertIn("підключи random", program.read_text(encoding="utf-8"))
 
 
 class CliTest(unittest.TestCase):

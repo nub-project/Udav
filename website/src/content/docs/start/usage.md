@@ -8,7 +8,7 @@ description: Як запускати й перевіряти файли .udav.
 ## Запуск
 
 ```bash
-python tools/udav.py examples/example_0.udav
+python tools/udav.py test/run/greeting_function.udav
 ```
 
 Усе, що написано після імені файлу, отримує сама програма в `sys.argv`:

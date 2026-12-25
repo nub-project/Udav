@@ -8,7 +8,7 @@ Udav files have the `.udav` extension. Run the commands below from the repositor
 ## Run
 
 ```bash
-python tools/udav.py examples/example_0.udav
+python tools/udav.py test/run/greeting_function.udav
 ```
 
 Everything after the file name goes to the program itself, in `sys.argv`:

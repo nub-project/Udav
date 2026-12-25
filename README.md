@@ -26,7 +26,7 @@ You need Python 3.12 or newer in `PATH`. On Linux and macOS the command is usual
 ```bash
 git clone https://github.com/NikitaBerezhnyj/Udav.git
 cd Udav
-python tools/udav.py examples/example_0.udav
+python tools/udav.py test/run/greeting_function.udav
 ```
 
 Run these commands from the project root:
@@ -168,7 +168,7 @@ attempts = ціле(запитай("How many attempts do you want: "))
 game(attempts, random_number)
 ```
 
-More programs are in [examples](examples/).
+More programs are on the [example programs](website/src/content/docs/en/guide/examples.md) page.
 
 ## Useful Links
 

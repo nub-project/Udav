@@ -14,7 +14,7 @@ Udav написаний на Python, тож збирати нічого не т�
 ```bash
 git clone https://github.com/nub-project/Udav.git
 cd Udav
-python tools/udav.py examples/example_0.udav
+python tools/udav.py test/run/greeting_function.udav
 ```
 
 Команда `python tools/udav.py` працює з кореня репозиторію.

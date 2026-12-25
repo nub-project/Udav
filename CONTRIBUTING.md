@@ -37,7 +37,7 @@ You need Python 3.12 or newer. The language has no third-party runtime dependenc
 nothing to build or install: run it from the repository root.
 
 ```bash
-python tools/udav.py examples/example_0.udav
+python tools/udav.py test/run/greeting_function.udav
 python -m unittest discover -t . -s test
 ```
 
