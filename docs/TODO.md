@@ -6,7 +6,7 @@
   - Do: пакет `udav/` (`__init__.py` з `__version__ = "4.0.0.dev0"`, модуль таблиці слів, перекладач), `tests/`, мінімальний `pyproject.toml`. Ключові та м'які ключові слова за SPEC, розділ "Слова мови"; таблиця слів в одному місці. Вбудовані назви перекладач не чіпає.
   - Done when: тести покривають кожне слово, f-рядки (зокрема код після них), коментарі, `до_кінця`, відносний імпорт, `обери`/`випадок` як м'які слова та незмінність номерів рядків.
   - Check: `python -m unittest tests.test_translate`
-- [ ] refactor: run and check programs from the command line
+- [x] refactor: run and check programs from the command line
   - Do: `python -m udav файл [аргументи]`, `--check`, `--version`, `--help`; псевдоніми вбудованих назв; коди виходу й UTF-8 за SPEC. Перенести `examples/` на нову таблицю слів, виправити `example_5` і `example_6`. Тести запускають кожен приклад підпроцесом з декодуванням UTF-8: з очікуваним виводом, а приклади з `random` лише зі stdin та перевіркою коду виходу.
   - Done when: багаторядкові програми працюють на Windows, усі приклади проходять тести.
   - Check: `python -m unittest tests.test_cli`

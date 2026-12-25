@@ -9,3 +9,5 @@ Facts for later sessions that the code does not show.
 - A traceback reads source lines from the file named in `compile`, so the name must be the real path.
 - In a self-documenting f-string (`f"{не x=}"`) the echoed text is the translated one (`not x=True`).
   The translator does not handle this.
+- `multiprocessing` hangs in a `.udav` program on Windows: the spawned child runs `__main__.__file__`
+  with `runpy.run_path`, which reads it as Python. Not handled yet.
