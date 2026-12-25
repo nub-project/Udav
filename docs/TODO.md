@@ -14,7 +14,7 @@
   - Do: імпорт за SPEC, розділ "Імпорт".
   - Done when: тести покривають модуль, пакет, відносний імпорт, імпорт із Python після `import udav`, пріоритет `.py` та відсутність `.pyc`.
   - Check: `python -m unittest tests.test_import`
-- [ ] refactor: remove the C++ translator
+- [x] refactor: remove the C++ translator
   - Do: видалити `src/`, `CMakeLists.txt`, `.github/workflows/main.yml` (новий реліз-workflow буде окремою задачею); README, CONTRIBUTING під Python.
   - Done when: у репозиторії не лишилося згадок про збірку CMake поза історією.
 - [ ] docs: describe the new core and word table
