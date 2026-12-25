@@ -2,7 +2,7 @@
 
 ## refactor: python core
 
-- [ ] refactor: translate Udav source with the Python tokenizer
+- [x] refactor: translate Udav source with the Python tokenizer
   - Do: пакет `udav/` (`__init__.py` з `__version__ = "4.0.0.dev0"`, модуль таблиці слів, перекладач), `tests/`, мінімальний `pyproject.toml`. Ключові та м'які ключові слова за SPEC, розділ "Слова мови"; таблиця слів в одному місці. Вбудовані назви перекладач не чіпає.
   - Done when: тести покривають кожне слово, f-рядки (зокрема код після них), коментарі, `до_кінця`, відносний імпорт, `обери`/`випадок` як м'які слова та незмінність номерів рядків.
   - Check: `python -m unittest tests.test_translate`

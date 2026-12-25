@@ -7,3 +7,5 @@ Facts for later sessions that the code does not show.
 - A prototype showed that rewriting `col_offset` in the AST back to original columns, then
   compiling with the `.udav` filename, gives correct carets in tracebacks.
 - A traceback reads source lines from the file named in `compile`, so the name must be the real path.
+- In a self-documenting f-string (`f"{не x=}"`) the echoed text is the translated one (`not x=True`).
+  The translator does not handle this.
