@@ -96,7 +96,7 @@ def _translate(source, tests=False):
     # Not splitlines(): tokenize counts only "\n", not form feeds or U+2028.
     lines = source.split("\n")
     edits = {}
-    replacements, failure = _replacements(source, tests)
+    replacements, failure = find_replacements(source, tests)
     test_rows = {token.start[0] for token, _ in replacements if token.string == TEST}
     # Right to left, so that earlier columns stay valid.
     for token, word in reversed(replacements):
@@ -118,7 +118,7 @@ def _original_column(edits, column):
     return column - shift
 
 
-def _replacements(source, tests):
+def find_replacements(source, tests):
     """Return the tokens to replace and the error that stopped the tokenizer, if any."""
     replacements, logical_line = [], []
     try:

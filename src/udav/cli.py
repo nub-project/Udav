@@ -1,16 +1,24 @@
+import codecs
 import os
 import sys
 
 from udav import __version__
+from udav.editorconfig import options_for
 from udav.errors import report
+from udav.formatter import format_source
 from udav.importer import compile_file, main_module
 from udav.runner import find_test_files, run_test, run_tests
 from udav.testing import TEST_SUFFIX
+from udav.translate import compile_source
 
 HELP = """\
 Використання:
   udav програма.udav [аргументи...]   запустити
   udav --check програма.udav          перевірити синтаксис, не запускати
+  udav format [шляхи]                 відформатувати файли .udav
+      --check                         лише перелічити ті, що зміняться
+      --stdout                        надрукувати результат для одного файлу
+      -                               зі стандартного вводу в стандартний вивід
   udav test [шляхи] [--filter текст]  запустити тести з файлів *.test.udav
   udav --version                      показати версію
   udav --help                         показати цю довідку
@@ -29,6 +37,8 @@ def main(args):
             print(f"udav {__version__}")
         case ["--check", path]:
             return 0 if _compile_file(path) else 1
+        case ["format", *rest]:
+            return _format(rest)
         case ["test", *rest]:
             return _test(rest)
         # How run_tests starts the process of one test.
@@ -71,6 +81,93 @@ def _test(args):
     except ValueError as error:
         return _usage_error(str(error))
     return run_tests(files, text)
+
+
+def _format(args):
+    if "--help" in args:
+        print(HELP, end="")
+        return 0
+    check, to_stdout = "--check" in args, "--stdout" in args
+    paths = [arg for arg in args if arg not in ("--check", "--stdout")]
+    unknown = next((arg for arg in paths if arg != "-" and arg.startswith("-")), None)
+    if unknown:
+        return _usage_error(f"невідомий параметр {unknown}")
+    paths = paths or ["."]
+    if check and to_stdout:
+        return _usage_error("--check і --stdout не можна вживати разом")
+    if "-" in paths and len(paths) > 1:
+        return _usage_error("- не можна вживати разом з іншими шляхами")
+    if to_stdout and (len(paths) > 1 or os.path.isdir(paths[0])):
+        return _usage_error("для --stdout потрібен рівно один файл")
+    missing = next((path for path in paths if path != "-" and not os.path.exists(path)), None)
+    if missing:
+        return _usage_error(f"немає такого файлу чи теки: {missing}")
+
+    failed = False
+    for path in _source_files(paths):
+        # Bytes, because text mode would change the line endings.
+        try:
+            if path == "-":
+                data = sys.stdin.buffer.read()
+            else:
+                with open(path, "rb") as file:
+                    data = file.read()
+        except OSError:
+            print(f"udav: не вдалося відкрити файл: {path}", file=sys.stderr)
+            failed = True
+            continue
+        result = _formatted(data, path)
+        if result is None:
+            failed = True
+        elif check:
+            if result != data:
+                print(path)
+                failed = True
+        elif to_stdout or path == "-":
+            sys.stdout.buffer.write(result)
+        elif result != data:
+            try:
+                with open(path, "wb") as file:
+                    file.write(result)
+            except OSError:
+                print(f"udav: не вдалося записати файл: {path}", file=sys.stderr)
+                failed = True
+    return 1 if failed else 0
+
+
+def _source_files(paths):
+    for path in paths:
+        if not os.path.isdir(path):
+            yield path
+            continue
+        found = (
+            os.path.join(folder, name)
+            for folder, _, names in os.walk(path)
+            for name in names
+            if name.endswith(".udav")
+        )
+        # A link may lead out of the folder.
+        yield from sorted(file for file in found if not os.path.islink(file))
+
+
+def _formatted(data, path):
+    """Return the formatted bytes of a file, or None after reporting why not."""
+    standard_input = path == "-"
+    try:
+        source = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        print(f"udav: {path}: файл не в кодуванні UTF-8", file=sys.stderr)
+        return None
+    source = source.replace("\r\n", "\n").replace("\r", "\n")
+    try:
+        compile_source(source, "<stdin>" if standard_input else os.path.abspath(path))
+    except SyntaxError as error:
+        report(type(error), error, None)
+        return None
+    # Standard input is styled as a file of the current folder would be.
+    options = options_for("stdin.udav" if standard_input else path)
+    bom = codecs.BOM_UTF8 if data.startswith(codecs.BOM_UTF8) else b""
+    return bom + format_source(source, options).encode()
 
 
 def _compile_file(path):

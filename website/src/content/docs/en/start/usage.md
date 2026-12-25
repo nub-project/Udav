@@ -29,6 +29,10 @@ python tools/udav.py --check program.udav
 
 `python tools/udav.py test` runs the `тест` blocks of `*.test.udav` files in the current folder and below. See [Tests](../../tools/testing/) for how to write them.
 
+## Formatting
+
+`python tools/udav.py format` rewrites the `.udav` files in the current folder and below into one style. See [Formatter](../../tools/format/) for its options and settings.
+
 ## All commands
 
 | Command | What it does |
@@ -36,6 +40,7 @@ python tools/udav.py --check program.udav
 | `python tools/udav.py program.udav [arguments...]` | Runs a program |
 | `python tools/udav.py --check program.udav` | Checks the syntax without running |
 | `python tools/udav.py test [paths] [--filter text]` | Runs the tests of `*.test.udav` files |
+| `python tools/udav.py format [paths] [--check\|--stdout]` | Formats `.udav` files |
 | `python tools/udav.py --version` | Shows the version |
 | `python tools/udav.py --help` | Shows help |
 
@@ -45,6 +50,7 @@ The help and Udav's own messages are in Ukrainian.
 
 - When running a program: the program's own code.
 - `udav test`: `1` if anything failed. Finding no tests is not an error.
+- `udav format`: `1` if a file could not be formatted or `--check` found something to change.
 - `1`: an error, including a syntax error or an unreadable file.
 - `2`: a wrong invocation.
 
