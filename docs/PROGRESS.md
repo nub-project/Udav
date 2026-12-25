@@ -2,7 +2,8 @@
 
 Facts for later sessions that the code does not show.
 
-- Only Python 3.14 is installed on the development machine; 3.12 and 3.13 are checked in CI.
+- Only Python 3.14 is installed, but `uv run --no-project --python 3.12 python -m unittest discover -t . -s test`
+  runs the tests on other versions. WSL `Debian` has Python 3.13 for a run on Linux.
 - pytest is not installed; use unittest.
 - A prototype showed that rewriting `col_offset` in the AST back to original columns, then
   compiling with the `.udav` filename, gives correct carets in tracebacks.
