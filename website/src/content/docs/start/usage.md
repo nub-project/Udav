@@ -8,13 +8,13 @@ description: Як запускати й перевіряти файли .udav.
 ## Запуск
 
 ```bash
-python -m udav examples/example_0.udav
+python tools/udav.py examples/example_0.udav
 ```
 
 Усе, що написано після імені файлу, отримує сама програма в `sys.argv`:
 
 ```bash
-python -m udav програма.udav перший другий
+python tools/udav.py програма.udav перший другий
 ```
 
 ## Перевірка синтаксису
@@ -22,22 +22,22 @@ python -m udav програма.udav перший другий
 `--check` перекладає та компілює файл, але не запускає його. Якщо помилок немає, команда нічого не друкує.
 
 ```bash
-python -m udav --check програма.udav
+python tools/udav.py --check програма.udav
 ```
 
 ## Тести
 
-`python -m udav test` виконує блоки `тест` з файлів `*.test.udav` у поточній теці та вкладених. Як їх писати, читайте на сторінці [Тести](../../tools/testing/).
+`python tools/udav.py test` виконує блоки `тест` з файлів `*.test.udav` у поточній теці та вкладених. Як їх писати, читайте на сторінці [Тести](../../tools/testing/).
 
 ## Усі команди
 
 | Команда | Що робить |
 | --- | --- |
-| `python -m udav програма.udav [аргументи...]` | Запускає програму |
-| `python -m udav --check програма.udav` | Перевіряє синтаксис без запуску |
-| `python -m udav test [шляхи] [--filter текст]` | Запускає тести з файлів `*.test.udav` |
-| `python -m udav --version` | Показує версію |
-| `python -m udav --help` | Показує довідку |
+| `python tools/udav.py програма.udav [аргументи...]` | Запускає програму |
+| `python tools/udav.py --check програма.udav` | Перевіряє синтаксис без запуску |
+| `python tools/udav.py test [шляхи] [--filter текст]` | Запускає тести з файлів `*.test.udav` |
+| `python tools/udav.py --version` | Показує версію |
+| `python tools/udav.py --help` | Показує довідку |
 
 ## Код виходу
 

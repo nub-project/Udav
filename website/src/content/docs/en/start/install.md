@@ -14,9 +14,9 @@ Udav is written in Python, so there is nothing to build.
 ```bash
 git clone https://github.com/nub-project/Udav.git
 cd Udav
-python -m udav examples/example_0.udav
+python tools/udav.py examples/example_0.udav
 ```
 
-The `python -m udav` command works from the repository root.
+The `python tools/udav.py` command works from the repository root.
 
 Next: [how to use Udav](../usage/).

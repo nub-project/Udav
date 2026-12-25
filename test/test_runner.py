@@ -1,5 +1,5 @@
-from tests.test_cli import udav
-from tests.test_errors import ProgramTest
+from test.test_cli import udav
+from test.test_errors import ProgramTest
 
 PASSING = 'тест "добре":\n    пропусти\n'
 

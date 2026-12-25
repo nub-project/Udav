@@ -25,7 +25,7 @@ def udav(*args, stdin="", cwd=ROOT, **env):
         capture_output=True,
         encoding="utf-8",
         cwd=cwd,
-        env={**inherited, "PYTHONPATH": str(ROOT), **env},
+        env={**inherited, "PYTHONPATH": str(ROOT / "src"), **env},
         timeout=30,
     )
 
@@ -106,6 +106,20 @@ class CliTest(unittest.TestCase):
         self.assert_output(
             udav(path, "--help", "--check", "ї"), "['--help', '--check', 'ї'] __main__\n"
         )
+
+    def test_repository_script(self):
+        path = self.program(
+            "підключи sys\n"
+            f"друкуй(sys.argv[1:], {str(ROOT / 'tools')!r} серед sys.path)\n"
+        )
+        result = subprocess.run(
+            [sys.executable, ROOT / "tools" / "udav.py", path, "ї"],
+            capture_output=True,
+            encoding="utf-8",
+            cwd=self.directory,
+            timeout=30,
+        )
+        self.assert_output(result, "['ї'] False\n")
 
     def test_exit_code(self):
         self.assertEqual(udav(self.program("кинь SystemExit(3)\n")).returncode, 3)

@@ -26,18 +26,18 @@ You need Python 3.12 or newer in `PATH`. On Linux and macOS the command is usual
 ```bash
 git clone https://github.com/NikitaBerezhnyj/Udav.git
 cd Udav
-python -m udav examples/example_0.udav
+python tools/udav.py examples/example_0.udav
 ```
 
 Run these commands from the project root:
 
 | Command | What it does |
 | --- | --- |
-| `python -m udav program.udav [arguments...]` | Run a program |
-| `python -m udav --check program.udav` | Check the syntax without running |
-| `python -m udav test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
-| `python -m udav --version` | Show the version |
-| `python -m udav --help` | Show the help |
+| `python tools/udav.py program.udav [arguments...]` | Run a program |
+| `python tools/udav.py --check program.udav` | Check the syntax without running |
+| `python tools/udav.py test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
+| `python tools/udav.py --version` | Show the version |
+| `python tools/udav.py --help` | Show the help |
 
 ## Usage
 

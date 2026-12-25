@@ -8,13 +8,13 @@ Udav files have the `.udav` extension. Run the commands below from the repositor
 ## Run
 
 ```bash
-python -m udav examples/example_0.udav
+python tools/udav.py examples/example_0.udav
 ```
 
 Everything after the file name goes to the program itself, in `sys.argv`:
 
 ```bash
-python -m udav program.udav first second
+python tools/udav.py program.udav first second
 ```
 
 ## Check the syntax
@@ -22,22 +22,22 @@ python -m udav program.udav first second
 `--check` translates and compiles the file without running it. It prints nothing when there are no errors.
 
 ```bash
-python -m udav --check program.udav
+python tools/udav.py --check program.udav
 ```
 
 ## Tests
 
-`python -m udav test` runs the `тест` blocks of `*.test.udav` files in the current folder and below. See [Tests](../../tools/testing/) for how to write them.
+`python tools/udav.py test` runs the `тест` blocks of `*.test.udav` files in the current folder and below. See [Tests](../../tools/testing/) for how to write them.
 
 ## All commands
 
 | Command | What it does |
 | --- | --- |
-| `python -m udav program.udav [arguments...]` | Runs a program |
-| `python -m udav --check program.udav` | Checks the syntax without running |
-| `python -m udav test [paths] [--filter text]` | Runs the tests of `*.test.udav` files |
-| `python -m udav --version` | Shows the version |
-| `python -m udav --help` | Shows help |
+| `python tools/udav.py program.udav [arguments...]` | Runs a program |
+| `python tools/udav.py --check program.udav` | Checks the syntax without running |
+| `python tools/udav.py test [paths] [--filter text]` | Runs the tests of `*.test.udav` files |
+| `python tools/udav.py --version` | Shows the version |
+| `python tools/udav.py --help` | Shows help |
 
 The help and Udav's own messages are in Ukrainian.
 

@@ -3,7 +3,7 @@ title: Example programs
 description: Ready-made Udav programs, from a greeting to classes.
 ---
 
-Save the code to a `.udav` file and run `python -m udav file.udav` from the repository root.
+Save the code to a `.udav` file and run `python tools/udav.py file.udav` from the repository root.
 
 ## Square of a number
 

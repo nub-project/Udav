@@ -6,14 +6,15 @@ docs/PROGRESS.md, terms in docs/GLOSSARY.md.
 
 ## Commands
 
-- Run: `python -m udav examples/example_0.udav`
-- Test: `python -m unittest discover -t . -s tests`
+- Run: `python tools/udav.py examples/example_0.udav`
+- Test: `python -m unittest discover -t . -s test`
 - Site: `npm --prefix website run build`
 
 ## Layout
 
-- `udav/` — the language: translator and tools
-- `tests/` — unittest
+- `src/udav/` — the language: translator and tools
+- `test/` — unittest
+- `tools/` — helper scripts; `tools/udav.py` runs Udav from the repository
 - `examples/` — `.udav` programs, also used by tests
 - `website/` — Starlight site, Ukrainian at the root, English in `en/`
 
