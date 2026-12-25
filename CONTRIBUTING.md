@@ -31,6 +31,28 @@ There are several ways you can contribute to **Udav**:
 - Provide constructive feedback to help maintain the quality of **Udav**.
 - Be respectful and collaborative in discussions.
 
+## Development
+
+You need Python 3.12 or newer. The language has no third-party runtime dependencies, and there is
+nothing to build or install: run it from the repository root.
+
+```bash
+python -m udav examples/example_0.udav
+python -m unittest discover -t . -s tests
+```
+
+The documentation site lives in `website/` and needs Node.js:
+
+```bash
+npm --prefix website ci
+npm --prefix website run build
+```
+
+- Create a `type/description` branch from `dev` and open the pull request against `dev`.
+- Commit messages are a [Conventional Commit](https://www.conventionalcommits.org) subject only.
+- Do not use features newer than Python 3.12.
+- A change in behaviour updates the site in Ukrainian and English.
+
 ## Guidelines
 
 - Make sure all tests pass before submitting a pull request.

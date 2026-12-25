@@ -14,8 +14,8 @@ The syntax is Python with the keywords replaced by Ukrainian ones. The full list
 ## Output
 
 ```udav
-друк("Hello, World!")
-друк("Number:", 10)
+друкуй("Hello, World!")
+друкуй("Number:", 10)
 ```
 
 ## Variables
@@ -27,18 +27,18 @@ There is no declaration keyword; a variable is created by assignment.
 дійсна = 10.5
 текст = "String"
 логічна = правда
-порожня = ніщо
+порожня = нічого
 ```
 
-`ціле()`, `дійсне()` and `рядок()` convert a value to `int`, `float` and `str`.
+`ціле()`, `дійсне()`, `рядок()` and `список()` convert a value to `int`, `float`, `str` and `list`.
 
 ## Input
 
-`ввід()` reads a string. For a number, wrap it in `ціле` or `дійсне`.
+`запитай()` reads a string. For a number, wrap it in `ціле` or `дійсне`.
 
 ```udav
-назва = ввід("What is your name? ")
-вік = ціле(ввід("How old are you? "))
+назва = запитай("What is your name? ")
+вік = ціле(запитай("How old are you? "))
 ```
 
 ## Lists
@@ -46,13 +46,13 @@ There is no declaration keyword; a variable is created by assignment.
 ```udav
 числа = [0, 1]
 слова = ["hello", "world"]
-логічні = [правда, правда, брехня]
+логічні = [правда, правда, неправда]
 
 числа.append(2)
-друк(len(числа))
+друкуй(довжина(числа))
 ```
 
-Python methods and built-in functions keep their English names: `append`, `len`, `sorted`.
+Methods and built-in functions that are not in the [table](../../reference/keywords/) keep their English names: `append`, `sorted`, `open`.
 
 ## Operators
 
@@ -61,58 +61,74 @@ Python methods and built-in functions keep their English names: `append`, `len`,
 | Arithmetic | `+` `-` `*` `/` `//` `%` `**` |
 | Comparison | `==` `!=` `<` `>` `<=` `>=` |
 | Logic | `та` (and), `або` (or), `не` (not) |
-| Other | `до` (in), `існує` (is) |
+| Other | `серед` (in), `це` (is) |
 
 ## Conditions
 
 ```udav
 якщо а < 5:
-    друк("less than 5")
-інакшеЯкщо а > 5 та а < 8:
-    друк("between 5 and 8")
+    друкуй("less than 5")
+а_якщо а > 5 та а < 8:
+    друкуй("between 5 and 8")
 інакше:
-    друк("8 or more")
+    друкуй("8 or more")
 ```
 
 ## Loops
 
-The `для` loop iterates over values: `до` here is `in`.
+The `для` loop iterates over values: `серед` here is `in`.
 
 ```udav
-для і до діапазон(3):
-    друк(і)
+для і серед діапазон(3):
+    друкуй(і)
 
-для слово до ["hello", "world"]:
-    друк(слово)
+для слово серед ["hello", "world"]:
+    друкуй(слово)
 ```
 
-The `поки` loop runs while the condition is true. `зупинити` leaves the loop, `продовжити` jumps to the next step.
+The `поки` loop runs while the condition is true. `перерви` leaves the loop, `далі` jumps to the next step.
 
 ```udav
 лічильник = 0
 поки лічильник < 10:
     лічильник += 1
     якщо лічильник == 2:
-        продовжити
+        далі
     якщо лічильник == 5:
-        зупинити
-    друк(лічильник)
+        перерви
+    друкуй(лічильник)
+```
+
+## Pattern matching
+
+`обери` is `match` and `випадок` is `case`. They are keywords only at the start of a line that ends with `:`, so elsewhere they are ordinary names.
+
+```udav
+команда = "stop"
+
+обери команда:
+    випадок "start":
+        друкуй("Starting")
+    випадок "stop":
+        друкуй("Stopping")
+    випадок _:
+        друкуй("Unknown command")
 ```
 
 ## Functions
 
 ```udav
 функція додати(а, б=2):
-    повернути а + б
+    поверни а + б
 
-друк(додати(1))
+друкуй(додати(1))
 ```
 
 An anonymous function is made with `лямбда`:
 
 ```udav
 квадрат = лямбда х: х * х
-друк(квадрат(4))
+друкуй(квадрат(4))
 ```
 
 ## Classes
@@ -125,46 +141,66 @@ Instead of `self` you write `своє`. The constructor is called `__init__`, as
         своє.прізвисько = прізвисько
 
     функція голос(своє):
-        викинути NotImplementedError("Implement this in subclasses")
+        кинь NotImplementedError("Implement this in subclasses")
 
 клас Собака(Тварина):
     функція голос(своє):
-        повернути "Woof!"
+        поверни "Woof!"
 
 пес = Собака("Lord")
-друк(пес.прізвисько, пес.голос())
+друкуй(пес.прізвисько, пес.голос())
 ```
 
 ## Exceptions
 
 ```udav
-спробувати:
+спробуй:
     результат = 1 / 0
-окрім ZeroDivisionError як помилка:
-    друк("division by zero")
-нарешті:
-    друк("the end")
+перехопи ZeroDivisionError як помилка:
+    друкуй("division by zero")
+наприкінці:
+    друкуй("the end")
 ```
 
-`викинути` raises an exception, `ствердити` checks a condition.
+`кинь` raises an exception, `переконайся` checks a condition.
 
 ## Modules
 
 ```udav
-отримати random
-від math отримати sqrt
-отримати datetime як дт
+підключи random
+із math підключи sqrt
+підключи datetime як дт
 
-друк(random.randint(1, 100))
-друк(sqrt(16))
+друкуй(random.randint(1, 100))
+друкуй(sqrt(16))
 ```
+
+## Your own modules
+
+`.udav` files and package folders are imported like Python modules, relative imports included: `із . підключи помічник`. If `привітання.udav` sits next to the program:
+
+```udav
+# привітання.udav
+функція привітати(прізвисько):
+    друкуй(f"Hello, {прізвисько}!")
+```
+
+then the program says:
+
+```udav
+із привітання підключи привітати
+
+привітати("User")
+```
+
+Python code can import `.udav` modules too, after `import udav`. When `m.py` and `m.udav` sit side by side, `m.py` wins.
 
 ## Files
 
-`застосовуючи` is `with`:
+`маючи` is `with`:
 
 ```udav
-застосовуючи open("out.txt", "w") як ф:
+маючи open("out.txt", "w") як ф:
     ф.write("hello")
 ```
 

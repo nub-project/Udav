@@ -2,22 +2,22 @@
 
 ## refactor: python core
 
-- [ ] refactor: translate Udav source with the Python tokenizer
+- [x] refactor: translate Udav source with the Python tokenizer
   - Do: пакет `udav/` (`__init__.py` з `__version__ = "4.0.0.dev0"`, модуль таблиці слів, перекладач), `tests/`, мінімальний `pyproject.toml`. Ключові та м'які ключові слова за SPEC, розділ "Слова мови"; таблиця слів в одному місці. Вбудовані назви перекладач не чіпає.
   - Done when: тести покривають кожне слово, f-рядки (зокрема код після них), коментарі, `до_кінця`, відносний імпорт, `обери`/`випадок` як м'які слова та незмінність номерів рядків.
   - Check: `python -m unittest tests.test_translate`
-- [ ] refactor: run and check programs from the command line
+- [x] refactor: run and check programs from the command line
   - Do: `python -m udav файл [аргументи]`, `--check`, `--version`, `--help`; псевдоніми вбудованих назв; коди виходу й UTF-8 за SPEC. Перенести `examples/` на нову таблицю слів, виправити `example_5` і `example_6`. Тести запускають кожен приклад підпроцесом з декодуванням UTF-8: з очікуваним виводом, а приклади з `random` лише зі stdin та перевіркою коду виходу.
   - Done when: багаторядкові програми працюють на Windows, усі приклади проходять тести.
   - Check: `python -m unittest tests.test_cli`
-- [ ] refactor: import udav modules
+- [x] refactor: import udav modules
   - Do: імпорт за SPEC, розділ "Імпорт".
   - Done when: тести покривають модуль, пакет, відносний імпорт, імпорт із Python після `import udav`, пріоритет `.py` та відсутність `.pyc`.
   - Check: `python -m unittest tests.test_import`
-- [ ] refactor: remove the C++ translator
+- [x] refactor: remove the C++ translator
   - Do: видалити `src/`, `CMakeLists.txt`, `.github/workflows/main.yml` (новий реліз-workflow буде окремою задачею); README, CONTRIBUTING під Python.
   - Done when: у репозиторії не лишилося згадок про збірку CMake поза історією.
-- [ ] docs: describe the new core and word table
+- [x] docs: describe the new core and word table
   - Do: сторінки `website/` (uk та en) про встановлення з репозиторію, запуск, синтаксис, приклади, ключові слова, обмеження; `website/udav.tmLanguage.json` під нову таблицю.
   - Done when: жодна сторінка не згадує старі слова чи прапорці, сайт збирається.
   - Check: `npm --prefix website run build`
