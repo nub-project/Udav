@@ -7,6 +7,7 @@ from types import CodeType, GeneratorType
 
 from udav.errors import describe, report
 from udav.importer import compile_file, main_module
+from udav.processes import install
 from udav.testing import TEST_PREFIX, TEST_SUFFIX
 
 # Exit codes of a test's process. Any other one means that the test ended it, as os._exit does.
@@ -97,6 +98,7 @@ def run_test(path, name):
     output, full_path = sys.stdout, os.path.abspath(path)
     try:
         code = compile_file(full_path)
+        install()
         namespace = main_module(path, []).__dict__
         exec(code, namespace)
         # Calling a generator runs nothing, so it must not count as passed.

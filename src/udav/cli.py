@@ -9,6 +9,7 @@ from udav.editorconfig import options_for
 from udav.errors import report
 from udav.formatter import format_source
 from udav.importer import compile_file, main_module
+from udav.processes import install, use_utf8
 from udav.runner import find_test_files, run_test, run_tests
 from udav.testing import TEST_SUFFIX
 from udav.translate import compile_source
@@ -32,9 +33,7 @@ HELP = """\
 def main(args=None):
     if args is None:
         args = sys.argv[1:]
-    sys.stdin.reconfigure(encoding="utf-8")
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    use_utf8()
 
     match args:
         case ["--help"]:
@@ -239,6 +238,7 @@ def _compile_file(path):
 
 
 def _run(code, path, args):
+    install()
     module = main_module(path, args)
     sys.excepthook = report
     exec(code, module.__dict__)

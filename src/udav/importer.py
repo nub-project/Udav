@@ -32,7 +32,8 @@ def main_module(path, args):
     module = types.ModuleType("__main__")
     module.__file__ = os.path.abspath(path)
     add_builtin_aliases(module.__dict__)
-    sys.modules["__main__"] = module
+    # multiprocessing, imported already, looks up what a child defined under the second name.
+    sys.modules["__main__"] = sys.modules["__mp_main__"] = module
     sys.argv = [path, *args]
     sys.path[0] = os.path.dirname(module.__file__)
     return module
