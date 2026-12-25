@@ -34,4 +34,4 @@ else:
 
 - All standard library modules and Python packages are available, but their names are English: `підключи random`, `random.randint(1, 100)`.
 - Runtime errors are reported in Ukrainian: the traceback quotes your lines from the `.udav` file and marks the failing spot with `^`. Common exceptions such as `NameError` or `ZeroDivisionError` are explained; other messages stay as Python gives them.
-- Syntax errors also quote your line and mark the spot with `^`, both when running and with `--check`. A missing `:`, an unclosed bracket or quote and wrong indentation are explained in Ukrainian.
+- Syntax errors also quote your line and mark the spot with `^`, both when running and with `--check`. A missing `:`, an unclosed bracket or quote and wrong indentation are explained in Ukrainian. See [errors](../../tools/errors/) for sample messages.
