@@ -33,5 +33,5 @@ else:
 ## What follows from this
 
 - All standard library modules and Python packages are available, but their names are English: `підключи random`, `random.randint(1, 100)`.
-- Runtime errors come from Python itself: the traceback points at your `.udav` file and its lines, but the messages are English.
+- Runtime errors are reported in Ukrainian: the traceback quotes your lines from the `.udav` file and marks the failing spot with `^`. Common exceptions such as `NameError` or `ZeroDivisionError` are explained; other messages stay as Python gives them.
 - Udav reports syntax errors with the file name and line number.
