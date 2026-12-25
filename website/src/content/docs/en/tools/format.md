@@ -1,15 +1,15 @@
 ---
 title: Formatter
-description: How to format .udav files with udav format and set the style in .editorconfig.
+description: How to format .udav files with udav format and set the style through .editorconfig.
 ---
 
-`python tools/udav.py format` rewrites `.udav` files into one style. It changes only indentation, the spaces between tokens and blank lines, so the program does what it did before.
+`udav format` rewrites `.udav` files in one style. It changes only indentation, spaces between tokens and blank lines, so the program does the same as before.
 
 ## Example
 
-`привіт.udav` (the function greets `імя`, a name, `раз` times):
+`привіт.udav`:
 
-```udav
+```udav title="привіт.udav"
 функція привітання(імя,раз = 2):
   для _ серед діапазон( раз ):
     друкуй ("Привіт,",імя)   # вітаємо
@@ -20,13 +20,23 @@ description: How to format .udav files with udav format and set the style in .ed
 привітання( "Оля",раз=1 )
 ```
 
-```bash
-python tools/udav.py format привіт.udav
+`--check` only names the files that would change, and returns `1`:
+
+```bash run error
+udav format --check привіт.udav
+```
+
+```text
+привіт.udav
+```
+
+```bash run
+udav format привіт.udav
 ```
 
 After formatting:
 
-```udav
+```udav title="привіт.udav" result
 функція привітання(імя, раз=2):
     для _ серед діапазон(раз):
         друкуй("Привіт,", імя)  # вітаємо
@@ -35,29 +45,29 @@ After formatting:
 привітання("Оля", раз=1)
 ```
 
-At most two blank lines in a row remain. Line breaks are neither added nor removed, and comments and the contents of strings, f-strings included, stay as they are.
+At most two blank lines in a row remain. Line breaks are neither added nor removed, and comments and the contents of strings, f-strings included, are not changed.
 
 ## Running
 
 ```bash
-python tools/udav.py format                          # every .udav in the current folder and below
-python tools/udav.py format folder program.udav      # only the named folders and files
-python tools/udav.py format --check                  # list what would change, change nothing
-python tools/udav.py format --stdout program.udav    # print the result for one file
-python tools/udav.py format -                        # from standard input to standard output
+udav format                          # all .udav in the current folder and below
+udav format тека програма.udav       # only the named folders and files
+udav format --check                  # list what would change, touching nothing
+udav format --stdout програма.udav   # print the result for one file
+udav format -                        # from standard input to standard output
 ```
 
 | Exit code | When |
 | --- | --- |
 | `0` | All is well |
 | `1` | `--check` found something to format, or a file could not be read, written or compiled |
-| `2` | A wrong invocation: unknown option, missing path, `--stdout` not for one file |
+| `2` | A wrong invocation: unknown option, missing path, `--stdout` not for a single file |
 
-A file with a syntax error is left untouched: Udav [explains the error](../errors/) and formats the other files.
+A file with a syntax error is not changed: Udav [explains the error](../errors/) and formats the other files.
 
 ## Style
 
-`.editorconfig` files set the style: they are read from the folder of the file upwards until one that has `root = true`, and nearer files win. The sections `[*]`, `[**]`, `[*.udav]` and `[*.{udav,py}]` apply; others are skipped, and so are unknown values. Standard input takes the settings of the current folder.
+The style is set by `.editorconfig` files: they are read from the folder of the file upwards to the one that has `root = true`, and closer ones win. The sections `[*]`, `[**]`, `[*.udav]` and `[*.{udav,py}]` apply; others are skipped, and so are unknown values. For standard input the settings of the current folder are used.
 
 ```ini
 root = true
@@ -69,18 +79,18 @@ indent_size = 2
 | Key | Default | Other values |
 | --- | --- | --- |
 | `indent_style` | `space` | `tab` |
-| `indent_size` | `4` | a number, or `tab` to use `tab_width` |
+| `indent_size` | `4` | a number, or `tab` to take `tab_width` |
 | `tab_width` | `4` | a number; applies only with `indent_size = tab` |
 | `end_of_line` | `lf` | `crlf` |
 | `insert_final_newline` | `true` | `false` |
-| `trim_trailing_whitespace` | `true` | `false` (keeps the spaces at the end of comments) |
+| `trim_trailing_whitespace` | `true` | `false` (keeps spaces at the end of comments) |
 
 ## Line endings in Git
 
-Git on Windows with `core.autocrlf` gives files CRLF line endings, while the formatter writes LF by default, so `--check` lists all such files. Add this line to `.gitattributes`, then check the files out again or format them:
+Git on Windows with `core.autocrlf` gives files CRLF line endings, while the formatter writes LF by default, so `--check` lists all such files. Add a line to `.gitattributes` and get the files from Git again or format them:
 
 ```text
 *.udav text eol=lf
 ```
 
-The other way is `end_of_line = crlf` in `.editorconfig`, if the files must have CRLF everywhere.
+The other way is `end_of_line = crlf` in `.editorconfig`, if the files should have CRLF everywhere.
