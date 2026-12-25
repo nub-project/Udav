@@ -75,7 +75,7 @@
 
 ## feat: python conversion
 
-- [ ] feat: convert between Udav and Python files
+- [x] feat: convert between Udav and Python files
   - Do: SPEC, "Переклад між Udav і Python"; `udav вхід -o вихід`, напрямок за розширенням.
   - Done when: тести перевіряють обидва напрямки, затінення вбудованих назв, `self`/`своє`, конфлікт імен і рівність AST після `.py → .udav → .py` на кількох нетривіальних модулях стандартної бібліотеки, де немає конфлікту.
   - Check: `python -m unittest test.test_convert`

@@ -55,7 +55,7 @@ def python_to_udav(source: str) -> str:
         row, start = token.start
         line = lines[row - 1]
         # `1if` is valid Python, but `1якщо` is not.
-        space = " " if line[:start][-1:].isdigit() or line[:start].endswith(".") else ""
+        space = " " if line[:start][-1:].isalnum() or line[:start].endswith(".") else ""
         lines[row - 1] = line[:start] + space + word + line[token.end[1] :]
     return "\n".join(lines)
 
@@ -96,7 +96,7 @@ class _Names(ast.NodeVisitor):
         self.module = self.scope = _Scope("module")
         self.uses = []  # (Name or arg, its scope)
         self.other = set()  # names bound or declared in any other way
-        self.assigned_at = None  # the end of the assignment whose targets are visited
+        self.assigned_at = None  # the end of the statement or expression that binds
         self.visit(tree)
 
     def builtin_loads(self, words):
@@ -160,16 +160,35 @@ class _Names(ast.NodeVisitor):
         if not isinstance(node.ctx, ast.Load):
             self._bind(node.id, node)
 
-    def visit_arg(self, node):
-        self.uses.append((node, self.scope))
-        self._bind(node.arg, node)
+    def _assign(self, statement, *targets):
+        """Visit targets that are bound only once the statement's values are evaluated."""
+        self.assigned_at = statement.end_lineno, statement.end_col_offset
+        self._visit_all(targets)
+        self.assigned_at = None
 
     def visit_Assign(self, node):
         self.visit(node.value)
-        self.assigned_at = node.end_lineno, node.end_col_offset
-        for target in node.targets:
-            self.visit(target)
-        self.assigned_at = None
+        self._assign(node, *node.targets)
+
+    def visit_AnnAssign(self, node):
+        self._visit_all([node.annotation, node.value])
+        bare_name = node.value is None and isinstance(node.target, ast.Name)
+        # Outside a function `x: int` binds nothing.
+        if bare_name and self.scope.kind != "function":
+            self.uses.append((node.target, self.scope))
+        else:
+            self._assign(node, node.target)
+
+    def visit_For(self, node):
+        self.visit(node.iter)
+        self._assign(node.iter, node.target)
+        self._visit_all([*node.body, *node.orelse])
+
+    visit_AsyncFor = visit_For
+
+    def visit_withitem(self, node):
+        self.visit(node.context_expr)
+        self._assign(node.context_expr, node.optional_vars)
 
     def visit_NamedExpr(self, node):
         self.visit(node.value)
@@ -177,10 +196,17 @@ class _Names(ast.NodeVisitor):
         while scope.kind == "comprehension":
             scope = scope.parent
         self.uses.append((node.target, scope))
+        self.assigned_at = node.end_lineno, node.end_col_offset
         self._bind(node.target.id, node.target, scope)
+        self.assigned_at = None
+
+    def _bind_definition(self, node):
+        self.assigned_at = node.end_lineno, node.end_col_offset
+        self._bind_other(node.name, node)
+        self.assigned_at = None
 
     def visit_FunctionDef(self, node):
-        self._bind_other(node.name, node)
+        self._bind_definition(node)
         self._visit_all(node.decorator_list)
         self._visit_function(node, node.body, getattr(node, "type_params", []), node.returns)
 
@@ -207,7 +233,7 @@ class _Names(ast.NodeVisitor):
         self.scope = outer
 
     def visit_ClassDef(self, node):
-        self._bind_other(node.name, node)
+        self._bind_definition(node)
         self._visit_all(node.decorator_list)
         outer = self.scope
         if type_params := getattr(node, "type_params", []):

@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 
 from test.test_cli import RUN, udav
@@ -55,7 +56,9 @@ class BothWaysTest(unittest.TestCase):
         )
 
     def test_keyword_glued_to_a_number(self):
-        self.assertEqual(python_to_udav("x = 1if x else 2\n"), "x = 1 якщо x інакше 2\n")
+        with warnings.catch_warnings(action="ignore"):
+            self.assertEqual(python_to_udav("x = 1if x else 2\n"), "x = 1 якщо x інакше 2\n")
+            self.assertEqual(python_to_udav("y = 0xfor x\n"), "y = 0xf або x\n")
 
     def test_own_variables_attributes_and_keyword_arguments_stay(self):
         self.assert_pair(
@@ -111,6 +114,33 @@ class ToPythonTest(unittest.TestCase):
     def test_self_stays_when_the_file_has_both(self):
         source = "self = 1\nфункція f(своє):\n    поверни своє, self\n"
         self.assertEqual(udav_to_python(source), "self = 1\ndef f(своє):\n    return своє, self\n")
+
+    def test_builtin_read_by_the_statement_that_rebinds_it(self):
+        cases = (
+            ("клас список(список): пропусти\n", "class список(list): pass\n"),
+            ("функція рядок(x=рядок): пропусти\n", "def рядок(x=str): pass\n"),
+            ("для рядок серед рядок(1): пропусти\n", "for рядок in str(1): pass\n"),
+            ("маючи f(список) як список: пропусти\n", "with f(list) as список: pass\n"),
+            ("(список := список(x))\n", "(список := list(x))\n"),
+            ("рядок: рядок = рядок(5)\n", "рядок: str = str(5)\n"),
+        )
+        for source, python in cases:
+            with self.subTest(source):
+                self.assertEqual(udav_to_python(source), python)
+
+    def test_annotation_without_a_value_binds_only_in_a_function(self):
+        python = udav_to_python("клас Токен:\n    рядок: ціле\n    текст: рядок\n")
+        self.assertEqual(python, "class Токен:\n    рядок: int\n    текст: str\n")
+        namespace = {}
+        exec(python, namespace)
+        self.assertEqual(namespace["Токен"].__annotations__, {"рядок": int, "текст": str})
+        source = "функція f():\n    рядок: ціле\n    поверни рядок\n"
+        self.assertEqual(udav_to_python(source), "def f():\n    рядок: int\n    return рядок\n")
+
+    def test_converted_class_named_like_its_base_runs(self):
+        namespace = {}
+        exec(udav_to_python("клас список(список): пропусти\nx = список([1])\n"), namespace)
+        self.assertEqual(namespace["x"], [1])
 
     def test_builtin_whose_python_name_is_taken(self):
         with self.assertRaises(ConversionError) as caught:
