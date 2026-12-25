@@ -32,7 +32,7 @@ You need Python 3.12 or newer in `PATH`. Download a file of the latest version (
 | Windows | `udav-vX.Y.Z-windows.zip` | Unpack and add the folder with `udav.cmd` to `PATH` |
 | Any, without installing | `udav.pyz` | `python udav.pyz program.udav` (`python3` on Linux and macOS) |
 
-The [installation page](https://nub-project.github.io/Udav/en/start/install/) has the full steps.
+The [installation page](https://nub-project.github.io/Udav/en/getting-started/installation/) has the full steps.
 
 To run Udav from the repository instead, use `python tools/udav.py` in place of `udav`:
 

@@ -21,12 +21,29 @@ export default defineConfig({
         {
           label: 'Початок',
           translations: { en: 'Getting started' },
-          items: [{ slug: 'start/install' }, { slug: 'start/usage' }],
+          items: [
+            { slug: 'getting-started' },
+            { slug: 'getting-started/installation' },
+            { slug: 'getting-started/first-program' },
+            { slug: 'getting-started/tutorial' },
+            { slug: 'getting-started/command-line' },
+          ],
         },
         {
-          label: 'Посібник',
-          translations: { en: 'Guide' },
-          items: [{ slug: 'guide/how-it-works' }, { slug: 'guide/syntax' }, { slug: 'guide/examples' }],
+          label: 'Мова',
+          translations: { en: 'Language' },
+          items: [
+            { slug: 'language' },
+            { slug: 'language/values-and-types' },
+            { slug: 'language/operators' },
+            { slug: 'language/strings' },
+            { slug: 'language/control-flow' },
+            { slug: 'language/functions' },
+            { slug: 'language/collections' },
+            { slug: 'language/classes' },
+            { slug: 'language/modules' },
+            { slug: 'language/exceptions' },
+          ],
         },
         {
           label: 'Інструменти',

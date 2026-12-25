@@ -3,7 +3,7 @@ title: Usage
 description: How to run and check .udav files.
 ---
 
-Udav files have the `.udav` extension. Run the commands below from the repository root (see [installation](../install/)). On Linux and macOS write `python3` instead of `python`.
+Udav files have the `.udav` extension. Run the commands below from the repository root (see [installation](../installation/)). On Linux and macOS write `python3` instead of `python`.
 
 ## Run
 

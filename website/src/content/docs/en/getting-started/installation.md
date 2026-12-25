@@ -95,4 +95,4 @@ To get the `udav` command, install the clone with pip (preferably in a venv):
 pip install .
 ```
 
-Next: [how to use Udav](../usage/). If you have installed the `udav` command, write `udav` wherever the documentation shows `python tools/udav.py`.
+Next: [how to use Udav](../command-line/). If you have installed the `udav` command, write `udav` wherever the documentation shows `python tools/udav.py`.
