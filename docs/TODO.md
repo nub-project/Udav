@@ -57,7 +57,7 @@
 
 ## refactor: test programs
 
-- [ ] refactor: move examples to test/run
+- [x] refactor: move examples to test/run
   - Do: як `test/run/` у `../Nickel`: програми з `examples/` перенести в `test/run/` через `git mv`, дати змістовні назви замість `example_N`, поруч з кожною покласти `<назва>.expected` з очікуваним виводом. Якщо програмі потрібен ввід, він лежить поруч у `<назва>.stdin`. Програми з `random` без `.expected`, для них перевіряється лише код виходу. `test/test_cli.py` бере все з `test/run/`. Оновити AGENTS.md, README та сайт (uk та en): приклади для людей живуть на сайті.
   - Done when: теки `examples/` немає, кожна програма з `test/run/` перевіряється тестом, посилань на `examples/` поза docs/TODO.md не лишилося.
   - Check: `python -m unittest test.test_cli`
