@@ -3,76 +3,95 @@ title: Keywords
 description: The complete table mapping Ukrainian Udav words to Python.
 ---
 
-Words are case-sensitive and written in lowercase, except `інакшеЯкщо` and `неЛокально`. Anything not in the table stays Python unchanged.
+Words are case-sensitive and written in lowercase. Anything not in the tables stays as in Python: exception names, `open`, `dict`, methods, modules. English keywords work too.
+
+Keywords are reserved: you cannot use them as names.
 
 ## Control flow
 
 | Udav | Python | Purpose |
 | --- | --- | --- |
 | `якщо` | `if` | Condition |
-| `інакшеЯкщо` | `elif` | Extra condition |
+| `а_якщо` | `elif` | Extra condition |
 | `інакше` | `else` | Otherwise |
 | `для` | `for` | Iteration loop |
-| `до` | `in` | Membership, in a `для` loop |
+| `серед` | `in` | Membership, in a `для` loop |
 | `поки` | `while` | Loop with a condition |
-| `зупинити` | `break` | Leave a loop |
-| `продовжити` | `continue` | Next iteration |
-| `пропустити` | `pass` | Empty block |
+| `перерви` | `break` | Leave a loop |
+| `далі` | `continue` | Next iteration |
+| `пропусти` | `pass` | Empty block |
 
 ## Logic and values
 
 | Udav | Python |
 | --- | --- |
 | `правда` | `True` |
-| `брехня` | `False` |
-| `ніщо` | `None` |
+| `неправда` | `False` |
+| `нічого` | `None` |
 | `та` | `and` |
 | `або` | `or` |
 | `не` | `not` |
-| `існує` | `is` |
+| `це` | `is` |
 
 ## Functions and classes
 
 | Udav | Python | Purpose |
 | --- | --- | --- |
 | `функція` | `def` | Declare a function |
-| `повернути` | `return` | Return a value |
+| `поверни` | `return` | Return a value |
 | `лямбда` | `lambda` | Anonymous function |
 | `клас` | `class` | Declare a class |
-| `своє` | `self` | The current object |
-| `генерувати` | `yield` | Generator |
+| `видай` | `yield` | Generator |
 | `глобально` | `global` | Global variable |
-| `неЛокально` | `nonlocal` | Variable of an outer function |
-| `асинхронний` | `async` | Asynchronous function |
-| `очікувати` | `await` | Wait in asynchronous code |
+| `зовнішня` | `nonlocal` | Variable of an outer function |
+| `асинхронна` | `async` | Asynchronous function |
+| `дочекайся` | `await` | Wait in asynchronous code |
 
 ## Exceptions and resources
 
 | Udav | Python |
 | --- | --- |
-| `спробувати` | `try` |
-| `окрім` | `except` |
-| `нарешті` | `finally` |
-| `викинути` | `raise` |
-| `ствердити` | `assert` |
-| `застосовуючи` | `with` |
-| `вилучити` | `del` |
+| `спробуй` | `try` |
+| `перехопи` | `except` |
+| `наприкінці` | `finally` |
+| `кинь` | `raise` |
+| `переконайся` | `assert` |
+| `маючи` | `with` |
+| `видали` | `del` |
 
 ## Modules
 
 | Udav | Python |
 | --- | --- |
-| `отримати` | `import` |
-| `від` | `from` |
+| `підключи` | `import` |
+| `із` | `from` |
 | `як` | `as` |
 
-## Built-in functions
+## Soft keywords
+
+They are keywords only at the start of a line that ends with `:`. Elsewhere they are ordinary names. `_` in `випадок _:` stays as is.
 
 | Udav | Python |
 | --- | --- |
-| `друк` | `print` |
-| `ввід` | `input` |
+| `обери` | `match` |
+| `випадок` | `case` |
+
+## Built-in names
+
+These are not keywords but second names for Python functions, available in every `.udav` module. Your own variable of the same name takes precedence.
+
+| Udav | Python |
+| --- | --- |
+| `друкуй` | `print` |
+| `запитай` | `input` |
 | `ціле` | `int` |
 | `дійсне` | `float` |
 | `рядок` | `str` |
 | `діапазон` | `range` |
+| `довжина` | `len` |
+| `список` | `list` |
+
+## `своє`
+
+Written instead of `self` by convention. Like `self` in Python it is not a keyword, and Udav does not replace it.
+
