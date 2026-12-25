@@ -50,7 +50,7 @@
 
 ## refactor: nickel-like layout
 
-- [ ] refactor: move sources to src and tests to test
+- [x] refactor: move sources to src and tests to test
   - Do: пакет `udav/` перенести в `src/udav/`, теку `tests/` у `test/` (як `src/` і `test/` у `../Nickel`), через `git mv`. Додати `tools/udav.py`: запуск Udav із репозиторію без встановлення. Оновити `pyproject.toml`, AGENTS.md, README, CONTRIBUTING, сайт (uk та en) і docs/PROGRESS.md там, де згадано старі шляхи чи `python -m udav` із репозиторію.
   - Done when: усі тести проходять з `test/`, `python tools/udav.py examples/example_0.udav` працює, старі шляхи ніде не згадані, крім docs/TODO.md.
   - Check: `python -m unittest discover -t . -s test`

@@ -15,3 +15,4 @@ Facts for later sessions that the code does not show.
   with `runpy.run_path`, which reads it as Python. Not handled yet.
 - Builtin aliases are real module attributes, so `із пакет підключи список` gets the builtin `list`,
   not a `список.udav` submodule that nothing has imported yet.
+- setuptools is not installed here: `pip wheel . --no-build-isolation` fails, the isolated build works.
