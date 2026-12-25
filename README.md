@@ -19,28 +19,41 @@
 
 - Python 3.12 or newer, with no third-party dependencies
 
-## Getting Started
+## Installation
 
-You need Python 3.12 or newer in `PATH`. On Linux and macOS the command is usually `python3`.
+You need Python 3.12 or newer in `PATH`. Download a file of the latest version (4.0.0 or newer) from the [releases page](https://github.com/nub-project/Udav/releases), where `X.Y.Z` is the version number:
+
+| Platform | File | How to install |
+| --- | --- | --- |
+| Debian, Ubuntu | `udav-vX.Y.Z-linux.deb` | `sudo apt-get install ./udav-vX.Y.Z-linux.deb` |
+| Fedora | `udav-vX.Y.Z-linux.rpm` | `sudo dnf install ./udav-vX.Y.Z-linux.rpm` |
+| Other Linux | `udav-vX.Y.Z-linux.tar.gz` | Unpack and copy `udav.pyz` to `/usr/local/bin/udav` |
+| macOS | `udav-vX.Y.Z-macos.tar.gz` | Unpack and copy `udav.pyz` to `/usr/local/bin/udav` |
+| Windows | `udav-vX.Y.Z-windows.zip` | Unpack and add the folder with `udav.cmd` to `PATH` |
+| Any, without installing | `udav.pyz` | `python udav.pyz program.udav` (`python3` on Linux and macOS) |
+
+The [installation page](https://nub-project.github.io/Udav/en/start/install/) has the full steps.
+
+To run Udav from the repository instead, use `python tools/udav.py` in place of `udav`:
 
 ```bash
-git clone https://github.com/NikitaBerezhnyj/Udav.git
+git clone https://github.com/nub-project/Udav.git
 cd Udav
 python tools/udav.py test/run/greeting_function.udav
 ```
 
-Run these commands from the project root:
+## Commands
 
 | Command | What it does |
 | --- | --- |
-| `python tools/udav.py program.udav [arguments...]` | Run a program |
-| `python tools/udav.py --check program.udav` | Check the syntax without running |
-| `python tools/udav.py test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
-| `python tools/udav.py format [paths] [--check\|--stdout]` | Format `.udav` files |
-| `python tools/udav.py input.udav -o output.py` | Translate Udav to Python |
-| `python tools/udav.py input.py -o output.udav` | Translate Python to Udav |
-| `python tools/udav.py --version` | Show the version |
-| `python tools/udav.py --help` | Show the help |
+| `udav program.udav [arguments...]` | Run a program |
+| `udav --check program.udav` | Check the syntax without running |
+| `udav test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
+| `udav format [paths] [--check\|--stdout]` | Format `.udav` files |
+| `udav input.udav -o output.py` | Translate Udav to Python |
+| `udav input.py -o output.udav` | Translate Python to Udav |
+| `udav --version` | Show the version |
+| `udav --help` | Show the help |
 
 ## Usage
 

@@ -93,7 +93,7 @@
 - [x] chore: publish releases from main
   - Do: `.github/workflows/release.yml` за схемою `../Nickel/.github/workflows/release.yml` (скіл `ci`): тести на Python 3.12, 3.13, 3.14 та Linux, Windows, macOS; версія з `src/udav/__init__.py`; суфікс `.dev` не випускається. Нічого не пушити.
   - Done when: кроки збірки з workflow відтворюються локально там, де це можливо; YAML коректний.
-- [ ] docs: document installation from releases
+- [x] docs: document installation from releases
   - Do: сторінка встановлення (uk та en) і README.
   - Done when: кожна платформа з SPEC описана, сайт збирається.
   - Check: `npm --prefix website run build`
