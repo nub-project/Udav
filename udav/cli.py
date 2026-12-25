@@ -1,15 +1,17 @@
 import os
 import sys
-import types
 
 from udav import __version__
 from udav.errors import report
-from udav.importer import add_builtin_aliases, compile_file
+from udav.importer import compile_file, main_module
+from udav.runner import find_test_files, run_test, run_tests
+from udav.testing import TEST_SUFFIX
 
 HELP = """\
 Використання:
   udav програма.udav [аргументи...]   запустити
   udav --check програма.udav          перевірити синтаксис, не запускати
+  udav test [шляхи] [--filter текст]  запустити тести з файлів *.test.udav
   udav --version                      показати версію
   udav --help                         показати цю довідку
 """
@@ -27,15 +29,48 @@ def main(args):
             print(f"udav {__version__}")
         case ["--check", path]:
             return 0 if _compile_file(path) else 1
+        case ["test", *rest]:
+            return _test(rest)
+        # How run_tests starts the process of one test.
+        case ["--run-test", path, name]:
+            return run_test(path, name)
+        case [path, *_] if path.endswith(TEST_SUFFIX):
+            return _usage_error(f"{path} є тестовим файлом, запустіть його так: udav test {path}")
         case [path, *rest] if not path.startswith("-"):
             code = _compile_file(path)
             if code is None:
                 return 1
             _run(code, path, rest)
         case _:
-            print("udav: неправильний виклик; спробуйте udav --help", file=sys.stderr)
-            return 2
+            return _usage_error("неправильний виклик")
     return 0
+
+
+def _usage_error(reason):
+    print(f"udav: {reason}; спробуйте udav --help", file=sys.stderr)
+    return 2
+
+
+def _test(args):
+    paths, text = [], ""
+    rest = iter(args)
+    for arg in rest:
+        if arg == "--help":
+            print(HELP, end="")
+            return 0
+        if arg == "--filter":
+            text = next(rest, None)
+            if text is None:
+                return _usage_error("після --filter потрібен текст")
+        elif arg.startswith("-"):
+            return _usage_error(f"невідомий параметр {arg}")
+        else:
+            paths.append(arg)
+    try:
+        files = find_test_files(paths or ["."])
+    except ValueError as error:
+        return _usage_error(str(error))
+    return run_tests(files, text)
 
 
 def _compile_file(path):
@@ -54,11 +89,6 @@ def _compile_file(path):
 
 
 def _run(code, path, args):
-    module = types.ModuleType("__main__")
-    module.__file__ = code.co_filename
-    add_builtin_aliases(module.__dict__)
-    sys.modules["__main__"] = module
-    sys.argv = [path, *args]
-    sys.path[0] = os.path.dirname(code.co_filename)
+    module = main_module(path, args)
     sys.excepthook = report
     exec(code, module.__dict__)

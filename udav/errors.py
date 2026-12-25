@@ -44,6 +44,14 @@ def report(kind, exception, trace):
         sys.stderr.write(chunk)
 
 
+def describe(exception):
+    """Return an exception as one message and the frame of the program that raised it."""
+    summary = traceback.TracebackException.from_exception(exception)
+    _prepare(summary, exception)
+    message = "".join(summary.format_exception_only()).strip()
+    return message, summary.stack[-1] if summary.stack else None
+
+
 def _prepare(summary, exception):
     summary.stack = _Stack(_program_frames(summary.stack))
     explanation = _explain(exception)
@@ -254,6 +262,8 @@ _MESSAGES = (
      lambda name, attribute: f"тип {_word(name)} не має атрибута '{attribute}'"),
     (AttributeError, r"module '(.+)' has no attribute '(.+?)'",
      "модуль '{}' не має атрибута '{}'".format),
+    (ModuleNotFoundError, r"No module named '([^']+\.test)'(?:;.*)?",
+     "немає модуля '{}' (тестові файли *.test.udav не імпортуються)".format),
     (ModuleNotFoundError, r"No module named '([^']+)'", "немає модуля '{}'".format),
     (ModuleNotFoundError, r"No module named '([^']+)'; '([^']+)' is not a package",
      "немає модуля '{}': '{}' не є пакетом".format),

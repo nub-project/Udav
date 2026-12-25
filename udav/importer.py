@@ -1,5 +1,7 @@
 import builtins
+import os
 import sys
+import types
 from importlib.machinery import (
     BYTECODE_SUFFIXES,
     EXTENSION_SUFFIXES,
@@ -23,6 +25,17 @@ def compile_file(path):
 def add_builtin_aliases(namespace):
     for name, original in BUILTINS.items():
         namespace[name] = getattr(builtins, original)
+
+
+def main_module(path, args):
+    """Make the module a program or a test file runs in, and set up sys to match."""
+    module = types.ModuleType("__main__")
+    module.__file__ = os.path.abspath(path)
+    add_builtin_aliases(module.__dict__)
+    sys.modules["__main__"] = module
+    sys.argv = [path, *args]
+    sys.path[0] = os.path.dirname(module.__file__)
+    return module
 
 
 class _UdavLoader(SourceFileLoader):
