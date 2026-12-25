@@ -139,6 +139,26 @@ class ServerTest(unittest.TestCase):
         _, replies = self.ask(source, ("textDocument/definition", params), changes=[source + "(\n"])
         self.assertEqual(replies[1]["result"]["range"]["start"], {"line": 0, "character": 0})
 
+    def test_no_plain_lookup_after_a_dot(self):
+        source = 'х = 1\nа = [х]\nа[0].х\nа.б.х\n'
+        for needle in ("[0].х", "б.х"):
+            position = self.position(source, needle, len(needle) - 1)
+            _, replies = self.ask(source, ("textDocument/definition", {"position": position}))
+            self.assertIsNone(replies[1]["result"], needle)
+
+    def test_py_module_wins(self):
+        (self.directory / "геометрія.py").write_text("", "utf-8")
+        self.assertEqual(self.definition("квадрат(2)")[0], self.uri)
+
+    def test_symbols_while_the_text_is_broken(self):
+        source = "функція привітати_друга():\n    пропусти\n"
+        _, replies = self.ask(
+            source, ("textDocument/documentSymbol", {}), changes=["друкуй(\n" + source]
+        )
+        (found,) = replies[1]["result"]
+        self.assertEqual(found["selectionRange"]["end"], {"line": 0, "character": 23})
+        self.assertEqual(found["range"]["end"], {"line": 1, "character": 12})
+
     def test_hover(self):
         def value(needle, source=SOURCE):
             params = {"position": self.position(source, needle)}

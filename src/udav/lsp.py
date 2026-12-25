@@ -28,11 +28,17 @@ _DEFINITIONS = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
 _CLASS, _METHOD, _FUNCTION, _VARIABLE = 5, 6, 12, 13
 
 
+class _UnknownMethod(Exception):
+    pass
+
+
 class Document:
     def __init__(self, uri, text):
         self.uri = uri
         self.path = _path(uri)
         self.tree = None
+        # The lines the tree was read from: its positions mean nothing in later ones.
+        self.tree_lines = []
         self.update(text)
 
     def update(self, text):
@@ -41,39 +47,45 @@ class Document:
         try:
             with warnings.catch_warnings(action="ignore"):
                 self.tree = parse(self.text, self.path)
+            self.tree_lines = self.lines
         # The last readable tree keeps answering while the program is being typed.
         except (SyntaxError, ValueError, RecursionError):
             pass
 
-    def line(self, row):
+    def line(self, row, lines=None):
         """The line with a 1-based number, empty outside the text."""
-        return self.lines[row - 1] if 0 < row <= len(self.lines) else ""
+        lines = self.lines if lines is None else lines
+        return lines[row - 1] if 0 < row <= len(lines) else ""
 
-    def position(self, row, index):
+    def position(self, row, index, lines=None):
         """An LSP position: it counts UTF-16 units, `index` counts characters."""
-        row = min(max(row, 1), len(self.lines))
-        return {"line": row - 1, "character": len(self.line(row)[:index].encode("utf-16-le")) // 2}
+        lines = self.lines if lines is None else lines
+        row = min(max(row, 1), len(lines))
+        text = self.line(row, lines)[:index]
+        return {"line": row - 1, "character": len(text.encode("utf-16-le")) // 2}
 
-    def range(self, row, start, end_row, end):
-        return {"start": self.position(row, start), "end": self.position(end_row, end)}
+    def range(self, row, start, end_row, end, lines=None):
+        return {"start": self.position(row, start, lines), "end": self.position(end_row, end, lines)}
 
     def characters(self, row, column):
-        """Turn an AST column, counted in UTF-8 bytes, into characters."""
-        return len(self.line(row).encode()[:column].decode(errors="ignore"))
+        """Turn a column of the tree, counted in UTF-8 bytes, into characters."""
+        return len(self.line(row, self.tree_lines).encode()[:column].decode(errors="ignore"))
 
     def node_range(self, node):
         return self.range(
             node.lineno, self.characters(node.lineno, node.col_offset),
             node.end_lineno, self.characters(node.end_lineno, node.end_col_offset),
+            self.tree_lines,
         )
 
     def name_range(self, node, name):
         """Where `name` stands inside a node that has no position for the name itself."""
         start = self.characters(node.lineno, node.col_offset)
         for row in range(node.lineno, node.end_lineno + 1):
-            found = re.compile(rf"\b{re.escape(name)}\b").search(self.line(row), start)
+            line = self.line(row, self.tree_lines)
+            found = re.compile(rf"\b{re.escape(name)}\b").search(line, start)
             if found:
-                return self.range(row, found.start(), row, found.end())
+                return self.range(row, found.start(), row, found.end(), self.tree_lines)
             start = 0
         return self.node_range(node)
 
@@ -225,8 +237,12 @@ def _module(document, dotted, level=0):
     if not folder:
         return None
     path = os.path.join(folder, *dotted.split("."))
-    for file in (os.path.join(path, "__init__.udav"), path + ".udav"):
-        # Not for a test file: those cannot be imported.
+    # The order of the importer: a package before a module, and .py before .udav.
+    for stem in (os.path.join(path, "__init__"), path):
+        if os.path.isfile(stem + ".py"):
+            return None
+        file = stem + ".udav"
+        # A test file cannot be imported.
         if os.path.isfile(file) and not file.endswith(TEST_SUFFIX):
             try:
                 with open(file, encoding="utf-8-sig") as source:
@@ -291,7 +307,11 @@ def definition(document, position):
     token = tokens[index]
     row, name = token.start[0], token.string
     column = len(token.line[: token.start[1]].encode())
-    if index >= 2 and tokens[index - 1].string == "." and tokens[index - 2].type == tokenize.NAME:
+    if index and tokens[index - 1].string == ".":
+        # Only a plain owner is followed: what `f().name` or `a.b.name` is, nobody knows.
+        plain = index >= 2 and tokens[index - 2].type == tokenize.NAME
+        if not plain or (index >= 3 and tokens[index - 3].string == "."):
+            return None
         return _attribute(document, tokens[index - 2].string, name, row, column)
     # The name of a definition is its own definition, whatever its body binds.
     for node in ast.walk(document.tree):
@@ -342,7 +362,7 @@ def _signature(document, name, where):
                 and node.lineno == where["start"]["line"] + 1):
             body = node.body[0]
             end = body.lineno - 1 if body.lineno > node.lineno else node.lineno
-            header = "\n".join(document.lines[node.lineno - 1 : end]).strip()
+            header = "\n".join(document.tree_lines[node.lineno - 1 : end]).strip()
             text = f"```udav\n{header}\n```"
             docstring = ast.get_docstring(node)
             return f"{text}\n\n{docstring}" if docstring else text
@@ -443,7 +463,7 @@ class Server:
             case "textDocument/hover":
                 return hover(self.documents[params["textDocument"]["uri"]], params["position"])
             case _:
-                raise LookupError(method)
+                raise _UnknownMethod(method)
         return None
 
 
@@ -471,7 +491,7 @@ def serve(stream=None, output=None):
             continue
         try:
             result = server.handle(method, message.get("params") or {})
-        except LookupError:
+        except _UnknownMethod:
             if request is not None:
                 server.send({"id": request, "error": {"code": -32601, "message": method}})
         # One broken request must not take the editor's server down.

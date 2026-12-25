@@ -9,7 +9,6 @@ from udav.editorconfig import options_for
 from udav.errors import report
 from udav.formatter import format_source
 from udav.importer import compile_file, main_module
-from udav.lsp import serve
 from udav.processes import install, use_utf8
 from udav.runner import find_test_files, run_test, run_tests
 from udav.testing import TEST_SUFFIX
@@ -49,6 +48,9 @@ def main(args=None):
         case [source, "-o", _] if source.endswith(".py"):
             return _usage_error(f"{source} можна перекласти лише у файл .udav")
         case ["lsp"]:
+            # Not at the top: its imports would slow every program and shadow the user's modules.
+            from udav.lsp import serve
+
             return serve()
         case ["format", *rest]:
             return _format(rest)
