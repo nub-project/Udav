@@ -10,7 +10,7 @@
   - Do: `python -m udav файл [аргументи]`, `--check`, `--version`, `--help`; псевдоніми вбудованих назв; коди виходу й UTF-8 за SPEC. Перенести `examples/` на нову таблицю слів, виправити `example_5` і `example_6`. Тести запускають кожен приклад підпроцесом з декодуванням UTF-8: з очікуваним виводом, а приклади з `random` лише зі stdin та перевіркою коду виходу.
   - Done when: багаторядкові програми працюють на Windows, усі приклади проходять тести.
   - Check: `python -m unittest tests.test_cli`
-- [ ] refactor: import udav modules
+- [x] refactor: import udav modules
   - Do: імпорт за SPEC, розділ "Імпорт".
   - Done when: тести покривають модуль, пакет, відносний імпорт, імпорт із Python після `import udav`, пріоритет `.py` та відсутність `.pyc`.
   - Check: `python -m unittest tests.test_import`

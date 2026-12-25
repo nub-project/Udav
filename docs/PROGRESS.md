@@ -11,3 +11,5 @@ Facts for later sessions that the code does not show.
   The translator does not handle this.
 - `multiprocessing` hangs in a `.udav` program on Windows: the spawned child runs `__main__.__file__`
   with `runpy.run_path`, which reads it as Python. Not handled yet.
+- Builtin aliases are real module attributes, so `із пакет підключи список` gets the builtin `list`,
+  not a `список.udav` submodule that nothing has imported yet.
