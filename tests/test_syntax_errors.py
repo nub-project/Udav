@@ -94,6 +94,9 @@ class SyntaxErrorTest(ProgramTest):
             "функція f():\nпропусти\n": (2, "пропусти", "після заголовка функції (рядок 1)"),
             "клас Т:\nпропусти\n": (2, "пропусти", "після заголовка класу (рядок 1)"),
         }
+        cases["спробуй:\n    пропусти\nперехопи* ValueError:\nx = 1\n"] = (
+            4, "x", "після 'перехопи*' (рядок 3)"
+        )
         for source, (line, marked, after) in cases.items():
             message = f"IndentationError: {after} очікується блок з відступом"
             self.assert_syntax_error(source, line, marked[0], message, column=0)

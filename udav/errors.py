@@ -161,7 +161,7 @@ def _mismatched(closing, opening, line):
 
 def _block(statement, definition, line):
     if statement:
-        after = "'" + " ".join(_KEYWORDS.get(word, word) for word in statement.split()) + "'"
+        after = "'" + re.sub(r"\w+", lambda word: _KEYWORDS.get(word[0], word[0]), statement) + "'"
     else:
         after = {"function": "заголовка функції", "class": "заголовка класу"}[definition]
     return f"після {after} (рядок {line}) очікується блок з відступом"
@@ -177,10 +177,10 @@ _MESSAGES = (
     (SyntaxError,
      r"closing parenthesis '(.)' does not match opening parenthesis '(.)'(?: on line (\d+))?",
      _mismatched),
-    (SyntaxError, r"unterminated (?:f-)?string literal .+", "рядок не закрито лапкою"),
-    (SyntaxError, r"unterminated triple-quoted (?:f-)?string literal .+",
+    (SyntaxError, r"unterminated (?:[ft]-)?string literal .+", "рядок не закрито лапкою"),
+    (SyntaxError, r"unterminated triple-quoted (?:[ft]-)?string literal .+",
      "рядок у потрійних лапках не закрито"),
-    (SyntaxError, r"f-string: expecting '}'", "у f-рядку бракує '}'"),
+    (SyntaxError, r"([ft])-string: expecting '}'", "у {}-рядку бракує '}}'".format),
     (SyntaxError, r"unexpected EOF while parsing", "файл закінчився посеред інструкції"),
     (SyntaxError, r"invalid syntax", "неправильний синтаксис"),
     (SyntaxError, r"invalid syntax\. Perhaps you forgot a comma\?",

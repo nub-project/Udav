@@ -28,7 +28,7 @@
   - Do: SPEC, "Помилки українською": traceback на `.udav` рядках з відновленими колонками (зокрема в імпортованих модулях), приховані кадри Udav, пояснення для перелічених винятків.
   - Done when: тести перевіряють рядок, позицію `^` і текст для кожного виду винятку, і що невідомий виняток показаний як є.
   - Check: `python -m unittest tests.test_errors`
-- [ ] feat: explain syntax errors in Ukrainian
+- [x] feat: explain syntax errors in Ukrainian
   - Do: `SyntaxError`, `IndentationError`, `tokenize.TokenError` з оригінальним рядком і позицією; те саме для `--check`.
   - Done when: тести покривають пропущену `:`, незакриті дужку й лапку, неправильний відступ.
   - Check: `python -m unittest tests.test_syntax_errors`
