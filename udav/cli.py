@@ -4,6 +4,7 @@ import tokenize
 import types
 
 from udav import __version__
+from udav.errors import report
 from udav.importer import add_builtin_aliases, compile_file
 
 HELP = """\
@@ -62,4 +63,5 @@ def _run(code, path, args):
     sys.modules["__main__"] = module
     sys.argv = [path, *args]
     sys.path[0] = os.path.dirname(code.co_filename)
+    sys.excepthook = report
     exec(code, module.__dict__)

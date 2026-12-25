@@ -1,0 +1,205 @@
+"""Tracebacks of uncaught exceptions in Ukrainian."""
+
+import os
+import re
+import sys
+import traceback
+
+from udav.words import BUILTINS
+
+_PACKAGE = os.path.dirname(__file__) + os.sep
+
+_WORDS = {original: word for word, original in BUILTINS.items()} | {"NoneType": "нічого"}
+
+_HEADERS = {
+    "Exception Group Traceback (most recent call last):": (
+        "Трасування групи винятків (найновіший виклик останній):"
+    ),
+    "Traceback (most recent call last):": "Трасування (найновіший виклик останній):",
+    "The above exception was the direct cause of the following exception:": (
+        "Наведений вище виняток став прямою причиною такого:"
+    ),
+    "During handling of the above exception, another exception occurred:": (
+        "Під час обробки наведеного вище винятку стався інший:"
+    ),
+}
+
+
+def report(kind, exception, trace):
+    """A sys.excepthook for Udav programs."""
+    summary = traceback.TracebackException(kind, exception, trace)
+    _prepare(summary, exception)
+    text = "".join(summary.format())
+    for english, ukrainian in _HEADERS.items():
+        text = text.replace(english, ukrainian)
+    sys.stdout.flush()
+    sys.stderr.write(text)
+
+
+def _prepare(summary, exception):
+    summary.stack = _Stack(_program_frames(summary.stack))
+    explanation = _explain(exception)
+    if explanation:
+        suggestion = re.search(r"Did you mean:? '([^']+)'", "".join(summary.format_exception_only()))
+        if suggestion:
+            explanation += f". Можливо, ви мали на увазі '{suggestion[1]}'?"
+        lines = [f"{type(exception).__qualname__}: {explanation}\n"]
+        lines += [f"{note}\n" for note in summary.__notes__ or ()]
+        summary.format_exception_only = lambda **_: lines
+    if summary.__cause__:
+        _prepare(summary.__cause__, exception.__cause__)
+    if summary.__context__:
+        _prepare(summary.__context__, exception.__context__)
+    if summary.exceptions:
+        for child, inner in zip(summary.exceptions, exception.exceptions):
+            _prepare(child, inner)
+
+
+def _program_frames(frames):
+    # Everything up to cli._run is how Python and Udav got to the program.
+    launcher = _PACKAGE + "cli.py"
+    for index, frame in enumerate(frames):
+        if frame.filename == launcher and frame.name == "_run":
+            frames = frames[index + 1 :]
+            break
+    return [
+        frame
+        for frame in frames
+        if not frame.filename.startswith((_PACKAGE, "<frozen importlib"))
+    ]
+
+
+class _Stack(traceback.StackSummary):
+    def format_frame_summary(self, frame_summary, **kwargs):
+        return re.sub(
+            r'\A  File "(.*)", line (\d+), in ',
+            r'  Файл "\1", рядок \2, у ',
+            super().format_frame_summary(frame_summary, **kwargs),
+        )
+
+    def format(self, **kwargs):
+        return [
+            re.sub(
+                r"\A  \[Previous line repeated (\d+) more times?\]",
+                r"  [Попередній рядок повторено ще разів: \1]",
+                line,
+            )
+            for line in super().format(**kwargs)
+        ]
+
+
+def _explain(exception):
+    """Return the Ukrainian message of a known exception, or None to keep Python's."""
+    if isinstance(exception, FileNotFoundError):
+        if exception.filename is None:
+            return None
+        names = [exception.filename, exception.filename2]
+        return "файл або теку не знайдено: " + " -> ".join(
+            repr(os.fspath(name)) for name in names if name is not None
+        )
+    for kind, pattern, explanation in _MESSAGES:
+        if isinstance(exception, kind) and (match := re.fullmatch(pattern, str(exception))):
+            return explanation(*match.groups()) if callable(explanation) else explanation
+
+
+def _word(name):
+    return _WORDS.get(name, name)
+
+
+def _call(name):
+    return f"{_word(name)}()"
+
+
+def _addition(left, right):
+    return f"не можна додати {_word(left)} і {_word(right)}"
+
+
+def _missing(function, names):
+    return f"{_call(function)}: бракує обов'язкових аргументів: " + ", ".join(
+        re.findall(r"'\w+'", names)
+    )
+
+
+def _count(function, expected, given):
+    return f"{_call(function)} приймає аргументів: {expected}, а передано: {given}"
+
+
+def _positional(function, least, most, given):
+    expected = f"від {least} до {most}" if least else most
+    return f"{_call(function)} приймає позиційних аргументів: {expected}, а передано: {given}"
+
+
+def _builtin_count(function, bound, expected, given):
+    bound = {"at least": "щонайменше ", "at most": "щонайбільше "}.get(bound, "")
+    return _count(function, bound + expected, given)
+
+
+def _not_integer(base, value):
+    suffix = "" if base == "10" else f" за основою {base}"
+    return f"{_call('int')}: {value} не є цілим числом{suffix}"
+
+
+_NUMBER = "(int|float|complex)"
+_SEQUENCES = {"list": "списку", "string": "рядка", "tuple": "кортежу", "range object": "діапазону"}
+
+_MESSAGES = (
+    (NameError, r"name '(.+)' is not defined", "назву '{}' не визначено".format),
+    (
+        NameError,
+        r"cannot access local variable '(.+)' where it is not associated with a value",
+        "локальна змінна '{}' ще не має значення".format,
+    ),
+    (
+        NameError,
+        r"cannot access free variable '(.+)' where it is not associated with a value"
+        r" in enclosing scope",
+        "змінна '{}' із зовнішньої функції ще не має значення".format,
+    ),
+    (TypeError, rf'can only concatenate str \(not "{_NUMBER}"\) to str',
+     lambda number: _addition("str", number)),
+    (TypeError, rf"unsupported operand type\(s\) for \+=?: '{_NUMBER}' and '(str)'", _addition),
+    (TypeError, rf"unsupported operand type\(s\) for \+=?: '(str)' and '{_NUMBER}'", _addition),
+    (TypeError, r"(.+)\(\) missing \d+ required .*arguments?: (.+)", _missing),
+    (TypeError, r"(.+)\(\) takes (?:from (\d+) to )?(\d+) positional arguments? but (\d+) (?:was|were) given",
+     _positional),
+    (TypeError, r"(.+)\(\) takes exactly one argument \((\d+) given\)",
+     lambda function, given: _count(function, 1, given)),
+    (TypeError, r"(.+?)(?:\(\))? (?:takes|expected) (at least |at most )?(\d+) arguments?, got (\d+)",
+     lambda function, bound, expected, given: _builtin_count(
+         function, bound and bound.strip(), expected, given)),
+    (TypeError, r"(.+)\(\) takes no arguments(?: \(\d+ given\))?",
+     lambda function: f"{_call(function)} не приймає аргументів"),
+    (TypeError, r"(.+)\(\) got an unexpected keyword argument '(.+?)'(?:\. Did you mean.*)?",
+     lambda function, name: f"{_call(function)} не має аргументу '{name}'"),
+    (TypeError, r"(.+)\(\) got multiple values for argument '(.+)'",
+     lambda function, name: f"{_call(function)}: аргумент '{name}' передано двічі"),
+    (TypeError, r"'(.+)' object is not callable",
+     lambda name: f"значення типу {_word(name)} не можна викликати як функцію"),
+    (ValueError, r"invalid literal for int\(\) with base (\d+): (.+)", _not_integer),
+    (ValueError, r"could not convert string to float: (.+)",
+     lambda value: f"{_call('float')}: {value} не є числом"),
+    # The longer forms are those of Python 3.12 and 3.13.
+    (ZeroDivisionError,
+     r"(?:(?:float|integer|complex) )?(?:floor )?(?:division(?: or modulo)?|modulo)(?: by zero)?"
+     r"|float divmod\(\)",
+     "ділення на нуль"),
+    (ZeroDivisionError, r".+ cannot be raised to a negative power|zero to a negative.* power",
+     "нуль не можна піднести до від'ємного степеня"),
+    (IndexError, r"(list|string|tuple|range object) index out of range",
+     lambda name: f"індекс поза межами {_SEQUENCES[name]}"),
+    (IndexError, r"(?:list assignment|pop) index out of range", "індекс поза межами списку"),
+    (IndexError, r"pop from empty list", "не можна вийняти елемент із порожнього списку"),
+    (KeyError, r"'pop from an empty set'", "не можна вийняти елемент із порожньої множини"),
+    (KeyError, r"'popitem\(\): dictionary is empty'",
+     "не можна вийняти елемент із порожнього словника"),
+    (KeyError, r"(.+)", "немає ключа {}".format),
+    (AttributeError, r"'(.+)' object has no attribute '(.+?)'",
+     lambda name, attribute: f"об'єкт типу {_word(name)} не має атрибута '{attribute}'"),
+    (AttributeError, r"type object '(.+)' has no attribute '(.+?)'",
+     lambda name, attribute: f"тип {_word(name)} не має атрибута '{attribute}'"),
+    (AttributeError, r"module '(.+)' has no attribute '(.+?)'",
+     "модуль '{}' не має атрибута '{}'".format),
+    (ModuleNotFoundError, r"No module named '([^']+)'", "немає модуля '{}'".format),
+    (ModuleNotFoundError, r"No module named '([^']+)'; '([^']+)' is not a package",
+     "немає модуля '{}': '{}' не є пакетом".format),
+)
