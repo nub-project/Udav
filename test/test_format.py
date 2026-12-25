@@ -1,4 +1,7 @@
 import ast
+import os
+import subprocess
+import sys
 import sysconfig
 import tempfile
 import textwrap
@@ -327,6 +330,86 @@ class EditorConfigTest(unittest.TestCase):
         self.assertEqual(self.formatted("a/b/c.udav"), "якщо x:\r\n y  # c\r\n")
         self.config("root = true\n", "a/b")
         self.assertEqual(self.formatted("a/b/c.udav"), "якщо x:\n    y  # c\n")
+
+
+class CommandTest(unittest.TestCase):
+    MESSY, CLEAN = "x=1\n".encode(), "x = 1\n".encode()
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.directory = Path(directory.name)
+        self.write(".editorconfig", b"root = true\n")
+
+    def write(self, name, data):
+        path = self.directory / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def udav(self, *args, stdin=b""):
+        return subprocess.run(
+            [sys.executable, "-m", "udav", "format", *args],
+            input=stdin,
+            capture_output=True,
+            cwd=self.directory,
+            env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
+            timeout=30,
+        )
+
+    def test_rewrites_udav_files_of_folders(self):
+        first = self.write("a.udav", self.MESSY)
+        second = self.write("вкладена/б.test.udav", 'тест  "а":\n переконайся  1\n'.encode())
+        other = self.write("c.py", self.MESSY)
+        result = self.udav()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, b"", b""))
+        self.assertEqual(first.read_bytes(), self.CLEAN)
+        self.assertEqual(second.read_bytes(), 'тест "а":\n    переконайся 1\n'.encode())
+        self.assertEqual(other.read_bytes(), self.MESSY)
+
+    def test_check(self):
+        messy = self.write("a.udav", self.MESSY)
+        self.write("b.udav", self.CLEAN)
+        result = self.udav("--check", "a.udav", "b.udav")
+        self.assertEqual((result.returncode, result.stdout.split()), (1, [b"a.udav"]))
+        self.assertEqual(messy.read_bytes(), self.MESSY)
+        self.assertEqual(self.udav("--check", "b.udav").returncode, 0)
+
+    def test_stdout_and_stdin(self):
+        path = self.write("a.udav", self.MESSY)
+        self.assertEqual(self.udav("--stdout", "a.udav").stdout, self.CLEAN)
+        self.assertEqual(path.read_bytes(), self.MESSY)
+        self.write(".editorconfig", b"root = true\n[*.udav]\nend_of_line = crlf\n")
+        self.assertEqual(self.udav("-", stdin=self.MESSY).stdout, b"x = 1\r\n")
+
+    def test_line_endings_and_bom(self):
+        path = self.write("a.udav", b"\xef\xbb\xbfx = 1\r\ny = 2\r")
+        self.assertEqual(self.udav("--check", "a.udav").returncode, 1)
+        self.assertEqual(self.udav("a.udav").returncode, 0)
+        self.assertEqual(path.read_bytes(), b"\xef\xbb\xbfx = 1\ny = 2\n")
+
+    def test_broken_files_are_left_alone(self):
+        broken = self.write("a.udav", "x=(\n".encode())
+        binary = self.write("b.udav", b"x='\xff'\n")
+        good = self.write("c.udav", self.MESSY)
+        result = self.udav()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("SyntaxError", result.stderr.decode())
+        self.assertIn("UTF-8", result.stderr.decode())
+        self.assertEqual(broken.read_bytes(), b"x=(\n")
+        self.assertEqual(binary.read_bytes(), b"x='\xff'\n")
+        self.assertEqual(good.read_bytes(), self.CLEAN)
+
+    def test_wrong_calls(self):
+        for args in [
+            ["--wrong"],
+            ["absent.udav"],
+            ["--check", "--stdout", "a.udav"],
+            ["-", "a.udav"],
+            ["--stdout"],
+        ]:
+            with self.subTest(args):
+                self.assertEqual(self.udav(*args).returncode, 2)
 
 
 class PreservationTest(FormatterTest):
