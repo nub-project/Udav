@@ -1,3 +1,4 @@
+import ast
 import io
 import tokenize
 
@@ -8,14 +9,44 @@ _LAYOUT = {tokenize.COMMENT, tokenize.NL, tokenize.INDENT, tokenize.DEDENT}
 
 def translate(source: str) -> str:
     """Translate Udav source to Python, keeping every line on its number."""
+    return _translate(source)[0]
+
+
+def parse(source: str, filename: str) -> ast.Module:
+    """Parse Udav source to a Python AST whose columns point into the Udav lines."""
+    python, edits = _translate(source)
+    tree = ast.parse(python, filename)
+    for node in ast.walk(tree):
+        if getattr(node, "col_offset", None) is not None:
+            node.col_offset = _original_column(edits.get(node.lineno, ()), node.col_offset)
+            node.end_col_offset = _original_column(
+                edits.get(node.end_lineno, ()), node.end_col_offset
+            )
+    return tree
+
+
+def _translate(source):
     # Not splitlines(): tokenize counts only "\n", not form feeds or U+2028.
     lines = source.split("\n")
+    edits = {}
     # Right to left, so that earlier columns stay valid.
     for token, word in reversed(list(_replacements(source))):
         row, start = token.start
         line = lines[row - 1]
         lines[row - 1] = line[:start] + word + line[token.end[1]:]
-    return "\n".join(lines)
+        # AST columns count UTF-8 bytes, unlike token columns.
+        edit = len(line[:start].encode()), len(token.string.encode()), len(word)
+        edits.setdefault(row, []).insert(0, edit)
+    return "\n".join(lines), edits
+
+
+def _original_column(edits, column):
+    shift = 0
+    for start, old_length, new_length in edits:
+        if column < start + shift + new_length:
+            break
+        shift += new_length - old_length
+    return column - shift
 
 
 def _replacements(source):
