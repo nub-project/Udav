@@ -3,7 +3,7 @@ title: Converting between Udav and Python
 description: How to turn a .udav file into plain Python and back.
 ---
 
-`python tools/udav.py input -o output` translates one file. The extensions give the direction: `.udav` to `.py` or `.py` to `.udav`. Keywords are replaced, while comments, strings and formatting are kept.
+`python tools/udav.py input -o output` translates one file. The extensions give the direction: `.udav` to `.py` or `.py` to `.udav`. Only words and names are replaced, while comments, strings (except code inside `{}` in f-strings) and formatting are kept.
 
 ## From Udav to Python
 
@@ -79,7 +79,7 @@ python tools/udav.py оцінки.py -o оцінки.udav
 
 ## What is renamed
 
-- Keywords, always.
+- Keywords. `match` and `case` (`обери`, `випадок`) only when the logical line ends in `:`, so a one-line `case 2: pass` stays as it is.
 - [Built-in names](../../reference/keywords/), only where they really mean the built-in function. Your own variables, attributes and keyword arguments stay: above, `своє.список` did not become `self.list`.
 - `своє` and `self` replace each other. If the file already has the new name (both `своє` and `self`, say), nothing is replaced.
 - If a Python file has `from module import *`, built-in names stay English: such an import may have replaced them.
@@ -88,7 +88,7 @@ python tools/udav.py оцінки.py -o оцінки.udav
 
 Udav writes no file if the translation would change the meaning of the program. It prints the names and line numbers instead.
 
-Python allows a variable named like a Udav word, Udav does not. The refusal also applies when the word is an attribute or a keyword argument. Strings and comments do not count. For the file `mean.py` (`серед` is the Udav word for `in`):
+Conversion to Udav is refused when the Python file has a name equal to any Udav word: a keyword, a built-in name (`список`, say) or `своє`. This includes attributes and keyword arguments, but not strings and comments. For the file `mean.py` (`серед` is the Udav word for `in`):
 
 ```python
 серед = 2.5
