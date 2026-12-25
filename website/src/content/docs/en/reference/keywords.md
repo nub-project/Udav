@@ -1,23 +1,23 @@
 ---
 title: Keywords
-description: The complete table mapping Ukrainian Udav words to Python.
+description: The full table of Udav words and their Python counterparts.
 ---
 
-Words are case-sensitive and written in lowercase. Anything not in the tables stays as in Python: exception names, `open`, `dict`, methods, modules. English keywords work too.
+The words are case-sensitive and written in lower case. Everything that is not in the tables stays as in Python: exception names, `open`, `dict`, methods, modules. The English keywords work too.
 
-Keywords are reserved: you cannot use them as names.
+Keywords are reserved: they cannot be used as names.
 
 ## Control flow
 
 | Udav | Python | Purpose |
 | --- | --- | --- |
 | `якщо` | `if` | Condition |
-| `а_якщо` | `elif` | Extra condition |
+| `а_якщо` | `elif` | Additional condition |
 | `інакше` | `else` | Otherwise |
-| `для` | `for` | Iteration loop |
+| `для` | `for` | Loop over items |
 | `серед` | `in` | Membership, in a `для` loop |
 | `поки` | `while` | Loop with a condition |
-| `перерви` | `break` | Leave a loop |
+| `перерви` | `break` | Leave the loop |
 | `далі` | `continue` | Next iteration |
 | `пропусти` | `pass` | Empty block |
 
@@ -37,15 +37,15 @@ Keywords are reserved: you cannot use them as names.
 
 | Udav | Python | Purpose |
 | --- | --- | --- |
-| `функція` | `def` | Declare a function |
+| `функція` | `def` | Function declaration |
 | `поверни` | `return` | Return a value |
-| `лямбда` | `lambda` | Anonymous function |
-| `клас` | `class` | Declare a class |
+| `лямбда` | `lambda` | Unnamed function |
+| `клас` | `class` | Class declaration |
 | `видай` | `yield` | Generator |
 | `глобально` | `global` | Global variable |
 | `зовнішня` | `nonlocal` | Variable of an outer function |
 | `асинхронна` | `async` | Asynchronous function |
-| `дочекайся` | `await` | Wait in asynchronous code |
+| `дочекайся` | `await` | Waiting in asynchronous code |
 
 ## Exceptions and resources
 
@@ -69,7 +69,7 @@ Keywords are reserved: you cannot use them as names.
 
 ## Soft keywords
 
-They are keywords only at the start of a line that ends with `:`. Elsewhere they are ordinary names. `_` in `випадок _:` stays as is.
+They are keywords only at the start of a line ending in `:`. Elsewhere they are ordinary names. `_` in `випадок _:` stays as it is.
 
 | Udav | Python |
 | --- | --- |
@@ -80,7 +80,7 @@ They are keywords only at the start of a line that ends with `:`. Elsewhere they
 
 ## Built-in names
 
-These are not keywords but second names for Python functions, available in every `.udav` module. Your own variable of the same name takes precedence.
+These are not keywords but second names of Python functions, available in every `.udav` module. Your own variable with such a name takes precedence.
 
 | Udav | Python |
 | --- | --- |
@@ -95,5 +95,4 @@ These are not keywords but second names for Python functions, available in every
 
 ## `своє`
 
-Written instead of `self` by convention. Like `self` in Python it is not a keyword, and Udav does not replace it when running a program. Only [conversion between Udav and Python](../../tools/convert/) does.
-
+Written instead of `self` by convention. Like `self` in Python, it is not a keyword, and Udav does not replace it when running. Only [conversion between Udav and Python](../../tools/convert/) replaces it.
