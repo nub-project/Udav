@@ -93,4 +93,4 @@ Git на Windows з `core.autocrlf` дає файлам кінці рядків 
 *.udav text eol=lf
 ```
 
-Інший спосіб — `end_of_line = crlf` у `.editorconfig`, якщо файли всюди мають бути з CRLF.
+Інший спосіб: `end_of_line = crlf` у `.editorconfig`, якщо файли всюди мають бути з CRLF.

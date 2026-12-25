@@ -63,11 +63,11 @@ Each line of the output reads "category — amount грн", where `грн` is th
 - `для запис серед файл:` (`for ... in`) is a **loop**: it takes the lines of the file one at a time and for each of them runs what is indented below.
 - `strip()` removes the invisible end-of-line character.
 
-Indentation (four spaces) is not decoration: it shows which commands belong to `маючи` or `для`.
+Indentation (four spaces) shows which commands belong to `маючи` or `для`.
 
 ## 3. Totals by category
 
-To add up the amounts we need a **dictionary**: a set of "key — value" pairs. The key will be the category and the value its total.
+To add up the amounts we need a **dictionary**: a set of pairs of a key and a value. The key will be the category and the value its total.
 
 ```udav run title="витрати.udav"
 підсумки = {}

@@ -7,9 +7,7 @@ Udav is written in Python, so there is nothing to build: download a file from th
 
 ## Requirements
 
-Udav runs on top of Python, so you need Python first. **`PATH`** is the list of folders in which the terminal looks for commands.
-
-Python 3.12 or newer in `PATH`. Check the version with `python --version` on Windows or `python3 --version` on Linux and macOS.
+Udav runs on top of Python, so you first need Python 3.12 or newer in `PATH`. **`PATH`** is the list of folders in which the terminal looks for commands. Check the version with `python --version` on Windows or `python3 --version` on Linux and macOS.
 
 Extra Python libraries are installed with the `pip` program, and a **venv** is a separate environment with its own set of libraries; a beginner needs neither. Udav runs with the Python found in `PATH`, so in an activated venv programs see the libraries installed into it with pip.
 

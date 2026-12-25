@@ -67,7 +67,7 @@ The program asks "What is your name?" and "In what year were you born?", then gr
 
 ## The first error
 
-Errors are a normal part of programming. Replace the contents of `привіт.udav` with one line that lacks the quote at the end of the text, and run it:
+Replace the contents of `привіт.udav` with one line that lacks the quote at the end of the text, and run it:
 
 ```udav run error title="привіт.udav"
 друкуй("Привіт, світе!)

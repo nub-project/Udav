@@ -1,9 +1,9 @@
 ---
 title: Running
-description: Everything about running and checking programs — arguments, exit codes, encoding, modules and libraries.
+description: Running and checking programs, arguments, exit codes, encoding, modules and libraries.
 ---
 
-This page describes in detail how Udav runs a program. A short overview of all commands is on the [Command line](/Udav/en/getting-started/command-line/) page.
+A short overview of all commands is on the [Command line](/Udav/en/getting-started/command-line/) page.
 
 ```text
 udav програма.udav [arguments...]   run

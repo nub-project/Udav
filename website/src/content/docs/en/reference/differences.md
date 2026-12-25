@@ -3,7 +3,7 @@ title: Differences from Python
 description: How Udav differs from Python and what they share.
 ---
 
-Udav is Python with Ukrainian words. Values, types, indentation, exceptions, the standard library and pip packages are the same, and ordinary Python runs the program. The differences are collected here.
+Udav is Python with Ukrainian words. Values, types, indentation, exceptions, the standard library and pip packages are the same, and ordinary Python runs the program.
 
 ## Words
 
@@ -39,4 +39,4 @@ A traceback shows your Ukrainian lines, and [common errors](/Udav/en/tools/error
 
 ## Tools
 
-Udav itself has [tests](/Udav/en/tools/testing/) with `тест "назва":` blocks, a [formatter](/Udav/en/tools/format/) and [conversion into Python and back](/Udav/en/tools/convert/). A converted program does not need Udav.
+Udav comes with [tests](/Udav/en/tools/testing/) with `тест "назва":` blocks, a [formatter](/Udav/en/tools/format/) and [conversion into Python and back](/Udav/en/tools/convert/). A converted program does not need Udav.

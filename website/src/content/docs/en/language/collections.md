@@ -100,7 +100,7 @@ A tuple is handy for several values that go together. It can be **unpacked** int
 
 ## Dictionaries
 
-A **dictionary** stores "key — value" pairs: a value is found quickly by its key. Keys do not repeat. Here the dictionary holds ages (`вік`) by name.
+A **dictionary** stores pairs of a key and a value: a value is found quickly by its key. Keys do not repeat. Here the dictionary holds ages (`вік`) by name.
 
 ```udav run
 вік = {"Оля": 12, "Ігор": 14}

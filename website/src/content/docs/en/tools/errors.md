@@ -34,9 +34,9 @@ The program prints "Counting" and imports it:
 ZeroDivisionError: ділення на нуль
 ```
 
-- The **traceback** (`Трасування`, "most recent call last") shows the way to the error: first line 2 of the program, where the module is imported, then line 2 of the module, where everything broke. `Файл` is "File" and `рядок` is "line". Function calls are shown the same way, each separately.
+- The traceback (`Трасування`, "most recent call last") shows the way to the error: first line 2 of the program, where the module is imported, then line 2 of the module, where everything broke. `Файл` is "File" and `рядок` is "line". Function calls are shown the same way, each separately.
 - The `~` and `^` marks under a line of code point at the place of the error, and `^` at the operation itself. They may differ slightly between Python versions.
-- **The last line** explains what happened, here "division by zero". Start reading from it.
+- The last line explains what happened, here "division by zero". Start reading from it.
 
 `<module>` means code outside functions.
 

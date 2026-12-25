@@ -53,7 +53,7 @@ The variables below are the number of tickets, the price, the city (Lviv), wheth
 | boolean | `правда`, `неправда` | `bool` |
 | empty value | `нічого` | `NoneType` |
 
-Note that `друкуй` shows `правда`, `неправда` and `нічого` the way Python calls them: `True`, `False`, `None`.
+`друкуй` shows `правда`, `неправда` and `нічого` the way Python calls them: `True`, `False`, `None`.
 
 A type belongs to the value, not to the variable: a value of another type can be assigned to the same variable later. The `type` function tells the type:
 

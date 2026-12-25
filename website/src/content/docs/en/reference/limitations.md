@@ -36,3 +36,14 @@ In `f"{не x=}"` Python repeats the already translated expression in the text: 
 ## Submodules named like built-ins
 
 Every `.udav` module has the attributes `список`, `рядок` and the other [built-in names](/Udav/en/reference/keywords/). So `із пакет підключи список` gives the built-in `list`, not the file `пакет/список.udav`, if nothing has imported it yet. Better not name modules that way.
+
+## `multiprocessing` on Linux with Python 3.14
+
+The default way of starting processes there, `forkserver`, gives a `SyntaxError` in `.udav` programs. Choose `spawn` at the start of the program:
+
+```udav
+підключи multiprocessing
+
+якщо __name__ == "__main__":
+    multiprocessing.set_start_method("spawn")
+```
