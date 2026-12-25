@@ -29,6 +29,28 @@ python tools/udav.py --check програма.udav
 
 `python tools/udav.py test` виконує блоки `тест` з файлів `*.test.udav` у поточній теці та вкладених. Як їх писати, читайте на сторінці [Тести](../../tools/testing/).
 
+## Форматування
+
+`python tools/udav.py format` переписує файли `.udav` у поточній теці та вкладених: вирівнює відступи й пробіли та залишає не більше двох порожніх рядків поспіль. Переноси рядків і коментарі лишаються, програма робить те саме, що й до форматування. Файл із синтаксичною помилкою не змінюється.
+
+```bash
+python tools/udav.py format               # усі файли .udav
+python tools/udav.py format --check тека  # перелічити, що зміниться, нічого не чіпаючи
+python tools/udav.py format --stdout програма.udav  # надрукувати результат
+python tools/udav.py format -             # зі стандартного вводу
+```
+
+Стиль задає `.editorconfig`: він читається від теки файлу вгору до `root = true`, ближчі файли перемагають. Діють секції `[*]`, `[**]`, `[*.udav]`, `[*.{udav,py}]`.
+
+| Ключ | Типово | Інші значення |
+| --- | --- | --- |
+| `indent_style` | `space` | `tab` |
+| `indent_size` | `4` | число або `tab`, щоб узяти `tab_width` |
+| `tab_width` | не задано | число |
+| `end_of_line` | `lf` | `crlf` |
+| `insert_final_newline` | `true` | `false` |
+| `trim_trailing_whitespace` | `true` | `false` (лишає пробіли в кінці коментарів) |
+
 ## Усі команди
 
 | Команда | Що робить |
@@ -36,6 +58,7 @@ python tools/udav.py --check програма.udav
 | `python tools/udav.py програма.udav [аргументи...]` | Запускає програму |
 | `python tools/udav.py --check програма.udav` | Перевіряє синтаксис без запуску |
 | `python tools/udav.py test [шляхи] [--filter текст]` | Запускає тести з файлів `*.test.udav` |
+| `python tools/udav.py format [шляхи] [--check\|--stdout]` | Форматує файли `.udav` |
 | `python tools/udav.py --version` | Показує версію |
 | `python tools/udav.py --help` | Показує довідку |
 
@@ -43,6 +66,7 @@ python tools/udav.py --check програма.udav
 
 - Під час запуску: код самої програми.
 - `udav test`: `1`, якщо хоч щось провалилося. Відсутність тестів не є помилкою.
+- `udav format`: `1`, якщо файл не вдалося відформатувати або `--check` знайшов, що змінити.
 - `1`: помилка, зокрема синтаксична або файл не вдалося прочитати.
 - `2`: неправильний виклик.
 

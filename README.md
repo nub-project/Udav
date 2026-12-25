@@ -36,6 +36,7 @@ Run these commands from the project root:
 | `python tools/udav.py program.udav [arguments...]` | Run a program |
 | `python tools/udav.py --check program.udav` | Check the syntax without running |
 | `python tools/udav.py test [paths] [--filter text]` | Run the tests of `*.test.udav` files |
+| `python tools/udav.py format [paths] [--check\|--stdout]` | Format `.udav` files |
 | `python tools/udav.py --version` | Show the version |
 | `python tools/udav.py --help` | Show the help |
 
