@@ -35,14 +35,7 @@ python tools/udav.py --check програма.udav
 
 ## Переклад між Udav і Python
 
-Команда з `-o` перекладає файл, напрямок визначають розширення. Коментарі та форматування зберігаються.
-
-```bash
-python tools/udav.py test/run/greeting_function.udav -o greeting.py
-python tools/udav.py greeting.py -o greeting.udav
-```
-
-Переклад в Udav відмовляє, якщо у файлі Python є назва, що є словом Udav (наприклад, змінна `серед`), а переклад у Python, якщо вбудовану назву не можна замінити без зміни змісту. У такому разі друкуються назви та номери рядків, а файл не записується.
+`python tools/udav.py вхід.udav -o вихід.py` перекладає файл у звичайний Python, а `python tools/udav.py вхід.py -o вихід.udav` — назад. Правила та відмови описано на сторінці [Переклад між Udav і Python](../../tools/convert/).
 
 ## Усі команди
 

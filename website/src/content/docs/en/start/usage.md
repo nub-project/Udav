@@ -35,14 +35,7 @@ python tools/udav.py --check program.udav
 
 ## Convert between Udav and Python
 
-A command with `-o` translates a file, in the direction given by the extensions. Comments and formatting are kept.
-
-```bash
-python tools/udav.py test/run/greeting_function.udav -o greeting.py
-python tools/udav.py greeting.py -o greeting.udav
-```
-
-Translating to Udav is refused when the Python file has a name that is a Udav word (a variable `серед`, say), and translating to Python when a built-in name cannot be replaced without changing the meaning. The names and line numbers are printed, and no file is written.
+`python tools/udav.py input.udav -o output.py` translates a file to plain Python, and `python tools/udav.py input.py -o output.udav` translates it back. The rules and refusals are on the [Converting between Udav and Python](../../tools/convert/) page.
 
 ## All commands
 
