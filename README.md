@@ -14,6 +14,9 @@
 - Supports all standard Python modules
 - `.udav` files can import each other and Python modules
 - Object-Oriented Programming (OOP) support
+- Error messages in Ukrainian that point at your own lines
+- Built-in test blocks and a formatter
+- Translation between Udav and Python files in both directions
 
 ## Technologies Used
 
@@ -32,7 +35,7 @@ You need Python 3.12 or newer in `PATH`. Download a file of the latest version (
 | Windows | `udav-vX.Y.Z-windows.zip` | Unpack and add the folder with `udav.cmd` to `PATH` |
 | Any, without installing | `udav.pyz` | `python udav.pyz program.udav` (`python3` on Linux and macOS) |
 
-The [installation page](https://nub-project.github.io/Udav/en/start/install/) has the full steps.
+The [installation page](https://nub-project.github.io/Udav/en/getting-started/installation/) has the full steps.
 
 To run Udav from the repository instead, use `python tools/udav.py` in place of `udav`:
 
@@ -184,13 +187,13 @@ attempts = ціле(запитай("How many attempts do you want: "))
 game(attempts, random_number)
 ```
 
-More programs are on the [example programs](website/src/content/docs/en/guide/examples.md) page.
+The [tutorial](website/src/content/docs/en/getting-started/tutorial.md) builds a larger program step by step.
 
 ## Useful Links
 
 - **Udav IDE**: [NUB_IDE](https://github.com/NikitaBerezhnyj/NUB_IDE)
 - **VS Code Extension**: [Udav Language Support](https://github.com/NikitaBerezhnyj/Udav_Language_Support_for_VS_Code)
-- **Documentation**: [nub-project-docs](https://nub-project-docs.netlify.app)
+- **Documentation**: [Udav documentation](https://nub-project.github.io/Udav/en/)
 
 ## License & Contribution
 

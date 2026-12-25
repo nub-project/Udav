@@ -3,48 +3,52 @@ title: Errors
 description: How to read Udav error messages.
 ---
 
-Udav reports errors in Ukrainian, on the lines you wrote in the `.udav` file. They go to stderr, and the program exits with code `1`.
+Udav shows errors in Ukrainian on the lines you wrote in the `.udav` file. They go to stderr, and the program ends with code `1`.
 
-In the examples every program is saved as `/проєкт/програма.udav`. You will see the full path of your own file instead.
+In the examples every program is saved in the file `/проєкт/програма.udav`. You will see the full path of your file instead.
 
-## Reading a message
+## How to read a message
 
-```udav
-функція середнє(оцінки):
-    поверни sum(оцінки) / довжина(оцінки)
+Say there is a module `звіт.udav` ("report") that averages an empty list of grades:
 
-друкуй(середнє([10, 12]))
-друкуй(середнє([]))
+```udav title="звіт.udav"
+оцінки = []
+середнє = sum(оцінки) / довжина(оцінки)
 ```
 
-The program first prints `11.0` and stops at the second call:
+The program prints "Counting" and imports it:
+
+```udav run error
+друкуй("Рахуємо")
+підключи звіт
+```
 
 ```text
+Рахуємо
 Трасування (найновіший виклик останній):
-  Файл "/проєкт/програма.udav", рядок 5, у <module>
-    друкуй(середнє([]))
-           ~~~~~~~^^^^
-  Файл "/проєкт/програма.udav", рядок 2, у середнє
-    поверни sum(оцінки) / довжина(оцінки)
-            ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+  Файл "/проєкт/програма.udav", рядок 2, у <module>
+    підключи звіт
+  Файл "/проєкт/звіт.udav", рядок 2, у <module>
+    середнє = sum(оцінки) / довжина(оцінки)
+              ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
 ZeroDivisionError: ділення на нуль
 ```
 
-- The **traceback** (`Трасування`, most recent call last) shows the way to the error: first line 5 (`рядок 5`), where `середнє` is called, then line 2, where it failed.
-- Under each line of code, `~` and `^` mark the failing spot, with `^` on the operation itself.
-- The **last line** says what happened, here "division by zero". Start reading there.
+- The **traceback** (`Трасування`, "most recent call last") shows the way to the error: first line 2 of the program, where the module is imported, then line 2 of the module, where everything broke. `Файл` is "File" and `рядок` is "line". Function calls are shown the same way, each separately.
+- The `~` and `^` marks under a line of code point at the place of the error, and `^` at the operation itself. They may differ slightly between Python versions.
+- **The last line** explains what happened, here "division by zero". Start reading from it.
 
-`<module>` means code outside any function.
+`<module>` means code outside functions.
 
 ## Syntax errors
 
-Udav finds these before running, so no line of that file is executed. `python tools/udav.py --check програма.udav` prints the same message.
+Udav finds such errors before running, so no line of that file is executed. [`udav --check`](../running/#checking-without-running) prints the same message.
 
 ### Missing colon
 
-"Missing ':'".
+The message is "':' is missing".
 
-```udav
+```udav run error
 вік = 20
 якщо вік >= 18
     друкуй("дорослий")
@@ -59,9 +63,9 @@ SyntaxError: пропущено ':'
 
 ### Unclosed bracket
 
-"Bracket '(' was never closed".
+"The bracket '(' is not closed".
 
-```udav
+```udav run error
 друкуй("Привіт"
 ```
 
@@ -76,7 +80,7 @@ SyntaxError: дужку '(' не закрито
 
 "The string is not closed with a quote".
 
-```udav
+```udav run error
 друкуй("Привіт)
 ```
 
@@ -89,9 +93,9 @@ SyntaxError: рядок не закрито лапкою
 
 ### Indentation
 
-"Expected an indented block after 'якщо' (line 1)".
+"An indented block is expected after 'якщо' (line 1)".
 
-```udav
+```udav run error
 якщо правда:
 друкуй("так")
 ```
@@ -103,13 +107,13 @@ SyntaxError: рядок не закрито лапкою
 IndentationError: після 'якщо' (рядок 1) очікується блок з відступом
 ```
 
-## Runtime errors
+## Errors during execution
 
 ### Unknown name
 
-"Name 'прізвіще' is not defined. Did you mean 'прізвище'?" Udav suggests a similar name when there is one.
+If there is a similar name, Udav suggests it. The message is "the name ... is not defined. Did you mean ...?"
 
-```udav
+```udav run error
 прізвище = "Коваль"
 друкуй(прізвіще)
 ```
@@ -124,9 +128,9 @@ NameError: назву 'прізвіще' не визначено. Можливо
 
 ### Wrong type
 
-"Cannot add a string and an integer".
+"Cannot add a string and an int".
 
-```udav
+```udav run error
 вік = 20
 друкуй("Вік: " + вік)
 ```
@@ -141,23 +145,23 @@ TypeError: не можна додати рядок і ціле
 
 ### Other common errors
 
-| Code | Last line of the message |
-| --- | --- |
-| `друкуй(ціле("п'ять"))` | `ValueError: ціле(): "п'ять" не є цілим числом` |
-| `друкуй(10 / 0)` | `ZeroDivisionError: ділення на нуль` |
-| `друкуй([1, 2, 3][3])` | `IndexError: індекс поза межами списку` |
-| `друкуй({"Оля": 12}["Ігор"])` | `KeyError: немає ключа 'Ігор'` |
-| `друкуй("текст".додай)` | `AttributeError: об'єкт типу рядок не має атрибута 'додай'` |
-| `підключи немає_такого` | `ModuleNotFoundError: немає модуля 'немає_такого'` |
-| `open("нема.txt")` | `FileNotFoundError: файл або теку не знайдено: 'нема.txt'` |
+| Code | Last line of the message | Meaning |
+| --- | --- | --- |
+| `друкуй(ціле("п'ять"))` | `ValueError: ціле(): "п'ять" не є цілим числом` | the text is not an integer |
+| `друкуй(10 / 0)` | `ZeroDivisionError: ділення на нуль` | division by zero |
+| `друкуй([1, 2, 3][3])` | `IndexError: індекс поза межами списку` | list index out of range |
+| `друкуй({"Оля": 12}["Ігор"])` | `KeyError: немає ключа 'Ігор'` | no such key |
+| `друкуй("текст".додай)` | `AttributeError: об'єкт типу рядок не має атрибута 'додай'` | the string has no such attribute |
+| `підключи немає_такого` | `ModuleNotFoundError: немає модуля 'немає_такого'` | no such module |
+| `open("нема.txt")` | `FileNotFoundError: файл або теку не знайдено: 'нема.txt'` | no such file or folder |
 
 ## What stays English
 
-Exception names (`NameError`, `ValueError` and so on) are the same as in Python: you catch them and search for them by these names.
+The names of exceptions (`NameError`, `ValueError` and others) are the same as in Python: you catch them and look up explanations by them.
 
 Only common errors are explained. Other messages are shown as Python gives them:
 
-```udav
+```udav run error
 друкуй(1 < "а")
 ```
 
@@ -169,7 +173,7 @@ Only common errors are explained. Other messages are shown as Python gives them:
 TypeError: '<' not supported between instances of 'int' and 'str'
 ```
 
-These stay English too:
+These also stay English:
 
 - the text of an exception caught with `перехопи`: `друкуй(помилка)` prints, for example, `division by zero`;
 - tracebacks of errors in other threads (`threading`).

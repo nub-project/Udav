@@ -100,19 +100,19 @@
 
 ## docs: full documentation
 
-- [ ] docs: rewrite the getting started and language guide in Ukrainian
+- [x] docs: rewrite the getting started and language guide in Ukrainian
   - Do: структура за взірцем `../Nickel/website`: getting-started (встановлення, перша програма, підручник, командний рядок) та language (значення й типи, оператори, рядки, керування потоком, функції, колекції, класи, модулі, винятки). Писати для людини, яка не знає Python.
   - Done when: кожен приклад коду запущений і дає показаний вивід; сайт збирається.
   - Check: `npm --prefix website run build`
-- [ ] docs: rewrite the tools and reference sections in Ukrainian
+- [x] docs: rewrite the tools and reference sections in Ukrainian
   - Do: tools (запуск, тести, форматер, переклад, помилки) та reference (усі слова, відмінності від Python, обмеження, сумісність: таблиця слів заморожена з 4.0.0).
   - Done when: усі команди й ключі з SPEC описані та перевірені; сайт збирається.
   - Check: `npm --prefix website run build`
-- [ ] docs: translate the documentation to English
+- [x] docs: translate the documentation to English
   - Do: `website/src/content/docs/en/` відповідає українській версії сторінка в сторінку.
   - Done when: набір сторінок однаковий, сайт збирається.
   - Check: `npm --prefix website run build`
-- [ ] chore: set version 4.0.0
+- [x] chore: set version 4.0.0
   - Do: `__version__ = "4.0.0"`, перевірити README, CONTRIBUTING, SPEC ("Поточний стан").
   - Done when: `udav --version` друкує 4.0.0, усі тести проходять.
   - Check: `python -m unittest discover -t . -s test`
