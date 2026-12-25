@@ -29,6 +29,11 @@ export default defineConfig({
           items: [{ slug: 'guide/how-it-works' }, { slug: 'guide/syntax' }, { slug: 'guide/examples' }],
         },
         {
+          label: 'Інструменти',
+          translations: { en: 'Tools' },
+          items: [{ slug: 'tools/errors' }],
+        },
+        {
           label: 'Довідник',
           translations: { en: 'Reference' },
           items: [{ slug: 'reference/keywords' }, { slug: 'reference/limitations' }],
