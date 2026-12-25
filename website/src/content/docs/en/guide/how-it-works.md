@@ -1,39 +1,37 @@
 ---
 title: How it works
-description: Udav replaces Ukrainian keywords with Python and runs the result.
+description: Udav replaces Ukrainian keywords with Python ones and runs the result.
 ---
 
-Udav has no runtime of its own. It is a word translator: it reads a file line by line and replaces Ukrainian keywords with their Python counterparts. Everything else stays as is.
+Udav has no runtime of its own. It splits a file into tokens with Python's own `tokenize` module, replaces the Ukrainian keywords with English ones, compiles the result and runs it in the current Python.
 
 ```udav
 якщо а > 0:
-    друк("додатнє")
+    друкуй("positive")
 інакше:
-    друк("не додатнє")
+    друкуй("not positive")
 ```
 
 becomes
 
 ```python
 if а > 0:
-    print("додатнє")
+    друкуй("positive")
 else:
-    print("не додатнє")
+    друкуй("not positive")
 ```
+
+`друкуй` stays where it is: [built-in names](../../reference/keywords/) are not replaced, the module gets them as second names (`друкуй = print`).
 
 ## Replacement rules
 
-- A line is split into words by spaces, tabs and punctuation. A word found in the [table](../../reference/keywords/) is replaced.
-- The contents of ordinary quoted strings are not touched: `"Це не так"` stays as is.
-- Anything not in the table goes to Python unchanged: `len`, `sorted`, `open`, `append`, module names, your variables.
-- Indentation, colons, brackets and the other rules of Python apply as usual.
+- Only whole names from the [table](../../reference/keywords/) are replaced: `до_кінця` stays one name.
+- Strings and comments are not changed. Code inside `{}` in f-strings is translated.
+- Anything not in the table goes to Python unchanged: `sorted`, `open`, `append`, module names, your variables.
+- The translation has the same number of lines, numbered as in the original.
 
 ## What follows from this
 
-- All standard library modules and Python packages are available, but their names are English: `отримати random`, `random.randint(1, 100)`.
-- Errors come from Python itself, so messages show the translation (`print`, `for`) and not the Ukrainian code. Line numbers match, because lines are never added or removed.
-- The words in the table are reserved: you cannot use them as variable names.
-
-## Running
-
-Without `-b` the compiler passes the translation to `python -c`. With `-b` it saves it to a `.py` file. More on the [usage](../../start/usage/) page.
+- All standard library modules and Python packages are available, but their names are English: `підключи random`, `random.randint(1, 100)`.
+- Runtime errors come from Python itself: the traceback points at your `.udav` file and its lines, but the messages are English.
+- Udav reports syntax errors with the file name and line number.

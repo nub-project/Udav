@@ -17,7 +17,7 @@
 - [x] refactor: remove the C++ translator
   - Do: видалити `src/`, `CMakeLists.txt`, `.github/workflows/main.yml` (новий реліз-workflow буде окремою задачею); README, CONTRIBUTING під Python.
   - Done when: у репозиторії не лишилося згадок про збірку CMake поза історією.
-- [ ] docs: describe the new core and word table
+- [x] docs: describe the new core and word table
   - Do: сторінки `website/` (uk та en) про встановлення з репозиторію, запуск, синтаксис, приклади, ключові слова, обмеження; `website/udav.tmLanguage.json` під нову таблицю.
   - Done when: жодна сторінка не згадує старі слова чи прапорці, сайт збирається.
   - Check: `npm --prefix website run build`

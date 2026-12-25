@@ -1,40 +1,36 @@
 ---
 title: Known limitations
-description: Quirks of the Udav compiler worth knowing about.
+description: Quirks of the current Udav version worth knowing about.
 ---
 
-This is the compiler's current behaviour, not rules of the language. Some of it will probably be fixed.
+This is current behaviour, not rules of the language. Some of it will be fixed.
 
-## F-strings
+## Error messages
 
-The compiler does not skip the contents of f-strings, so:
+- Python's messages are in English.
+- Tracebacks also show Udav's internal frames.
+- The `^` markers may sit under the wrong characters, because a Ukrainian word and its translation differ in length.
 
-- Ukrainian words inside an f-string that match a keyword **are translated**. For example `f"Ви не виграли {а}"` becomes `f"Ви not виграли {а}"`. The trap most often catches `не`, `та`, `до`, `як`, `від`, `або`, `для`.
-- Code **after** an f-string on the same line is not translated.
+## No `udav` command
 
-Ordinary quoted strings are left alone. Join the text instead of using an f-string:
-
-```udav
-друк("You did not win " + рядок(а))
-```
-
-## Running on Windows
-
-Without `-b`, on Windows the compiler passes the code to `python -c "..."`, and the Windows shell cuts the command at the first line break. A program with several lines therefore runs nothing. Save the code and run it separately:
-
-```bash
-udav example.udav -o example -b
-python example.py
-```
+Udav runs as `python -m udav` from the root of the [repository](../../start/install/).
 
 ## English Python names
 
-Only the words in the [table](../keywords/) are translated. Methods, built-in functions and modules stay English: `len`, `sorted`, `open`, `append`, `random`.
+Only the words in the [table](../keywords/) are translated. Methods, modules and the other built-in functions stay English: `sorted`, `open`, `append`, `random`.
 
 ## Reserved words
 
-The words in the table cannot be used as names. They are also replaced inside names joined by `_`: `до_кінця` becomes `in_кінця` in the generated Python. The program still works, but Python messages show the changed name.
+The keywords in the table cannot be used as names, including attributes and keyword arguments.
 
-## Case
+## F-strings with `=`
 
-Words are matched exactly: `друк` is translated, `Друк` is not.
+In `f"{не x=}"` Python echoes the translated expression: `not x=False`.
+
+## Submodules named like built-ins
+
+Every `.udav` module has the attributes `список`, `рядок` and the other [built-in names](../keywords/). So `із пакет підключи список` gives the built-in `list`, not the file `пакет/список.udav`, unless something has imported it already. Better not to name modules that way.
+
+## `multiprocessing` on Windows
+
+A `.udav` program that uses `multiprocessing` hangs on Windows.
